@@ -1,42 +1,10 @@
 # Lab service map
 
-Generated **2026-11-20 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-11-21 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `hv-kvp-daemon` (systemd on jellyfin)
-- ➕ `hv-vss-daemon` (systemd on jellyfin)
-- ➕ `alloy` (systemd on ubuntu-1)
-- ➕ `containerd` (systemd on ubuntu-1)
-- ➕ `docker` (systemd on ubuntu-1)
-- ➕ `hv-fcopy-daemon` (systemd on ubuntu-1)
-- ➕ `hv-kvp-daemon` (systemd on ubuntu-1)
-- ➕ `hv-vss-daemon` (systemd on ubuntu-1)
-- ➕ `multipathd` (systemd on ubuntu-1)
-- ➕ `node_exporter` (systemd on ubuntu-1)
-- ➕ `alloy` (systemd on ubuntu-2)
-- ➕ `containerd` (systemd on ubuntu-2)
-- ➕ `docker` (systemd on ubuntu-2)
-- ➕ `hv-fcopy-daemon` (systemd on ubuntu-2)
-- ➕ `hv-kvp-daemon` (systemd on ubuntu-2)
-- ➕ `hv-vss-daemon` (systemd on ubuntu-2)
-- ➕ `multipathd` (systemd on ubuntu-2)
-- ➕ `node_exporter` (systemd on ubuntu-2)
-- ➕ `alloy` (systemd on ubuntu-3)
-- ➕ `containerd` (systemd on ubuntu-3)
-- ➕ `docker` (systemd on ubuntu-3)
-- ➕ `hv-fcopy-daemon` (systemd on ubuntu-3)
-- ➕ `hv-kvp-daemon` (systemd on ubuntu-3)
-- ➕ `hv-vss-daemon` (systemd on ubuntu-3)
-- ➕ `multipathd` (systemd on ubuntu-3)
-- ➕ `node_exporter` (systemd on ubuntu-3)
-- ➖ `alertwatch` (root podman on hv-rocky-linux-1)
-- ➖ `alertwatch-heartbeat` (timer on hv-rocky-linux-1)
-- ➖ `alertwatch` (systemd on hv-rocky-linux-1)
-- host jellyfin: kernel 6.8.0-147-generic → 6.8.0-149-generic
-- host ubuntu-1: kernel  → 6.8.0-149-generic
-- host ubuntu-2: kernel  → 6.8.0-147-generic
-- host ubuntu-3: kernel  → 6.8.0-147-generic
+- `weekrollup` on hv-rocky-linux-1: state failed → inactive
 
 ## AI agents & dependencies
 
@@ -78,7 +46,6 @@ flowchart LR
     nda547473["LM Studio (qwen3.8-27b, RTX 5090)<br/><small>external</small>"]
   end
   n48c4898e -->|8011,8012| nfaf72a42
-  n5b143553 -->|8009| n0286a0d8
   n8dc796a2 -.->|4000| ne2915bec
   n8dc796a2 -.->|3100| n941b31c1
   n8dc796a2 -.->|9090| n02586a2d
@@ -91,6 +58,7 @@ flowchart LR
   n8203cbf4 -.->|3100| n941b31c1
   n8203cbf4 -.->|9090| n02586a2d
   n8203cbf4 -.->|9093| n8f651301
+  n5b143553 -.->|8009| n0286a0d8
   n58c79f44 -.->|8009| n0286a0d8
   nce8753db -.->|4000| ne2915bec
   nce8753db -.->|3100| n941b31c1
@@ -134,7 +102,7 @@ flowchart LR
 | Component | Host | Runtime | Category | Purpose | Schedule / ports |
 |---|---|---|---|---|---|
 | cvewatch | hv-rocky-linux-1 | timer | AI agents | Matches CVEs to lab software. | *-*-* 06:30:00 America/Chicago |
-| generate_traffic.py | hv-rocky-linux-1 | process | AI agents | AI traffic simulator on observability hub |  |
+| generate_traffic.py | hv-rocky-linux-1 | process | AI agents | AI traffic simulator on hv-rocky-linux-1 |  |
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
 | mcp-heartbeat | hv-rocky-linux-1 | systemd | AI agents | Keeps Noname MCP session alive. |  |
@@ -269,7 +237,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| generate_traffic.py | process | AI agents (AI) | AI traffic simulator on observability hub | running |  | `~/ai-sim/generate_traffic.py` |
+| generate_traffic.py | process | AI agents (AI) | AI traffic simulator on hv-rocky-linux-1 | running |  | `~/ai-sim/generate_traffic.py` |
 | mcp-heartbeat | systemd | AI agents (AI) | Keeps Noname MCP session alive. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/mcp_heartbeat.py` |
 | mcp-sweep | systemd | AI agents (AI) | Runs read-only MCP sweeps. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/crapi_sweep.py` |
 | cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | inactive | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
@@ -278,7 +246,7 @@ flowchart LR
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
 | servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
-| weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | failed | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
+| weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | inactive | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
 | grafana | docker | Observability | Dashboards for lab metrics and logs. | running |  | `grafana/grafana:13.2.2` |
@@ -372,4 +340,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 1c830c38d798cc96 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 82984c53a5123fe8 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>

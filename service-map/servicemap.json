@@ -1,251 +1,22 @@
 {
- "generated_at": "2026-11-20T05:40:42",
- "fingerprint": "1c830c38d798cc96",
- "change_summary": "+26 (hv-kvp-daemon, hv-vss-daemon, alloy, containerd\u2026); -3 (alertwatch, alertwatch-heartbeat, alertwatch); 4 host changes",
+ "generated_at": "2026-11-21T05:40:14",
+ "fingerprint": "82984c53a5123fe8",
+ "change_summary": "1 changed",
  "changes": {
   "first_run": false,
-  "added": [
+  "added": [],
+  "removed": [],
+  "changed": [
    {
-    "id": "192.168.1.90/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.91/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.91/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.91/unit/hv-fcopy-daemon.service",
-    "name": "hv-fcopy-daemon",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.92/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.92/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.92/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.92/unit/hv-fcopy-daemon.service",
-    "name": "hv-fcopy-daemon",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.93/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.93/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.93/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.93/unit/hv-fcopy-daemon.service",
-    "name": "hv-fcopy-daemon",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "observability"
+    "id": "192.168.1.98/unit/weekrollup.service",
+    "name": "weekrollup",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "failed",
+    "new": "inactive"
    }
   ],
-  "removed": [
-   {
-    "id": "192.168.1.98/podman-root/root/alertwatch",
-    "name": "alertwatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.98/unit/alertwatch-heartbeat.service",
-    "name": "alertwatch-heartbeat",
-    "host": "192.168.1.98",
-    "kind": "timer",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.98/unit/alertwatch.service",
-    "name": "alertwatch",
-    "host": "192.168.1.98",
-    "kind": "systemd",
-    "category": "observability"
-   }
-  ],
-  "changed": [],
-  "hosts": [
-   {
-    "ip": "192.168.1.90",
-    "name": "jellyfin",
-    "kernel": [
-     "6.8.0-147-generic",
-     "6.8.0-149-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.91",
-    "name": "ubuntu-1",
-    "kernel": [
-     "",
-     "6.8.0-149-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.92",
-    "name": "ubuntu-2",
-    "kernel": [
-     "",
-     "6.8.0-147-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.93",
-    "name": "ubuntu-3",
-    "kernel": [
-     "",
-     "6.8.0-147-generic"
-    ]
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -483,7 +254,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-11-20 04:00:32",
+   "booted": "2026-11-21 04:00:22",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -525,7 +296,7 @@
      "component": "alloy"
     },
     {
-     "port": 39595,
+     "port": 39697,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1309,20 +1080,20 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.75/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
@@ -1360,36 +1131,6 @@
   },
   {
    "src": "192.168.1.90/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.91/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.92/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.93/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1456,17 +1197,6 @@
     9882
    ],
    "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/mcp-heartbeat.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
-   ],
-   "how": [
-    "configured",
     "observed"
    ]
   },
@@ -1562,16 +1292,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.76/unit/node_exporter.service",
    "ports": [
     9100
@@ -1583,6 +1303,16 @@
   {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.91/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1741,6 +1471,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured"
+   ]
+  },
+  {
    "src": "192.168.1.98/unit/mcp-sweep.service",
    "dst": "192.168.1.102/unit/crapi-mcp.service",
    "ports": [
@@ -1881,20 +1621,20 @@
    ]
   },
   {
-   "src": "192.168.1.99/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.99/unit/cloudflared.service",
+   "dst": "192.168.1.100/podman-root/root/kong",
    "ports": [
-    3100
+    80
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.99/unit/cloudflared.service",
-   "dst": "192.168.1.100/podman-root/root/kong",
+   "src": "192.168.1.99/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    80
+    3100
    ],
    "how": [
     "observed"
@@ -7683,25 +7423,6 @@
    "description": "Prometheus node_exporter",
    "classified_by": "llm-cache"
   },
-  "192.168.1.91/unit/packagekit.service": {
-   "id": "192.168.1.91/unit/packagekit.service",
-   "host": "192.168.1.91",
-   "hosts": [
-    "192.168.1.91"
-   ],
-   "kind": "systemd",
-   "name": "packagekit",
-   "category": "ops",
-   "ai": false,
-   "purpose": "PackageKit Daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/packagekitd",
-   "user": "root",
-   "baseline": true,
-   "description": "PackageKit Daemon",
-   "classified_by": "rules"
-  },
   "192.168.1.91/unit/polkit.service": {
    "id": "192.168.1.91/unit/polkit.service",
    "host": "192.168.1.91",
@@ -11688,7 +11409,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Weekly lab digest and agent quality check.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "Fri *-*-* 06:55:00 America/Chicago",
    "detail": "/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports",
    "user": "root",
@@ -11797,13 +11518,13 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "AI traffic simulator on observability hub",
+   "purpose": "AI traffic simulator on hv-rocky-linux-1",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 82.1h)",
+   "description": "long-running python3 outside any service (up 106.1h)",
    "classified_by": "llm"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
