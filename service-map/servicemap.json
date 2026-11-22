@@ -1,21 +1,12 @@
 {
- "generated_at": "2026-11-21T05:40:14",
- "fingerprint": "82984c53a5123fe8",
- "change_summary": "1 changed",
+ "generated_at": "2026-11-22T05:40:15",
+ "fingerprint": "4d02c5ba4f406680",
+ "change_summary": "no component changes",
  "changes": {
   "first_run": false,
   "added": [],
   "removed": [],
-  "changed": [
-   {
-    "id": "192.168.1.98/unit/weekrollup.service",
-    "name": "weekrollup",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "failed",
-    "new": "inactive"
-   }
-  ],
+  "changed": [],
   "hosts": []
  },
  "hosts": {
@@ -254,7 +245,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-11-21 04:00:22",
+   "booted": "2026-11-22 04:00:24",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -296,7 +287,7 @@
      "component": "alloy"
     },
     {
-     "port": 39697,
+     "port": 35991,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1080,16 +1071,6 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "ports": [
-    19001
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.75/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
@@ -1100,10 +1081,10 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1114,6 +1095,16 @@
    "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
     19001
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
    ],
    "how": [
     "observed"
@@ -1195,6 +1186,16 @@
    "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1303,16 +1304,6 @@
   {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.91/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1621,20 +1612,20 @@
    ]
   },
   {
-   "src": "192.168.1.99/unit/cloudflared.service",
-   "dst": "192.168.1.100/podman-root/root/kong",
+   "src": "192.168.1.99/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    80
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.99/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.99/unit/cloudflared.service",
+   "dst": "192.168.1.100/podman-root/root/kong",
    "ports": [
-    3100
+    80
    ],
    "how": [
     "observed"
@@ -3094,6 +3085,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.76/unit/fwupd.service": {
+   "id": "192.168.1.76/unit/fwupd.service",
+   "host": "192.168.1.76",
+   "hosts": [
+    "192.168.1.76"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.76/unit/getty@tty1.service": {
@@ -6150,6 +6160,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/fwupd.service": {
+   "id": "192.168.1.90/unit/fwupd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.90/unit/getty@tty1.service": {
@@ -9414,6 +9443,25 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
+  "192.168.1.93/unit/fwupd.service": {
+   "id": "192.168.1.93/unit/fwupd.service",
+   "host": "192.168.1.93",
+   "hosts": [
+    "192.168.1.93"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
   "192.168.1.93/unit/getty@tty1.service": {
    "id": "192.168.1.93/unit/getty@tty1.service",
    "host": "192.168.1.93",
@@ -11518,14 +11566,14 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "AI traffic simulator on hv-rocky-linux-1",
+   "purpose": "long-running python3 outside any service (up 130.1h)",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 106.1h)",
-   "classified_by": "llm"
+   "description": "long-running python3 outside any service (up 130.1h)",
+   "classified_by": "rules"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
    "id": "192.168.1.99/unit/accounts-daemon.service",
@@ -12774,7 +12822,7 @@
    "category": "ops",
    "ai": false,
    "purpose": "dnf makecache",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/dnf makecache",
    "user": "root",
