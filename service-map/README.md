@@ -1,13 +1,23 @@
 # Lab service map
 
-Generated **2026-11-23 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-11-24 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- `patchwatch` on hv-rocky-linux-1: state inactive → failed
-- `labwatch` on hv-rocky-linux-1: state inactive → failed
-- `secnews` on hv-rocky-linux-1: state inactive → failed
-- `cvewatch` on hv-rocky-linux-1: state inactive → failed
+- ➕ `artex-artex-1` (docker on ubuntu-1)
+- ➕ `artex-postgres-1` (docker on ubuntu-1)
+- ➕ `192.168.1.78:9100 (reserved, not mapped)` (external on )
+- ➖ `alloy` (systemd on 192.168.1.90)
+- ➖ `homemovies-sync` (timer on 192.168.1.90)
+- ➖ `hv-kvp-daemon` (systemd on 192.168.1.90)
+- ➖ `hv-vss-daemon` (systemd on 192.168.1.90)
+- ➖ `jellyfin` (systemd on 192.168.1.90)
+- ➖ `multipathd` (systemd on 192.168.1.90)
+- ➖ `node_exporter` (systemd on 192.168.1.90)
+- ➖ `192.168.1.221:445` (external on )
+- `dvga` on hv-rocky-linux-4: state running → exited
+- `juice-shop` on hv-rocky-linux-4: state running → exited
+- host 192.168.1.90: RuntimeError: ssh: connect to host 192.168.1.90 port 22: No route to host
 
 ## AI agents & dependencies
 
@@ -49,6 +59,7 @@ flowchart LR
     nda547473["LM Studio (qwen3.8-27b, RTX 5090)<br/><small>external</small>"]
   end
   n48c4898e -->|8011,8012| nfaf72a42
+  n58c79f44 -->|8009| n0286a0d8
   n8dc796a2 -.->|4000| ne2915bec
   n8dc796a2 -.->|3100| n941b31c1
   n8dc796a2 -.->|9090| n02586a2d
@@ -62,7 +73,6 @@ flowchart LR
   n8203cbf4 -.->|9090| n02586a2d
   n8203cbf4 -.->|9093| n8f651301
   n5b143553 -.->|8009| n0286a0d8
-  n58c79f44 -.->|8009| n0286a0d8
   nce8753db -.->|4000| ne2915bec
   nce8753db -.->|3100| n941b31c1
   nce8753db -.->|9090| n02586a2d
@@ -87,8 +97,8 @@ flowchart LR
 | **rk1** `192.168.1.75` | Raspberry Pi 5 microk8s node running nginx ingress, vampi | 7 | 1 | 0 | 2 | alloy, node_exporter, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5, vampi |
 | **rk2** `192.168.1.76` | Raspberry Pi 5 microk8s node running nginx ingress, vampi | 7 | 1 | 0 | 2 | alloy, node_exporter, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5, vampi |
 | **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Apache, Twingate | 6 | 1 | 1 | 0 | alloy, glances, node_exporter, apache2, twingate-jade-limpet, scheduled-reboot, containerd, docker |
-| **jellyfin** `192.168.1.90` | Jellyfin media server, home movie sync | 6 | 1 | 0 | 0 | alloy, node_exporter, homemovies-sync, hv-kvp-daemon, hv-vss-daemon, jellyfin, multipathd |
-| **ubuntu-1** `192.168.1.91` | General-purpose Ubuntu VM with Docker and containerd. | 8 | 0 | 0 | 0 | alloy, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker |
+| 192.168.1.90 `192.168.1.90` | unreachable | | | | | |
+| **ubuntu-1** `192.168.1.91` |  | 8 | 0 | 2 | 0 | alloy, node_exporter, artex-artex-1, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, artex-postgres-1, containerd, docker |
 | **ubuntu-2** `192.168.1.92` | General-purpose Ubuntu VM with Docker and containerd. | 8 | 0 | 0 | 0 | alloy, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker |
 | **ubuntu-3** `192.168.1.93` | General-purpose Ubuntu VM with Docker and containerd. | 8 | 0 | 0 | 0 | alloy, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker |
 | **hv-rocky-linux-1** `192.168.1.98` | Observability hub, VulnNotes API, AI agents | 8 | 8 | 7 | 0 | 🤖 cvewatch, 🤖 generate_traffic.py, 🤖 labwatch, 🤖 llmredteam, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×5, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, containerd, docker |
@@ -105,7 +115,7 @@ flowchart LR
 | Component | Host | Runtime | Category | Purpose | Schedule / ports |
 |---|---|---|---|---|---|
 | cvewatch | hv-rocky-linux-1 | timer | AI agents | Matches CVEs to lab software. | *-*-* 06:30:00 America/Chicago |
-| generate_traffic.py | hv-rocky-linux-1 | process | AI agents | long-running python3 outside any service (up 154.1h) |  |
+| generate_traffic.py | hv-rocky-linux-1 | process | AI agents | long-running python3 outside any service (up 178.1h) |  |
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
 | mcp-heartbeat | hv-rocky-linux-1 | systemd | AI agents | Keeps Noname MCP session alive. |  |
@@ -177,30 +187,18 @@ flowchart LR
 
 </details>
 
-<details><summary><b>jellyfin</b> (192.168.1.90): 7 components</summary>
+<details><summary><b>ubuntu-1</b> (192.168.1.91): 10 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
-| hv-kvp-daemon | systemd | Ops & CI | Hyper-V key-value pair protocol daemon | running |  | `/usr/sbin/hv_kvp_daemon` |
-| hv-vss-daemon | systemd | Ops & CI | Hyper-V volume shadow copy daemon | running |  | `/usr/sbin/hv_vss_daemon` |
-| jellyfin | systemd | Ops & CI | Jellyfin media server for streaming home movies | running |  | `/usr/bin/jellyfin $JELLYFIN_WEB_OPT` |
-| multipathd | systemd | Ops & CI | Device-mapper multipath storage controller | running |  | `/sbin/multipathd` |
-| homemovies-sync | timer | Ops & CI | Daily Jellyfin Home Movies view maintenance job | inactive | *-*-* 03:00:00 | `/usr/local/bin/homemovies-sync.py` |
-
-</details>
-
-<details><summary><b>ubuntu-1</b> (192.168.1.91): 8 components</summary>
-
-| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
-|---|---|---|---|---|---|---|
-| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
-| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
+| artex-artex-1 | docker | Ops & CI |  | running | 0.0.0.0:8787->8787/tcp, 127.0.0.1:8788->8788/tcp | `artex:local` |
 | hv-fcopy-daemon | systemd | Ops & CI | Hyper-V file copy protocol daemon | running |  | `/usr/sbin/hv_fcopy_daemon` |
 | hv-kvp-daemon | systemd | Ops & CI | Hyper-V key-value pair protocol daemon | running |  | `/usr/sbin/hv_kvp_daemon` |
 | hv-vss-daemon | systemd | Ops & CI | Hyper-V volume shadow copy daemon | running |  | `/usr/sbin/hv_vss_daemon` |
 | multipathd | systemd | Ops & CI | Device-mapper multipath storage controller | running |  | `/sbin/multipathd` |
+| artex-postgres-1 | docker | Platform & data |  | running |  | `postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d` |
 | containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
 | docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 
@@ -240,7 +238,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| generate_traffic.py | process | AI agents (AI) | long-running python3 outside any service (up 154.1h) | running |  | `~/ai-sim/generate_traffic.py` |
+| generate_traffic.py | process | AI agents (AI) | long-running python3 outside any service (up 178.1h) | running |  | `~/ai-sim/generate_traffic.py` |
 | mcp-heartbeat | systemd | AI agents (AI) | Keeps Noname MCP session alive. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/mcp_heartbeat.py` |
 | mcp-sweep | systemd | AI agents (AI) | Runs read-only MCP sweeps. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/crapi_sweep.py` |
 | cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | failed | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
@@ -321,8 +319,8 @@ flowchart LR
 | crapi-identity | root podman | Lab target apps | crAPI identity service for vulnerable app | running |  | `docker.io/crapi/crapi-identity:latest` |
 | crapi-web | root podman | Lab target apps | crAPI web frontend for vulnerable app | running | 30080->80/tcp, 30443->443/tcp, 8443->443/tcp | `docker.io/crapi/crapi-web:latest` |
 | crapi-workshop | root podman | Lab target apps | crAPI workshop service for vulnerable app | running |  | `docker.io/crapi/crapi-workshop:latest` |
-| dvga | root podman | Lab target apps | Intentionally vulnerable API application for testing | running | 5013->5013/tcp | `docker.io/dolevf/dvga:latest` |
-| juice-shop | root podman | Lab target apps | Intentionally vulnerable web application for testing | running | 3000->3000/tcp | `docker.io/bkimminich/juice-shop:latest` |
+| dvga | root podman | Lab target apps | Intentionally vulnerable API application for testing | exited | 5013->5013/tcp | `docker.io/dolevf/dvga:latest` |
+| juice-shop | root podman | Lab target apps | Intentionally vulnerable web application for testing | exited | 3000->3000/tcp | `docker.io/bkimminich/juice-shop:latest` |
 | mailhog | root podman | Lab target apps | Mail catcher for vulnerable app testing | running | 8025->8025/tcp | `docker.io/crapi/mailhog:latest` |
 
 </details>
@@ -343,4 +341,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint f71c73927d7c5f57 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint a427232d28773c96 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
