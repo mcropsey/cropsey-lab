@@ -1,23 +1,32 @@
 {
- "generated_at": "2026-11-24T05:40:35",
- "fingerprint": "a427232d28773c96",
- "change_summary": "+3 (artex-artex-1, artex-postgres-1, 192.168.1.78:9100 (reserved, not mapped)); -8 (alloy, homemovies-sync, hv-kvp-daemon, hv-vss-daemon\u2026); 2 changed; 1 host changes",
+ "generated_at": "2026-11-26T05:40:40",
+ "fingerprint": "d6720d44eb6f0ba8",
+ "change_summary": "+1 (loki-proxy); -3 (kong-3.6.1-old, kong-3.9.4-src4-old, 192.168.1.78:9100 (reserved, not mapped)); 4 changed",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "192.168.1.91/docker/root/artex-artex-1",
-    "name": "artex-artex-1",
-    "host": "192.168.1.91",
+    "id": "192.168.1.98/docker/root/loki-proxy",
+    "name": "loki-proxy",
+    "host": "192.168.1.98",
     "kind": "docker",
-    "category": "ops"
+    "category": "observability"
+   }
+  ],
+  "removed": [
+   {
+    "id": "192.168.1.100/podman-root/root/kong-3.6.1-old",
+    "name": "kong-3.6.1-old",
+    "host": "192.168.1.100",
+    "kind": "podman-root",
+    "category": "network"
    },
    {
-    "id": "192.168.1.91/docker/root/artex-postgres-1",
-    "name": "artex-postgres-1",
-    "host": "192.168.1.91",
-    "kind": "docker",
-    "category": "platform"
+    "id": "192.168.1.100/podman-root/root/kong-3.9.4-src4-old",
+    "name": "kong-3.9.4-src4-old",
+    "host": "192.168.1.100",
+    "kind": "podman-root",
+    "category": "network"
    },
    {
     "id": "ext/192.168.1.78:9100",
@@ -27,89 +36,41 @@
     "category": "ops"
    }
   ],
-  "removed": [
-   {
-    "id": "192.168.1.90/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.90/unit/homemovies-sync.service",
-    "name": "homemovies-sync",
-    "host": "192.168.1.90",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/jellyfin.service",
-    "name": "jellyfin",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "ext/192.168.1.221:445",
-    "name": "192.168.1.221:445",
-    "host": "",
-    "kind": "external",
-    "category": "ops"
-   }
-  ],
   "changed": [
-   {
-    "id": "192.168.1.101/podman-root/root/dvga",
-    "name": "dvga",
-    "host": "192.168.1.101",
-    "field": "state",
-    "old": "running",
-    "new": "exited"
-   },
    {
     "id": "192.168.1.101/podman-root/root/juice-shop",
     "name": "juice-shop",
     "host": "192.168.1.101",
     "field": "state",
+    "old": "exited",
+    "new": "running"
+   },
+   {
+    "id": "192.168.1.102/podman-root/root/vampi-mcp",
+    "name": "vampi-mcp",
+    "host": "192.168.1.102",
+    "field": "state",
     "old": "running",
     "new": "exited"
+   },
+   {
+    "id": "192.168.1.101/podman-root/root/dvga",
+    "name": "dvga",
+    "host": "192.168.1.101",
+    "field": "state",
+    "old": "exited",
+    "new": "running"
+   },
+   {
+    "id": "192.168.1.98/unit/secnews.service",
+    "name": "secnews",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "failed",
+    "new": "inactive"
    }
   ],
-  "hosts": [
-   {
-    "ip": "192.168.1.90",
-    "name": "192.168.1.90",
-    "error": "RuntimeError: ssh: connect to host 192.168.1.90 port 22: No route to host"
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -347,9 +308,9 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-11-24 04:01:08",
+   "booted": "2026-11-26 04:00:25",
    "cpus": 4,
-   "mem_gb": 7.7,
+   "mem_gb": 7.8,
    "error": "",
    "listen": [
     {
@@ -360,7 +321,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.54",
+     "addr": "127.0.0.53%lo",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -389,7 +350,7 @@
      "component": "alloy"
     },
     {
-     "port": 42435,
+     "port": 42197,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -468,7 +429,7 @@
      "component": "containerd"
     }
    ],
-   "role": ""
+   "role": "Ubuntu general-purpose VM with Artex, Postgres, Docker"
   },
   "192.168.1.92": {
    "ip": "192.168.1.92",
@@ -586,9 +547,15 @@
     },
     {
      "port": 3100,
-     "addr": "*",
+     "addr": "127.0.0.1",
      "process": "loki",
      "component": "loki"
+    },
+    {
+     "port": 3100,
+     "addr": "192.168.1.98",
+     "process": "nginx",
+     "component": "loki-proxy"
     },
     {
      "port": 8000,
@@ -645,7 +612,7 @@
      "component": "alloy"
     }
    ],
-   "role": "Observability hub, VulnNotes API, AI agents"
+   "role": "Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -881,7 +848,7 @@
      "component": "docker"
     }
    ],
-   "role": "Kong gateway, Jenkins CI, Docker, containerd"
+   "role": "Kong gateway and Jenkins CI host"
   },
   "192.168.1.101": {
    "ip": "192.168.1.101",
@@ -912,7 +879,19 @@
      "component": "cups"
     },
     {
+     "port": 3000,
+     "addr": "0.0.0.0",
+     "process": "conmon",
+     "component": ""
+    },
+    {
      "port": 4000,
+     "addr": "0.0.0.0",
+     "process": "conmon",
+     "component": ""
+    },
+    {
+     "port": 5013,
      "addr": "0.0.0.0",
      "process": "conmon",
      "component": ""
@@ -1001,12 +980,6 @@
      "addr": "::1",
      "process": "cupsd",
      "component": "cups"
-    },
-    {
-     "port": 5000,
-     "addr": "0.0.0.0",
-     "process": "conmon",
-     "component": ""
     },
     {
      "port": 8009,
@@ -1253,16 +1226,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.78:9100",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.102/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
@@ -1277,16 +1240,6 @@
    "ports": [
     8011,
     8012
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
-   "ports": [
-    9882
    ],
    "how": [
     "observed"
@@ -1314,7 +1267,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
+   "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1324,9 +1277,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
+   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
    "ports": [
-    9100
+    9882
    ],
    "how": [
     "observed"
@@ -1403,19 +1356,8 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/mcp-sweep.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
-   ],
-   "how": [
-    "configured",
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/unit/node_exporter.service",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1428,6 +1370,16 @@
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.100/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1565,6 +1517,16 @@
   },
   {
    "src": "192.168.1.98/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/mcp-sweep.service",
    "dst": "192.168.1.102/unit/crapi-mcp.service",
    "ports": [
     8009
@@ -6026,7 +5988,7 @@
    "name": "artex-artex-1",
    "category": "ops",
    "ai": false,
-   "purpose": "",
+   "purpose": "Local Artex operations service",
    "state": "running",
    "ports": [
     "0.0.0.0:8787->8787/tcp",
@@ -6037,7 +5999,7 @@
    "user": "root",
    "group": "artex",
    "baseline": false,
-   "classified_by": "rules"
+   "classified_by": "llm"
   },
   "192.168.1.91/docker/root/artex-postgres-1": {
    "id": "192.168.1.91/docker/root/artex-postgres-1",
@@ -6049,7 +6011,7 @@
    "name": "artex-postgres-1",
    "category": "platform",
    "ai": false,
-   "purpose": "",
+   "purpose": "PostgreSQL database for Artex",
    "state": "running",
    "ports": [],
    "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
@@ -6057,7 +6019,7 @@
    "user": "root",
    "group": "artex",
    "baseline": false,
-   "classified_by": "rules"
+   "classified_by": "llm"
   },
   "192.168.1.91/unit/ModemManager.service": {
    "id": "192.168.1.91/unit/ModemManager.service",
@@ -8468,6 +8430,25 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
+  "192.168.1.93/unit/fwupd.service": {
+   "id": "192.168.1.93/unit/fwupd.service",
+   "host": "192.168.1.93",
+   "hosts": [
+    "192.168.1.93"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
   "192.168.1.93/unit/getty@tty1.service": {
    "id": "192.168.1.93/unit/getty@tty1.service",
    "host": "192.168.1.93",
@@ -9301,6 +9282,26 @@
    "baseline": true,
    "description": "cron (dir)",
    "classified_by": "rules"
+  },
+  "192.168.1.98/docker/root/loki-proxy": {
+   "id": "192.168.1.98/docker/root/loki-proxy",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "docker",
+   "name": "loki-proxy",
+   "category": "observability",
+   "ai": false,
+   "purpose": "Nginx reverse proxy for Loki logs on observability hub.",
+   "state": "running",
+   "ports": [],
+   "image": "nginx:1.28.0-alpine",
+   "detail": "nginx:1.28.0-alpine",
+   "user": "root",
+   "group": "monitoring",
+   "baseline": false,
+   "classified_by": "llm"
   },
   "192.168.1.98/docker/root/vnotes": {
    "id": "192.168.1.98/docker/root/vnotes",
@@ -10159,7 +10160,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Creates daily cybersecurity news digest.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "*-*-* 06:00:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/secnews:latest",
    "user": "root",
@@ -10572,14 +10573,14 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "long-running python3 outside any service (up 178.1h)",
+   "purpose": "Long-running AI traffic simulator generating LLM requests.",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 178.1h)",
-   "classified_by": "rules"
+   "description": "long-running python3 outside any service (up 226.1h)",
+   "classified_by": "llm"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
    "id": "192.168.1.99/unit/accounts-daemon.service",
@@ -11447,52 +11448,6 @@
    "ports": [],
    "image": "docker.io/library/postgres:16",
    "detail": "docker.io/library/postgres:16",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.100/podman-root/root/kong-3.6.1-old": {
-   "id": "192.168.1.100/podman-root/root/kong-3.6.1-old",
-   "host": "192.168.1.100",
-   "hosts": [
-    "192.168.1.100"
-   ],
-   "kind": "podman-root",
-   "name": "kong-3.6.1-old",
-   "category": "network",
-   "ai": false,
-   "purpose": "Old Kong API gateway on hv-rocky-linux-3.",
-   "state": "exited",
-   "ports": [
-    "80->8000/tcp",
-    "8001->8001/tcp"
-   ],
-   "image": "localhost/kong-noname:3.6-5.0.1-src4",
-   "detail": "localhost/kong-noname:3.6-5.0.1-src4",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.100/podman-root/root/kong-3.9.4-src4-old": {
-   "id": "192.168.1.100/podman-root/root/kong-3.9.4-src4-old",
-   "host": "192.168.1.100",
-   "hosts": [
-    "192.168.1.100"
-   ],
-   "kind": "podman-root",
-   "name": "kong-3.9.4-src4-old",
-   "category": "network",
-   "ai": false,
-   "purpose": "Old Kong API gateway instance",
-   "state": "exited",
-   "ports": [
-    "80->8000/tcp",
-    "8001->8001/tcp"
-   ],
-   "image": "localhost/kong-noname:3.9.4-5.0.1-src4",
-   "detail": "localhost/kong-noname:3.9.4-5.0.1-src4",
    "user": "root",
    "group": "",
    "baseline": false,
@@ -12511,7 +12466,7 @@
    "category": "app",
    "ai": false,
    "purpose": "Intentionally vulnerable web application for testing",
-   "state": "exited",
+   "state": "running",
    "ports": [
     "3000->3000/tcp"
    ],
@@ -12533,7 +12488,7 @@
    "category": "app",
    "ai": false,
    "purpose": "Intentionally vulnerable API application for testing",
-   "state": "exited",
+   "state": "running",
    "ports": [
     "5013->5013/tcp"
    ],
@@ -12559,6 +12514,28 @@
    "ports": [],
    "image": "docker.io/library/postgres:16.15",
    "detail": "docker.io/library/postgres:16.15",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.101/podman-root/root/litellm": {
+   "id": "192.168.1.101/podman-root/root/litellm",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "podman-root",
+   "name": "litellm",
+   "category": "ai-platform",
+   "ai": true,
+   "purpose": "LiteLLM gateway for AI model routing",
+   "state": "running",
+   "ports": [
+    "4000->4000/tcp"
+   ],
+   "image": "ghcr.io/berriai/litellm:v1.108.11",
+   "detail": "ghcr.io/berriai/litellm:v1.108.11",
    "user": "root",
    "group": "",
    "baseline": false,
@@ -12773,140 +12750,156 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/podman-root/root/litellm": {
-   "id": "192.168.1.101/podman-root/root/litellm",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "podman-root",
-   "name": "litellm",
-   "category": "ai-platform",
-   "ai": true,
-   "purpose": "LiteLLM gateway for AI model routing",
-   "state": "running",
-   "ports": [
-    "4000->4000/tcp"
-   ],
-   "image": "ghcr.io/berriai/litellm:v1.108.11",
-   "detail": "ghcr.io/berriai/litellm:v1.108.11",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.101/unit/4b408e171e392af187ba4b1f5279430c8ad047080feb85bb9c9fcff5c500e956-3262484bdef01092.service": {
-   "id": "192.168.1.101/unit/4b408e171e392af187ba4b1f5279430c8ad047080feb85bb9c9fcff5c500e956-3262484bdef01092.service",
+  "192.168.1.101/unit/0e022b10a47e26e42e7975b9671b4200d41b66184e4ea369af3cad461d9fa4d7-59b901c551c41e56.service": {
+   "id": "192.168.1.101/unit/0e022b10a47e26e42e7975b9671b4200d41b66184e4ea369af3cad461d9fa4d7-59b901c551c41e56.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "4b408e171e392af187ba4b1f5279430c8ad047080feb85bb9c9fcff5c500e956-3262484bdef01092",
+   "name": "0e022b10a47e26e42e7975b9671b4200d41b66184e4ea369af3cad461d9fa4d7-59b901c551c41e56",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 4b408e171e392af187ba4b1f5279430c8ad047080feb85bb9c9fcff5c500e956",
+   "purpose": "/usr/bin/podman healthcheck run 0e022b10a47e26e42e7975b9671b4200d41b66184e4ea369af3cad461d9fa4d7",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 4b408e171e392af187ba4b1f5279430c8ad047080feb85bb9c9fcff5c500e956",
+   "description": "/usr/bin/podman healthcheck run 0e022b10a47e26e42e7975b9671b4200d41b66184e4ea369af3cad461d9fa4d7",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/696a5bc835f6eb92f6de6c5a3ea5d7a6b2b73f35ce51b070d09786f8ab8b52de-33f62e708623c237.service": {
-   "id": "192.168.1.101/unit/696a5bc835f6eb92f6de6c5a3ea5d7a6b2b73f35ce51b070d09786f8ab8b52de-33f62e708623c237.service",
+  "192.168.1.101/unit/23921ffc6925bb93d4d7bb51b69fb31061a3f1f4cd3eeac63753c3c9bd5072db-7a34f16045bb7c03.service": {
+   "id": "192.168.1.101/unit/23921ffc6925bb93d4d7bb51b69fb31061a3f1f4cd3eeac63753c3c9bd5072db-7a34f16045bb7c03.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "696a5bc835f6eb92f6de6c5a3ea5d7a6b2b73f35ce51b070d09786f8ab8b52de-33f62e708623c237",
+   "name": "23921ffc6925bb93d4d7bb51b69fb31061a3f1f4cd3eeac63753c3c9bd5072db-7a34f16045bb7c03",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 696a5bc835f6eb92f6de6c5a3ea5d7a6b2b73f35ce51b070d09786f8ab8b52de",
+   "purpose": "/usr/bin/podman healthcheck run 23921ffc6925bb93d4d7bb51b69fb31061a3f1f4cd3eeac63753c3c9bd5072db",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 696a5bc835f6eb92f6de6c5a3ea5d7a6b2b73f35ce51b070d09786f8ab8b52de",
+   "description": "/usr/bin/podman healthcheck run 23921ffc6925bb93d4d7bb51b69fb31061a3f1f4cd3eeac63753c3c9bd5072db",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/69a8ee16bc4ef18f295f2959261dc00187dcd3a759ecdeb134bed7c80112b9f3-40e52368540d7e14.service": {
-   "id": "192.168.1.101/unit/69a8ee16bc4ef18f295f2959261dc00187dcd3a759ecdeb134bed7c80112b9f3-40e52368540d7e14.service",
+  "192.168.1.101/unit/264bd0b32375c6bcc38b82a14bb176824464293f0e7011fb624634878e1bc6ea-23c5ef40c009cb06.service": {
+   "id": "192.168.1.101/unit/264bd0b32375c6bcc38b82a14bb176824464293f0e7011fb624634878e1bc6ea-23c5ef40c009cb06.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "69a8ee16bc4ef18f295f2959261dc00187dcd3a759ecdeb134bed7c80112b9f3-40e52368540d7e14",
+   "name": "264bd0b32375c6bcc38b82a14bb176824464293f0e7011fb624634878e1bc6ea-23c5ef40c009cb06",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 69a8ee16bc4ef18f295f2959261dc00187dcd3a759ecdeb134bed7c80112b9f3",
+   "purpose": "/usr/bin/podman healthcheck run 264bd0b32375c6bcc38b82a14bb176824464293f0e7011fb624634878e1bc6ea",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 69a8ee16bc4ef18f295f2959261dc00187dcd3a759ecdeb134bed7c80112b9f3",
+   "description": "/usr/bin/podman healthcheck run 264bd0b32375c6bcc38b82a14bb176824464293f0e7011fb624634878e1bc6ea",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/6d343c964c07ca7cd734cbb5714c1655ee5040ee6440840656bd013507248f1a-430c73466b885e67.service": {
-   "id": "192.168.1.101/unit/6d343c964c07ca7cd734cbb5714c1655ee5040ee6440840656bd013507248f1a-430c73466b885e67.service",
+  "192.168.1.101/unit/4234949ea73aa8a2e1cbb5ce5fe7103d3afb8a624ed7c06173b13734eee5d73f-791f42f49d2dbd48.service": {
+   "id": "192.168.1.101/unit/4234949ea73aa8a2e1cbb5ce5fe7103d3afb8a624ed7c06173b13734eee5d73f-791f42f49d2dbd48.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "6d343c964c07ca7cd734cbb5714c1655ee5040ee6440840656bd013507248f1a-430c73466b885e67",
+   "name": "4234949ea73aa8a2e1cbb5ce5fe7103d3afb8a624ed7c06173b13734eee5d73f-791f42f49d2dbd48",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 6d343c964c07ca7cd734cbb5714c1655ee5040ee6440840656bd013507248f1a",
+   "purpose": "/usr/bin/podman healthcheck run 4234949ea73aa8a2e1cbb5ce5fe7103d3afb8a624ed7c06173b13734eee5d73f",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 6d343c964c07ca7cd734cbb5714c1655ee5040ee6440840656bd013507248f1a",
+   "description": "/usr/bin/podman healthcheck run 4234949ea73aa8a2e1cbb5ce5fe7103d3afb8a624ed7c06173b13734eee5d73f",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/9a810838deedcc5d0556d9c4861a1cc58f08d1b7a3ebd3d9a28845cde3b9e767-1919222e3a6a486a.service": {
-   "id": "192.168.1.101/unit/9a810838deedcc5d0556d9c4861a1cc58f08d1b7a3ebd3d9a28845cde3b9e767-1919222e3a6a486a.service",
+  "192.168.1.101/unit/55a33435578c3589f689ff8d63087e29c35c06018ef198bc5cabaa0a0815d9a9-32f41c23141898eb.service": {
+   "id": "192.168.1.101/unit/55a33435578c3589f689ff8d63087e29c35c06018ef198bc5cabaa0a0815d9a9-32f41c23141898eb.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "9a810838deedcc5d0556d9c4861a1cc58f08d1b7a3ebd3d9a28845cde3b9e767-1919222e3a6a486a",
+   "name": "55a33435578c3589f689ff8d63087e29c35c06018ef198bc5cabaa0a0815d9a9-32f41c23141898eb",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 9a810838deedcc5d0556d9c4861a1cc58f08d1b7a3ebd3d9a28845cde3b9e767",
+   "purpose": "/usr/bin/podman healthcheck run 55a33435578c3589f689ff8d63087e29c35c06018ef198bc5cabaa0a0815d9a9",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 9a810838deedcc5d0556d9c4861a1cc58f08d1b7a3ebd3d9a28845cde3b9e767",
+   "description": "/usr/bin/podman healthcheck run 55a33435578c3589f689ff8d63087e29c35c06018ef198bc5cabaa0a0815d9a9",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/a890bcfcdd24d679d1819a225bd9b68a0af78cd669ff5cb8f561c42ae3e9d2a4-2f3ec8f65bf4be10.service": {
-   "id": "192.168.1.101/unit/a890bcfcdd24d679d1819a225bd9b68a0af78cd669ff5cb8f561c42ae3e9d2a4-2f3ec8f65bf4be10.service",
+  "192.168.1.101/unit/65a353be1c2a6cecad23cdddd8ff920efec3cc21bd572036bf83b079612875ca-55d73fc221cf7827.service": {
+   "id": "192.168.1.101/unit/65a353be1c2a6cecad23cdddd8ff920efec3cc21bd572036bf83b079612875ca-55d73fc221cf7827.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "a890bcfcdd24d679d1819a225bd9b68a0af78cd669ff5cb8f561c42ae3e9d2a4-2f3ec8f65bf4be10",
+   "name": "65a353be1c2a6cecad23cdddd8ff920efec3cc21bd572036bf83b079612875ca-55d73fc221cf7827",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run a890bcfcdd24d679d1819a225bd9b68a0af78cd669ff5cb8f561c42ae3e9d2a4",
+   "purpose": "/usr/bin/podman healthcheck run 65a353be1c2a6cecad23cdddd8ff920efec3cc21bd572036bf83b079612875ca",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run a890bcfcdd24d679d1819a225bd9b68a0af78cd669ff5cb8f561c42ae3e9d2a4",
+   "description": "/usr/bin/podman healthcheck run 65a353be1c2a6cecad23cdddd8ff920efec3cc21bd572036bf83b079612875ca",
+   "classified_by": "rules"
+  },
+  "192.168.1.101/unit/7878e636a8eb9eb5b7b9cc82edd1acf7358b1ac97bfb69f6fa7dbe25a71e2c45-3e09b6266d214bd3.service": {
+   "id": "192.168.1.101/unit/7878e636a8eb9eb5b7b9cc82edd1acf7358b1ac97bfb69f6fa7dbe25a71e2c45-3e09b6266d214bd3.service",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "timer",
+   "name": "7878e636a8eb9eb5b7b9cc82edd1acf7358b1ac97bfb69f6fa7dbe25a71e2c45-3e09b6266d214bd3",
+   "category": "platform",
+   "ai": false,
+   "purpose": "/usr/bin/podman healthcheck run 7878e636a8eb9eb5b7b9cc82edd1acf7358b1ac97bfb69f6fa7dbe25a71e2c45",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/bin/podman healthcheck",
+   "user": "root",
+   "baseline": true,
+   "description": "/usr/bin/podman healthcheck run 7878e636a8eb9eb5b7b9cc82edd1acf7358b1ac97bfb69f6fa7dbe25a71e2c45",
+   "classified_by": "rules"
+  },
+  "192.168.1.101/unit/7fe4106d3413c613925231be823991dcfb09b486f4596c1b22f0930824ca9db7-3999fa3394533da1.service": {
+   "id": "192.168.1.101/unit/7fe4106d3413c613925231be823991dcfb09b486f4596c1b22f0930824ca9db7-3999fa3394533da1.service",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "timer",
+   "name": "7fe4106d3413c613925231be823991dcfb09b486f4596c1b22f0930824ca9db7-3999fa3394533da1",
+   "category": "platform",
+   "ai": false,
+   "purpose": "/usr/bin/podman healthcheck run 7fe4106d3413c613925231be823991dcfb09b486f4596c1b22f0930824ca9db7",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/bin/podman healthcheck",
+   "user": "root",
+   "baseline": true,
+   "description": "/usr/bin/podman healthcheck run 7fe4106d3413c613925231be823991dcfb09b486f4596c1b22f0930824ca9db7",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/accounts-daemon.service": {
@@ -13004,25 +12997,6 @@
    "description": "Avahi mDNS/DNS-SD Stack",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/bc9e0fae662dcbc564924bd3c4ab3ec29d7c658e36bcfb08916eb9421a0b9a59-528e1bd76237c0b4.service": {
-   "id": "192.168.1.101/unit/bc9e0fae662dcbc564924bd3c4ab3ec29d7c658e36bcfb08916eb9421a0b9a59-528e1bd76237c0b4.service",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "timer",
-   "name": "bc9e0fae662dcbc564924bd3c4ab3ec29d7c658e36bcfb08916eb9421a0b9a59-528e1bd76237c0b4",
-   "category": "platform",
-   "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run bc9e0fae662dcbc564924bd3c4ab3ec29d7c658e36bcfb08916eb9421a0b9a59",
-   "state": "inactive",
-   "schedule": "",
-   "detail": "/usr/bin/podman healthcheck",
-   "user": "root",
-   "baseline": true,
-   "description": "/usr/bin/podman healthcheck run bc9e0fae662dcbc564924bd3c4ab3ec29d7c658e36bcfb08916eb9421a0b9a59",
-   "classified_by": "rules"
-  },
   "192.168.1.101/unit/c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5-767cba602f42792f.service": {
    "id": "192.168.1.101/unit/c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5-767cba602f42792f.service",
    "host": "192.168.1.101",
@@ -13042,23 +13016,23 @@
    "description": "/usr/bin/podman healthcheck run c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/c8aaf3dd24c40be77690c38d9b97e2cc97bd3eeb7d544e44f86fb67320dbdf5c-582619ace924f205.service": {
-   "id": "192.168.1.101/unit/c8aaf3dd24c40be77690c38d9b97e2cc97bd3eeb7d544e44f86fb67320dbdf5c-582619ace924f205.service",
+  "192.168.1.101/unit/c6780fec3bbe30160db366f6cc8edce2e2b318f271decd807ed74faca6db70ca-11d99a97e8ac94bc.service": {
+   "id": "192.168.1.101/unit/c6780fec3bbe30160db366f6cc8edce2e2b318f271decd807ed74faca6db70ca-11d99a97e8ac94bc.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "c8aaf3dd24c40be77690c38d9b97e2cc97bd3eeb7d544e44f86fb67320dbdf5c-582619ace924f205",
+   "name": "c6780fec3bbe30160db366f6cc8edce2e2b318f271decd807ed74faca6db70ca-11d99a97e8ac94bc",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run c8aaf3dd24c40be77690c38d9b97e2cc97bd3eeb7d544e44f86fb67320dbdf5c",
+   "purpose": "/usr/bin/podman healthcheck run c6780fec3bbe30160db366f6cc8edce2e2b318f271decd807ed74faca6db70ca",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run c8aaf3dd24c40be77690c38d9b97e2cc97bd3eeb7d544e44f86fb67320dbdf5c",
+   "description": "/usr/bin/podman healthcheck run c6780fec3bbe30160db366f6cc8edce2e2b318f271decd807ed74faca6db70ca",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/chronyd.service": {
@@ -13135,25 +13109,6 @@
    "user": "root",
    "baseline": true,
    "description": "CUPS Scheduler",
-   "classified_by": "rules"
-  },
-  "192.168.1.101/unit/da3284d47b835ad9c64ca0395a56baefd95c7f7987a89d0d1a4f32d42d13572f-88d2e885a90e847.service": {
-   "id": "192.168.1.101/unit/da3284d47b835ad9c64ca0395a56baefd95c7f7987a89d0d1a4f32d42d13572f-88d2e885a90e847.service",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "timer",
-   "name": "da3284d47b835ad9c64ca0395a56baefd95c7f7987a89d0d1a4f32d42d13572f-88d2e885a90e847",
-   "category": "platform",
-   "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run da3284d47b835ad9c64ca0395a56baefd95c7f7987a89d0d1a4f32d42d13572f",
-   "state": "inactive",
-   "schedule": "",
-   "detail": "/usr/bin/podman healthcheck",
-   "user": "root",
-   "baseline": true,
-   "description": "/usr/bin/podman healthcheck run da3284d47b835ad9c64ca0395a56baefd95c7f7987a89d0d1a4f32d42d13572f",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/dbus-broker.service": {
@@ -13866,7 +13821,7 @@
    "category": "ai-platform",
    "ai": true,
    "purpose": "VAmPI MCP server for AI tool access",
-   "state": "running",
+   "state": "exited",
    "ports": [
     "5000->5000/tcp"
    ],
@@ -15149,20 +15104,6 @@
    "purpose": "External endpoint for lab operations.",
    "state": "",
    "detail": "192.168.1.221:9182",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "ext/192.168.1.78:9100": {
-   "id": "ext/192.168.1.78:9100",
-   "host": "",
-   "hosts": [],
-   "kind": "external",
-   "name": "192.168.1.78:9100 (reserved, not mapped)",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Reserved lab endpoint not mapped to software",
-   "state": "",
-   "detail": "192.168.1.78:9100",
    "baseline": false,
    "classified_by": "llm-cache"
   },
