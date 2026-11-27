@@ -1,69 +1,39 @@
 {
- "generated_at": "2026-11-26T05:40:40",
- "fingerprint": "d6720d44eb6f0ba8",
- "change_summary": "+1 (loki-proxy); -3 (kong-3.6.1-old, kong-3.9.4-src4-old, 192.168.1.78:9100 (reserved, not mapped)); 4 changed",
+ "generated_at": "2026-11-27T05:40:34",
+ "fingerprint": "86ffc521e4a8add4",
+ "change_summary": "4 changed",
  "changes": {
   "first_run": false,
-  "added": [
-   {
-    "id": "192.168.1.98/docker/root/loki-proxy",
-    "name": "loki-proxy",
-    "host": "192.168.1.98",
-    "kind": "docker",
-    "category": "observability"
-   }
-  ],
-  "removed": [
-   {
-    "id": "192.168.1.100/podman-root/root/kong-3.6.1-old",
-    "name": "kong-3.6.1-old",
-    "host": "192.168.1.100",
-    "kind": "podman-root",
-    "category": "network"
-   },
-   {
-    "id": "192.168.1.100/podman-root/root/kong-3.9.4-src4-old",
-    "name": "kong-3.9.4-src4-old",
-    "host": "192.168.1.100",
-    "kind": "podman-root",
-    "category": "network"
-   },
-   {
-    "id": "ext/192.168.1.78:9100",
-    "name": "192.168.1.78:9100 (reserved, not mapped)",
-    "host": "",
-    "kind": "external",
-    "category": "ops"
-   }
-  ],
+  "added": [],
+  "removed": [],
   "changed": [
    {
     "id": "192.168.1.101/podman-root/root/juice-shop",
     "name": "juice-shop",
     "host": "192.168.1.101",
     "field": "state",
-    "old": "exited",
-    "new": "running"
-   },
-   {
-    "id": "192.168.1.102/podman-root/root/vampi-mcp",
-    "name": "vampi-mcp",
-    "host": "192.168.1.102",
-    "field": "state",
     "old": "running",
     "new": "exited"
    },
    {
-    "id": "192.168.1.101/podman-root/root/dvga",
-    "name": "dvga",
-    "host": "192.168.1.101",
+    "id": "192.168.1.98/unit/patchwatch.service",
+    "name": "patchwatch",
+    "host": "192.168.1.98",
     "field": "state",
-    "old": "exited",
-    "new": "running"
+    "old": "failed",
+    "new": "inactive"
    },
    {
-    "id": "192.168.1.98/unit/secnews.service",
-    "name": "secnews",
+    "id": "192.168.1.98/unit/cvewatch.service",
+    "name": "cvewatch",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "failed",
+    "new": "inactive"
+   },
+   {
+    "id": "192.168.1.98/unit/labwatch.service",
+    "name": "labwatch",
     "host": "192.168.1.98",
     "field": "state",
     "old": "failed",
@@ -308,7 +278,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-11-26 04:00:25",
+   "booted": "2026-11-27 04:00:37",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -350,7 +320,7 @@
      "component": "alloy"
     },
     {
-     "port": 42197,
+     "port": 43891,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -879,12 +849,6 @@
      "component": "cups"
     },
     {
-     "port": 3000,
-     "addr": "0.0.0.0",
-     "process": "conmon",
-     "component": ""
-    },
-    {
      "port": 4000,
      "addr": "0.0.0.0",
      "process": "conmon",
@@ -1135,20 +1099,20 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
@@ -1225,6 +1189,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.102/unit/prometheus-podman-exporter.service",
    "ports": [
@@ -1260,6 +1234,27 @@
    "dst": "192.168.1.99/unit/k3s.service",
    "ports": [
     10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured",
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1350,26 +1345,6 @@
    "dst": "192.168.1.91/unit/node_exporter.service",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -1510,16 +1485,6 @@
    "dst": "192.168.1.98/docker/root/alertmanager",
    "ports": [
     9093
-   ],
-   "how": [
-    "configured"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/mcp-heartbeat.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
    ],
    "how": [
     "configured"
@@ -5999,7 +5964,7 @@
    "user": "root",
    "group": "artex",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.91/docker/root/artex-postgres-1": {
    "id": "192.168.1.91/docker/root/artex-postgres-1",
@@ -6019,7 +5984,7 @@
    "user": "root",
    "group": "artex",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.91/unit/ModemManager.service": {
    "id": "192.168.1.91/unit/ModemManager.service",
@@ -8430,25 +8395,6 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
-  "192.168.1.93/unit/fwupd.service": {
-   "id": "192.168.1.93/unit/fwupd.service",
-   "host": "192.168.1.93",
-   "hosts": [
-    "192.168.1.93"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
-   "classified_by": "rules"
-  },
   "192.168.1.93/unit/getty@tty1.service": {
    "id": "192.168.1.93/unit/getty@tty1.service",
    "host": "192.168.1.93",
@@ -9301,7 +9247,7 @@
    "user": "root",
    "group": "monitoring",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.98/docker/root/vnotes": {
    "id": "192.168.1.98/docker/root/vnotes",
@@ -9666,7 +9612,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Matches CVEs to lab software.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "*-*-* 06:30:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -9856,7 +9802,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Generates lab health briefings.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "*-*-* 06:15:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -10065,7 +10011,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Daily AI patch and image drift planning",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "*-*-* 06:45:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -10573,13 +10519,13 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "Long-running AI traffic simulator generating LLM requests.",
+   "purpose": "Long-running AI traffic simulator on hv-rocky-linux-1.",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 226.1h)",
+   "description": "long-running python3 outside any service (up 250.1h)",
    "classified_by": "llm"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
@@ -12466,7 +12412,7 @@
    "category": "app",
    "ai": false,
    "purpose": "Intentionally vulnerable web application for testing",
-   "state": "running",
+   "state": "exited",
    "ports": [
     "3000->3000/tcp"
    ],
