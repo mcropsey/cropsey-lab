@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T05:40:39",
- "fingerprint": "5bf25627471fe5e5",
+ "generated_at": "2026-11-30T05:40:24",
+ "fingerprint": "a9819f0b4ce187e7",
  "change_summary": "no component changes",
  "changes": {
   "first_run": false,
@@ -245,7 +245,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-11-29 04:00:38",
+   "booted": "2026-11-30 04:00:35",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -287,7 +287,7 @@
      "component": "alloy"
     },
     {
-     "port": 39451,
+     "port": 46509,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1046,20 +1046,20 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.75/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1116,40 +1116,10 @@
    ]
   },
   {
-   "src": "192.168.1.93/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.221:9182",
-   "ports": [
-    9182
    ],
    "how": [
     "observed"
@@ -1203,6 +1173,17 @@
     10250
    ],
    "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured",
     "observed"
    ]
   },
@@ -1308,6 +1289,16 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.221:9182",
+   "ports": [
+    9182
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/node_exporter.service",
    "ports": [
     9100
@@ -1327,6 +1318,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/unit/cvewatch.service",
    "dst": "192.168.1.101/podman-root/root/litellm",
    "ports": [
@@ -1441,16 +1442,6 @@
    "dst": "192.168.1.98/docker/root/alertmanager",
    "ports": [
     9093
-   ],
-   "how": [
-    "configured"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/mcp-heartbeat.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
    ],
    "how": [
     "configured"
@@ -1601,16 +1592,6 @@
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.99/unit/cloudflared.service",
-   "dst": "192.168.1.100/podman-root/root/kong",
-   "ports": [
-    80
    ],
    "how": [
     "observed"
@@ -10495,13 +10476,13 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "Long-running AI traffic simulator on hv-rocky-linux-1.",
+   "purpose": "Long-running AI traffic simulator on observability hub.",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 298.1h)",
+   "description": "long-running python3 outside any service (up 322.1h)",
    "classified_by": "llm"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
