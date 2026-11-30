@@ -299,11 +299,11 @@ pipeline-model-definition, credentials-binding, plain-credentials, git, workflow
 
 | Item | Value |
 |------|-------|
-| Container | `litellm` — `ghcr.io/berriai/litellm:main-stable`, rootful Podman, `0.0.0.0:4000→4000` |
-| Config | `/opt/litellm/config.yaml` (bind-mounted read-only; edit then `sudo podman restart litellm`). Backups `config.yaml.bak*` alongside |
+| Container | `litellm` — `ghcr.io/berriai/litellm:v1.108.11`, rootful Podman quadlet (`litellm.service`), `0.0.0.0:4000→4000` |
+| Config | `/opt/litellm/config.yaml` (bind-mounted read-only; edit then `sudo systemctl restart litellm`). Backups `config.yaml.bak*` alongside |
 | Secrets | master key / DB URL / UI login in the container env (`/opt/litellm/litellm.env`, root-only) |
-| Database | Postgres container `postgresdb` (shared with crAPI), database `litellm` — virtual keys, teams, spend logs |
-| Networks | `docker_default` (10.89.0.0/24, with the crAPI stack) + `podman` |
+| Database | Its own Postgres container `litellm-db` (`postgres:16.15`, quadlet `litellm-db.service`, volume `litellm-db`), database `litellm` — virtual keys, teams, spend logs. **Not** shared with crAPI: crAPI's `postgresdb` holds only the `crapi` DB, so wiping crAPI does not touch LiteLLM |
+| Networks | `litellm` (10.89.1.0/24, `litellm.network`; just `litellm` + `litellm-db`). Separate from crAPI's `docker_default` |
 | Backend | LM Studio at `http://192.168.1.194:1234/v1` (RTX 5090) |
 | UI | http://192.168.1.101:4000/ui |
 
@@ -317,7 +317,7 @@ The `agentlab-main` / `agentlab-main-patient` routes, team `agent-lab` and its k
 Agent Lab (~2026-10-05; backup `config.yaml.bak-pre-agentlab-removal-20261005`).
 
 As of 2026-10-07 LiteLLM runs as **quadlets** (`/etc/containers/systemd/litellm.container` → `litellm.service`,
-image pinned to `ghcr.io/berriai/litellm:v1.104.0`; `litellm-db.container` → own Postgres `postgres:16.15`,
+image pinned (was v1.104.0, now `v1.108.11`); `litellm-db.container` → own Postgres `postgres:16.15`,
 network `litellm.network`).
 
 **Agents page:** 13 registered agents (the lab agents on .98) as of 2026-10-19 — `secnews-agent`,
@@ -347,7 +347,7 @@ Source JSON: `mikes-agents/litellm/grafana/litellm-gateway.json`.
 
 | Name | Image | Ports |
 |------|-------|-------|
-| `litellm` | `ghcr.io/berriai/litellm:v1.104.0` (quadlet `litellm.service`) | :4000 |
+| `litellm` | `ghcr.io/berriai/litellm:v1.108.11` (quadlet `litellm.service`) | :4000 |
 | `litellm-db` | `postgres:16.15` (quadlet `litellm-db.service`) | 5432 internal (LiteLLM) |
 | `postgresdb` | `postgres:14` | 5432 internal (crAPI) |
 | `mongodb` | `mongo:4.4` | 27017 internal |
@@ -479,6 +479,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-11-30 | .101 | **crAPI reset to a clean DB:** `podman-compose down -v` (containers, `docker_*` volumes, `docker_default` network), fresh `:latest` pulls, restarted via `crapi.service`; only the 7 seeded users remain. LiteLLM untouched. Corrected the LiteLLM section: own `litellm-db` Postgres + `litellm` network (not shared with crAPI), image `v1.108.11`. |
 | 2026-11-16 | .91–.93 .103–.105 | **VM swap for host RAM.** Clean shutdown of hv-rocky-linux-6/7/8 (.103–.105); started ubuntu-1..3 (.91–.93). Expired the ubuntu silence, added 30-day silence `b86e87fa…` for .103–.105. Service map republished with .91–.93 live and .103–.105 carried forward; `noname-mcp` cleared from .102 (`reset-failed`) and dropped from the map. |
 | 2026-11-16 | .99 .101 .102 | **Noname sensors reset for re-creation.** .102 sensor moved by the user to tenant mikec-lab (19:07). Removed the old michaelc-lab sensors: the eBPF RPM on .101 and the VAmPI sidecar + SA/ClusterRole/binding/pull secret on .99 (VAmPI now 1/1, :30500 → 200). The .102 sensor was removed by mistake at 19:50 and reinstalled with its own config at 19:56. Also: `noname-mcp` decommissioned on .102; MCP heartbeat/sweep on .98 got `--reinit-every` so a restarted sensor sees a fresh MCP handshake. |
 | 2026-10-30 | .101 .102 | **noname-sensor found disabled** after the 08:38 `dnf update -y` (3.3-62 → 3.3-64): the old package's `%postun` stops and disables the sensor and deletes its updater cron, even on upgrades. Re-enabled, cron restored, and a dnf `post-transaction-actions` hook (`/usr/local/sbin/noname-sensor-reenable`) added so future upgrades re-enable it automatically. Tested with `dnf reinstall` on both hosts. |
