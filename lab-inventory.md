@@ -359,7 +359,13 @@ Source JSON: `mikes-agents/litellm/grafana/litellm-gateway.json`.
 | `crapi-web` | `crapi/crapi-web:latest` | :8888, :8443, :30080, :30443 |
 | `searxng` | `searxng/searxng:latest` | :8080 |
 | `juice-shop` | `bkimminich/juice-shop:latest` | :3000 |
-| `dvga` | `dolevf/dvga:latest` (Damn Vulnerable GraphQL App) | :5013 |
+| `dvga` | `dolevf/dvga:latest` (Damn Vulnerable GraphQL App) — **capped 768 MB, no swap** | :5013 |
+
+⚠ **DVGA memory cap (2026-12-01):** DVGA's GraphQL DoS bugs are intentional; on 12-01 one query grew it
+56 MB → 1.9 GB, used up the VM's 4 GB RAM + swap, and hung .101 (no OOM kill, only swap thrash). The VM was reverted to the
+11-17 `base` checkpoint. Cap applied: `podman update --memory 768m --memory-swap 768m dvga`. If you recreate it, add
+`--memory 768m --memory-swap 768m` to the `podman run`. Hyper-V "Shut Down" on a thrashing guest falls back to
+Save → Restore, which brings back the same hung RAM image — use **Turn Off**.
 
 Systemd: `crapi.service` (starts the crAPI compose stack at boot), `node_exporter`,
 `prometheus-podman-exporter`, `alloy`.
