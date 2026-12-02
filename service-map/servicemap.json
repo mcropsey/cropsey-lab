@@ -1,21 +1,120 @@
 {
- "generated_at": "2026-12-01T05:40:40",
- "fingerprint": "93878fcafca3d782",
- "change_summary": "+1 (192.168.1.78:9100 (reserved, not mapped))",
+ "generated_at": "2026-12-02T05:40:22",
+ "fingerprint": "8003903e57c463da",
+ "change_summary": "+8 (alloy, homemovies-sync, hv-kvp-daemon, hv-vss-daemon\u2026); 2 changed; 4 host changes",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "ext/192.168.1.78:9100",
-    "name": "192.168.1.78:9100 (reserved, not mapped)",
+    "id": "192.168.1.90/unit/alloy.service",
+    "name": "alloy",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "observability"
+   },
+   {
+    "id": "192.168.1.90/unit/homemovies-sync.service",
+    "name": "homemovies-sync",
+    "host": "192.168.1.90",
+    "kind": "timer",
+    "category": "ops"
+   },
+   {
+    "id": "192.168.1.90/unit/hv-kvp-daemon.service",
+    "name": "hv-kvp-daemon",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "ops"
+   },
+   {
+    "id": "192.168.1.90/unit/hv-vss-daemon.service",
+    "name": "hv-vss-daemon",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "ops"
+   },
+   {
+    "id": "192.168.1.90/unit/jellyfin.service",
+    "name": "jellyfin",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "ops"
+   },
+   {
+    "id": "192.168.1.90/unit/multipathd.service",
+    "name": "multipathd",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "ops"
+   },
+   {
+    "id": "192.168.1.90/unit/node_exporter.service",
+    "name": "node_exporter",
+    "host": "192.168.1.90",
+    "kind": "systemd",
+    "category": "observability"
+   },
+   {
+    "id": "ext/192.168.1.221:445",
+    "name": "192.168.1.221:445",
     "host": "",
     "kind": "external",
     "category": "ops"
    }
   ],
   "removed": [],
-  "changed": [],
-  "hosts": []
+  "changed": [
+   {
+    "id": "192.168.1.101/podman-root/root/litellm",
+    "name": "litellm",
+    "host": "192.168.1.101",
+    "field": "image",
+    "old": "ghcr.io/berriai/litellm:v1.108.11",
+    "new": "ghcr.io/berriai/litellm:v1.104.0"
+   },
+   {
+    "id": "192.168.1.101/podman-root/root/juice-shop",
+    "name": "juice-shop",
+    "host": "192.168.1.101",
+    "field": "state",
+    "old": "exited",
+    "new": "running"
+   }
+  ],
+  "hosts": [
+   {
+    "ip": "192.168.1.90",
+    "name": "jellyfin",
+    "kernel": [
+     "",
+     "6.8.0-149-generic"
+    ]
+   },
+   {
+    "ip": "192.168.1.91",
+    "name": "ubuntu-1",
+    "kernel": [
+     "6.8.0-149-generic",
+     "6.8.0-151-generic"
+    ]
+   },
+   {
+    "ip": "192.168.1.92",
+    "name": "ubuntu-2",
+    "kernel": [
+     "6.8.0-147-generic",
+     "6.8.0-151-generic"
+    ]
+   },
+   {
+    "ip": "192.168.1.93",
+    "name": "ubuntu-3",
+    "kernel": [
+     "6.8.0-147-generic",
+     "6.8.0-151-generic"
+    ]
+   }
+  ]
  },
  "hosts": {
   "192.168.1.75": {
@@ -253,7 +352,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-01 04:00:24",
+   "booted": "2026-12-02 04:00:42",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -295,7 +394,7 @@
      "component": "alloy"
     },
     {
-     "port": 42483,
+     "port": 33565,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -311,22 +410,53 @@
   },
   "192.168.1.90": {
    "ip": "192.168.1.90",
-   "name": "192.168.1.90",
-   "os": "",
-   "kernel": "",
-   "booted": "",
-   "cpus": null,
-   "mem_gb": null,
-   "error": "RuntimeError: ssh: connect to host 192.168.1.90 port 22: No route to host",
-   "listen": [],
-   "role": ""
+   "name": "jellyfin",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "6.8.0-149-generic",
+   "booted": "2026-12-01 14:33:13",
+   "cpus": 4,
+   "mem_gb": 7.8,
+   "error": "",
+   "listen": [
+    {
+     "port": 22,
+     "addr": "::",
+     "process": "sshd,systemd",
+     "component": "ssh"
+    },
+    {
+     "port": 53,
+     "addr": "127.0.0.54",
+     "process": "systemd-resolve",
+     "component": "systemd-resolved"
+    },
+    {
+     "port": 8096,
+     "addr": "0.0.0.0",
+     "process": "jellyfin",
+     "component": "jellyfin"
+    },
+    {
+     "port": 9100,
+     "addr": "*",
+     "process": "node_exporter",
+     "component": "node_exporter"
+    },
+    {
+     "port": 12345,
+     "addr": "127.0.0.1",
+     "process": "alloy",
+     "component": "alloy"
+    }
+   ],
+   "role": "Jellyfin media server, home movie sync"
   },
   "192.168.1.91": {
    "ip": "192.168.1.91",
    "name": "ubuntu-1",
    "os": "Ubuntu 24.04.5 LTS",
-   "kernel": "6.8.0-149-generic",
-   "booted": "2026-11-19 18:36:27",
+   "kernel": "6.8.0-151-generic",
+   "booted": "2026-12-01 14:33:18",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -339,7 +469,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.53%lo",
+     "addr": "127.0.0.54",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -368,7 +498,7 @@
      "component": "alloy"
     },
     {
-     "port": 42661,
+     "port": 39229,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -380,8 +510,8 @@
    "ip": "192.168.1.92",
    "name": "ubuntu-2",
    "os": "Ubuntu 24.04.5 LTS",
-   "kernel": "6.8.0-147-generic",
-   "booted": "2026-11-19 18:36:26",
+   "kernel": "6.8.0-151-generic",
+   "booted": "2026-12-01 14:33:17",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -411,7 +541,7 @@
      "component": "alloy"
     },
     {
-     "port": 35425,
+     "port": 46269,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -423,8 +553,8 @@
    "ip": "192.168.1.93",
    "name": "ubuntu-3",
    "os": "Ubuntu 24.04.5 LTS",
-   "kernel": "6.8.0-147-generic",
-   "booted": "2026-11-19 18:36:27",
+   "kernel": "6.8.0-151-generic",
+   "booted": "2026-12-01 14:33:18",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -437,7 +567,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.54",
+     "addr": "127.0.0.53%lo",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -454,7 +584,7 @@
      "component": "alloy"
     },
     {
-     "port": 41623,
+     "port": 43821,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -467,7 +597,7 @@
    "name": "hv-rocky-linux-1",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:28:08",
+   "booted": "2026-11-10 09:30:50",
    "cpus": 8,
    "mem_gb": 7.5,
    "error": "",
@@ -564,7 +694,7 @@
    "name": "hv-rocky-linux-2",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:19:17",
+   "booted": "2026-11-10 09:21:47",
    "cpus": 8,
    "mem_gb": 3.6,
    "error": "",
@@ -715,7 +845,7 @@
    "name": "hv-rocky-linux-3",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:22:49",
+   "booted": "2026-11-10 09:25:34",
    "cpus": 8,
    "mem_gb": 7.5,
    "error": "",
@@ -800,7 +930,7 @@
    "name": "hv-rocky-linux-4",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-17 08:47:30",
+   "booted": "2026-12-01 15:54:24",
    "cpus": 8,
    "mem_gb": 3.6,
    "error": "",
@@ -813,7 +943,7 @@
     },
     {
      "port": 53,
-     "addr": "10.89.0.1",
+     "addr": "10.89.1.1",
      "process": "aardvark-dns",
      "component": ""
     },
@@ -822,6 +952,12 @@
      "addr": "::1",
      "process": "cupsd",
      "component": "cups"
+    },
+    {
+     "port": 3000,
+     "addr": "0.0.0.0",
+     "process": "conmon",
+     "component": ""
     },
     {
      "port": 4000,
@@ -903,7 +1039,7 @@
    "name": "hv-rocky-linux-5",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:21:43",
+   "booted": "2026-11-10 09:24:12",
    "cpus": 8,
    "mem_gb": 3.6,
    "error": "",
@@ -1074,20 +1210,20 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1104,7 +1240,7 @@
    ]
   },
   {
-   "src": "192.168.1.91/unit/alloy.service",
+   "src": "192.168.1.90/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1124,10 +1260,10 @@
    ]
   },
   {
-   "src": "192.168.1.93/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
-    3100
+    9100
    ],
    "how": [
     "observed"
@@ -1154,10 +1290,30 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
-    3100
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.221:9182",
+   "ports": [
+    9182
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
+   "ports": [
+    9882
    ],
    "how": [
     "observed"
@@ -1174,11 +1330,10 @@
    ]
   },
   {
-   "src": "192.168.1.98/proc/mcropsey/generate_traffic.py",
-   "dst": "192.168.1.102/unit/ai-sim.service",
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    8011,
-    8012
+    3100
    ],
    "how": [
     "observed"
@@ -1186,7 +1341,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.78:9100",
+   "dst": "192.168.1.92/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1216,7 +1371,27 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
+   "dst": "ext/192.168.1.78:9100",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.91/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.76/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1255,8 +1430,19 @@
    ]
   },
   {
+   "src": "192.168.1.98/proc/mcropsey/generate_traffic.py",
+   "dst": "192.168.1.102/unit/ai-sim.service",
+   "ports": [
+    8011,
+    8012
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.92/unit/node_exporter.service",
+   "dst": "192.168.1.90/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1276,39 +1462,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.76/unit/node_exporter.service",
+   "dst": "192.168.1.93/unit/node_exporter.service",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.91/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.221:9182",
-   "ports": [
-    9182
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
-   "ports": [
-    9882
    ],
    "how": [
     "observed"
@@ -1317,26 +1473,6 @@
   {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.93/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -5927,6 +6063,1087 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
+  "192.168.1.90/unit/ModemManager.service": {
+   "id": "192.168.1.90/unit/ModemManager.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "ModemManager",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Modem Manager",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/ModemManager",
+   "user": "root",
+   "baseline": true,
+   "description": "Modem Manager",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/alloy.service": {
+   "id": "192.168.1.90/unit/alloy.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "alloy",
+   "category": "observability",
+   "ai": false,
+   "purpose": "Collects OpenTelemetry telemetry for lab monitoring",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/bin/alloy run",
+   "user": "root",
+   "baseline": false,
+   "description": "Vendor-agnostic OpenTelemetry Collector distribution with programmable pipelines",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/apport-autoreport.service": {
+   "id": "192.168.1.90/unit/apport-autoreport.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "apport-autoreport",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Process error reports when automatic reporting is enabled",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/share/apport/whoopsie-upload-all 20",
+   "user": "root",
+   "baseline": true,
+   "description": "Process error reports when automatic reporting is enabled",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/apt-daily-upgrade.service": {
+   "id": "192.168.1.90/unit/apt-daily-upgrade.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "apt-daily-upgrade",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Daily apt upgrade and clean activities",
+   "state": "inactive",
+   "schedule": "*-*-* 06:00:00",
+   "detail": "/usr/lib/apt/apt.systemd.daily install",
+   "user": "root",
+   "baseline": true,
+   "description": "Daily apt upgrade and clean activities",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/apt-daily.service": {
+   "id": "192.168.1.90/unit/apt-daily.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "apt-daily",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Daily apt download activities",
+   "state": "inactive",
+   "schedule": "*-*-* 06,18:00:00",
+   "detail": "/usr/lib/apt/apt.systemd.daily update",
+   "user": "root",
+   "baseline": true,
+   "description": "Daily apt download activities",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/cron.service": {
+   "id": "192.168.1.90/unit/cron.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "cron",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Regular background program processing daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/cron $EXTRA_OPTS",
+   "user": "root",
+   "baseline": true,
+   "description": "Regular background program processing daemon",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/dbus.service": {
+   "id": "192.168.1.90/unit/dbus.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "dbus",
+   "category": "ops",
+   "ai": false,
+   "purpose": "D-Bus System Message Bus",
+   "state": "running",
+   "schedule": "",
+   "detail": "@dbus-daemon",
+   "user": "root",
+   "baseline": true,
+   "description": "D-Bus System Message Bus",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/dpkg-db-backup.service": {
+   "id": "192.168.1.90/unit/dpkg-db-backup.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "dpkg-db-backup",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Daily dpkg database backup service",
+   "state": "inactive",
+   "schedule": "*-*-* 00:00:00",
+   "detail": "/usr/libexec/dpkg/dpkg-db-backup",
+   "user": "root",
+   "baseline": true,
+   "description": "Daily dpkg database backup service",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/e2scrub_all.service": {
+   "id": "192.168.1.90/unit/e2scrub_all.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "e2scrub_all",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Online ext4 Metadata Check for All Filesystems",
+   "state": "inactive",
+   "schedule": "Sun *-*-* 03:10:00",
+   "detail": "/sbin/e2scrub_all",
+   "user": "root",
+   "baseline": true,
+   "description": "Online ext4 Metadata Check for All Filesystems",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/fstrim.service": {
+   "id": "192.168.1.90/unit/fstrim.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "fstrim",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Discard unused blocks on filesystems from /etc/fstab",
+   "state": "inactive",
+   "schedule": "Mon *-*-* 00:00:00",
+   "detail": "/sbin/fstrim /etc/fstab:/proc/self/mountinfo",
+   "user": "root",
+   "baseline": true,
+   "description": "Discard unused blocks on filesystems from /etc/fstab",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/fwupd-refresh.service": {
+   "id": "192.168.1.90/unit/fwupd-refresh.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "fwupd-refresh",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Refresh fwupd metadata and update motd",
+   "state": "inactive",
+   "schedule": "*-*-* *:00:00",
+   "detail": "/usr/bin/fwupdmgr refresh",
+   "user": "fwupd-refresh",
+   "baseline": true,
+   "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/fwupd.service": {
+   "id": "192.168.1.90/unit/fwupd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/getty@tty1.service": {
+   "id": "192.168.1.90/unit/getty@tty1.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "getty@tty1",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Getty on tty1",
+   "state": "running",
+   "schedule": "",
+   "detail": "/sbin/agetty \\u",
+   "user": "root",
+   "baseline": true,
+   "description": "Getty on tty1",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/homemovies-sync.service": {
+   "id": "192.168.1.90/unit/homemovies-sync.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "homemovies-sync",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Daily Jellyfin Home Movies view maintenance job",
+   "state": "inactive",
+   "schedule": "*-*-* 03:00:00",
+   "detail": "/usr/local/bin/homemovies-sync.py",
+   "user": "jellyfin",
+   "baseline": false,
+   "description": "Build Jellyfin Home Movies view (fix PCM audio copies)",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/hv-kvp-daemon.service": {
+   "id": "192.168.1.90/unit/hv-kvp-daemon.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "hv-kvp-daemon",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Hyper-V key-value pair protocol daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/hv_kvp_daemon",
+   "user": "root",
+   "baseline": false,
+   "description": "Hyper-V KVP Protocol Daemon",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/hv-vss-daemon.service": {
+   "id": "192.168.1.90/unit/hv-vss-daemon.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "hv-vss-daemon",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Hyper-V volume shadow copy daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/hv_vss_daemon",
+   "user": "root",
+   "baseline": false,
+   "description": "Hyper-V VSS Protocol Daemon",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/jellyfin.service": {
+   "id": "192.168.1.90/unit/jellyfin.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "jellyfin",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Jellyfin media server for streaming home movies",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/bin/jellyfin $JELLYFIN_WEB_OPT",
+   "user": "jellyfin",
+   "baseline": false,
+   "description": "Jellyfin Media Server",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/logrotate.service": {
+   "id": "192.168.1.90/unit/logrotate.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "logrotate",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Rotate log files",
+   "state": "inactive",
+   "schedule": "*-*-* 00:00:00",
+   "detail": "/usr/sbin/logrotate /etc/logrotate.conf",
+   "user": "root",
+   "baseline": true,
+   "description": "Rotate log files",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/man-db.service": {
+   "id": "192.168.1.90/unit/man-db.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "man-db",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Daily man-db regeneration",
+   "state": "inactive",
+   "schedule": "*-*-* 00:00:00",
+   "detail": "/usr/bin/mandb",
+   "user": "man",
+   "baseline": true,
+   "description": "Daily man-db regeneration",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/motd-news.service": {
+   "id": "192.168.1.90/unit/motd-news.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "motd-news",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Message of the Day",
+   "state": "inactive",
+   "schedule": "*-*-* 00,12:00:00",
+   "detail": "/etc/update-motd.d/50-motd-news",
+   "user": "root",
+   "baseline": true,
+   "description": "Message of the Day",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/multipathd.service": {
+   "id": "192.168.1.90/unit/multipathd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "multipathd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Device-mapper multipath storage controller",
+   "state": "running",
+   "schedule": "",
+   "detail": "/sbin/multipathd",
+   "user": "root",
+   "baseline": false,
+   "description": "Device-Mapper Multipath Device Controller",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/node_exporter.service": {
+   "id": "192.168.1.90/unit/node_exporter.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "node_exporter",
+   "category": "observability",
+   "ai": false,
+   "purpose": "Exports host metrics for Prometheus",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/local/bin/node_exporter",
+   "user": "node_exporter",
+   "baseline": false,
+   "description": "Prometheus node_exporter",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.90/unit/polkit.service": {
+   "id": "192.168.1.90/unit/polkit.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "polkit",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Authorization Manager",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/polkit-1/polkitd",
+   "user": "polkitd",
+   "baseline": true,
+   "description": "Authorization Manager",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/rsyslog.service": {
+   "id": "192.168.1.90/unit/rsyslog.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "rsyslog",
+   "category": "ops",
+   "ai": false,
+   "purpose": "System Logging Service",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/rsyslogd",
+   "user": "root",
+   "baseline": true,
+   "description": "System Logging Service",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/snapd.snap-repair.service": {
+   "id": "192.168.1.90/unit/snapd.snap-repair.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "snapd.snap-repair",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Automatically fetch and run repair assertions",
+   "state": "inactive",
+   "schedule": "*-*-* 05,11,17,23:00:00",
+   "detail": "/usr/lib/snapd/snap-repair run",
+   "user": "root",
+   "baseline": true,
+   "description": "Automatically fetch and run repair assertions",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/ssh.service": {
+   "id": "192.168.1.90/unit/ssh.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "ssh",
+   "category": "ops",
+   "ai": false,
+   "purpose": "OpenBSD Secure Shell server",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/sbin/sshd $SSHD_OPTS",
+   "user": "root",
+   "baseline": true,
+   "description": "OpenBSD Secure Shell server",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/sysstat-collect.service": {
+   "id": "192.168.1.90/unit/sysstat-collect.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "sysstat-collect",
+   "category": "ops",
+   "ai": false,
+   "purpose": "system activity accounting tool",
+   "state": "inactive",
+   "schedule": "*-*-* *:00/10:00",
+   "detail": "/usr/lib/sysstat/sa1 1",
+   "user": "root",
+   "baseline": true,
+   "description": "system activity accounting tool",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/sysstat-summary.service": {
+   "id": "192.168.1.90/unit/sysstat-summary.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "sysstat-summary",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Generate a daily summary of process accounting",
+   "state": "inactive",
+   "schedule": "*-*-* 00:07:00",
+   "detail": "/usr/lib/sysstat/sa2",
+   "user": "root",
+   "baseline": true,
+   "description": "Generate a daily summary of process accounting",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-journald.service": {
+   "id": "192.168.1.90/unit/systemd-journald.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-journald",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Journal Service",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-journald",
+   "user": "root",
+   "baseline": true,
+   "description": "Journal Service",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-logind.service": {
+   "id": "192.168.1.90/unit/systemd-logind.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-logind",
+   "category": "ops",
+   "ai": false,
+   "purpose": "User Login Management",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-logind",
+   "user": "root",
+   "baseline": true,
+   "description": "User Login Management",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-networkd.service": {
+   "id": "192.168.1.90/unit/systemd-networkd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-networkd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Network Configuration",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-networkd",
+   "user": "systemd-network",
+   "baseline": true,
+   "description": "Network Configuration",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-resolved.service": {
+   "id": "192.168.1.90/unit/systemd-resolved.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-resolved",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Network Name Resolution",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-resolved",
+   "user": "systemd-resolve",
+   "baseline": true,
+   "description": "Network Name Resolution",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-timesyncd.service": {
+   "id": "192.168.1.90/unit/systemd-timesyncd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-timesyncd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Network Time Synchronization",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-timesyncd",
+   "user": "systemd-timesync",
+   "baseline": true,
+   "description": "Network Time Synchronization",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-tmpfiles-clean.service": {
+   "id": "192.168.1.90/unit/systemd-tmpfiles-clean.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "systemd-tmpfiles-clean",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Cleanup of Temporary Directories",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "systemd-tmpfiles",
+   "user": "root",
+   "baseline": true,
+   "description": "Cleanup of Temporary Directories",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/systemd-udevd.service": {
+   "id": "192.168.1.90/unit/systemd-udevd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "systemd-udevd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Rule-based Manager for Device Events and Files",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd-udevd",
+   "user": "root",
+   "baseline": true,
+   "description": "Rule-based Manager for Device Events and Files",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/ua-timer.service": {
+   "id": "192.168.1.90/unit/ua-timer.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "ua-timer",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Ubuntu Pro Timer for running repeated jobs",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/bin/python3 /usr/lib/ubuntu-advantage/timer.py",
+   "user": "root",
+   "baseline": true,
+   "description": "Ubuntu Pro Timer for running repeated jobs",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/udisks2.service": {
+   "id": "192.168.1.90/unit/udisks2.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "udisks2",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Disk Manager",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/udisks2/udisksd",
+   "user": "root",
+   "baseline": true,
+   "description": "Disk Manager",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/unattended-upgrades.service": {
+   "id": "192.168.1.90/unit/unattended-upgrades.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "unattended-upgrades",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Unattended Upgrades Shutdown",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/share/unattended-upgrades/unattended-upgrade-shutdown",
+   "user": "root",
+   "baseline": true,
+   "description": "Unattended Upgrades Shutdown",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/update-notifier-download.service": {
+   "id": "192.168.1.90/unit/update-notifier-download.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "update-notifier-download",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Download data for packages that failed at package install time",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/lib/update-notifier/package-data-downloader",
+   "user": "root",
+   "baseline": true,
+   "description": "Download data for packages that failed at package install time",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/update-notifier-motd.service": {
+   "id": "192.168.1.90/unit/update-notifier-motd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "timer",
+   "name": "update-notifier-motd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Check to see whether there is a new version of Ubuntu available",
+   "state": "inactive",
+   "schedule": "Sun *-*-* 06:00:00",
+   "detail": "/usr/lib/ubuntu-release-upgrader/release-upgrade-motd",
+   "user": "root",
+   "baseline": true,
+   "description": "Check to see whether there is a new version of Ubuntu available",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/user@1000.service": {
+   "id": "192.168.1.90/unit/user@1000.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "user@1000",
+   "category": "ops",
+   "ai": false,
+   "purpose": "User Manager for UID 1000",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/lib/systemd/systemd",
+   "user": "1000",
+   "baseline": true,
+   "description": "User Manager for UID 1000",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/user/mcropsey/dbus.service": {
+   "id": "192.168.1.90/user/mcropsey/dbus.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "user-unit",
+   "name": "dbus",
+   "category": "ops",
+   "ai": false,
+   "purpose": "D-Bus User Message Bus",
+   "state": "running",
+   "user": "mcropsey",
+   "baseline": true,
+   "description": "D-Bus User Message Bus",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/e07d089a52": {
+   "id": "192.168.1.90/cron/e07d089a52",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/crontab)",
+   "state": "scheduled",
+   "schedule": "17 * * * *",
+   "detail": "/",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/crontab)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/4aa6a2a948": {
+   "id": "192.168.1.90/cron/4aa6a2a948",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/crontab)",
+   "state": "scheduled",
+   "schedule": "25 6 * * *",
+   "detail": "/",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/crontab)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/ab48aa8610": {
+   "id": "192.168.1.90/cron/ab48aa8610",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/crontab)",
+   "state": "scheduled",
+   "schedule": "47 6 * * 7",
+   "detail": "/",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/crontab)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/b9cdfce734": {
+   "id": "192.168.1.90/cron/b9cdfce734",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/crontab)",
+   "state": "scheduled",
+   "schedule": "52 6 1 * *",
+   "detail": "/",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/crontab)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/34c575a177": {
+   "id": "192.168.1.90/cron/34c575a177",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "e2scrub_all_cron",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/cron.d/e2scrub_all)",
+   "state": "scheduled",
+   "schedule": "30 3 * * 0",
+   "detail": "/usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/cron.d/e2scrub_all)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/6bfd45d1b7": {
+   "id": "192.168.1.90/cron/6bfd45d1b7",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "e2scrub_all",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/cron.d/e2scrub_all)",
+   "state": "scheduled",
+   "schedule": "10 3 * * *",
+   "detail": "/sbin/e2scrub_all",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/cron.d/e2scrub_all)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/bf68690a2c": {
+   "id": "192.168.1.90/cron/bf68690a2c",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "command",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/cron.d/sysstat)",
+   "state": "scheduled",
+   "schedule": "5-55/10 * * * *",
+   "detail": "",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/cron.d/sysstat)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/6a48a55e90": {
+   "id": "192.168.1.90/cron/6a48a55e90",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "command",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (/etc/cron.d/sysstat)",
+   "state": "scheduled",
+   "schedule": "59 23 * * *",
+   "detail": "",
+   "user": "root",
+   "baseline": true,
+   "description": "cron (/etc/cron.d/sysstat)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/63ba45b0ea": {
+   "id": "192.168.1.90/cron/63ba45b0ea",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "apport",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/apport",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/d8a2fda854": {
+   "id": "192.168.1.90/cron/d8a2fda854",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "apt-compat",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/apt-compat",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/692f2278b1": {
+   "id": "192.168.1.90/cron/692f2278b1",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "dpkg",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/dpkg",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/5c826303b1": {
+   "id": "192.168.1.90/cron/5c826303b1",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "logrotate",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/logrotate",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/a5ade9548d": {
+   "id": "192.168.1.90/cron/a5ade9548d",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "man-db",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/man-db",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/7c88de0b80": {
+   "id": "192.168.1.90/cron/7c88de0b80",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "sysstat",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@daily",
+   "detail": "/etc/cron.daily/sysstat",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/cron/26a880042f": {
+   "id": "192.168.1.90/cron/26a880042f",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "cron",
+   "name": "man-db",
+   "category": "ops",
+   "ai": false,
+   "purpose": "cron (dir)",
+   "state": "scheduled",
+   "schedule": "@weekly",
+   "detail": "/etc/cron.weekly/man-db",
+   "user": "",
+   "baseline": true,
+   "description": "cron (dir)",
+   "classified_by": "rules"
+  },
   "192.168.1.91/docker/root/artex-artex-1": {
    "id": "192.168.1.91/docker/root/artex-artex-1",
    "host": "192.168.1.91",
@@ -6215,6 +7432,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.91/unit/fwupd.service": {
+   "id": "192.168.1.91/unit/fwupd.service",
+   "host": "192.168.1.91",
+   "hosts": [
+    "192.168.1.91"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.91/unit/getty@tty1.service": {
@@ -7296,6 +8532,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.92/unit/fwupd.service": {
+   "id": "192.168.1.92/unit/fwupd.service",
+   "host": "192.168.1.92",
+   "hosts": [
+    "192.168.1.92"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.92/unit/getty@tty1.service": {
@@ -10522,13 +11777,13 @@
    "name": "generate_traffic.py",
    "category": "ai-agent",
    "ai": true,
-   "purpose": "Long-running AI traffic simulator on observability hub.",
+   "purpose": "Long-running AI traffic generator for lab testing.",
    "state": "running",
    "detail": "~/ai-sim/generate_traffic.py",
    "user": "mcropsey",
    "baseline": false,
    "count": 1,
-   "description": "long-running python3 outside any service (up 346.1h)",
+   "description": "long-running python3 outside any service (up 370.1h)",
    "classified_by": "llm"
   },
   "192.168.1.99/unit/accounts-daemon.service": {
@@ -12415,7 +13670,7 @@
    "category": "app",
    "ai": false,
    "purpose": "Intentionally vulnerable web application for testing",
-   "state": "exited",
+   "state": "running",
    "ports": [
     "3000->3000/tcp"
    ],
@@ -12478,13 +13733,13 @@
    "name": "litellm",
    "category": "ai-platform",
    "ai": true,
-   "purpose": "LiteLLM gateway for AI model routing",
+   "purpose": "LiteLLM gateway for LLM API access",
    "state": "running",
    "ports": [
     "4000->4000/tcp"
    ],
-   "image": "ghcr.io/berriai/litellm:v1.108.11",
-   "detail": "ghcr.io/berriai/litellm:v1.108.11",
+   "image": "ghcr.io/berriai/litellm:v1.104.0",
+   "detail": "ghcr.io/berriai/litellm:v1.104.0",
    "user": "root",
    "group": "",
    "baseline": false,
@@ -12699,118 +13954,118 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/unit/103f389a9e75de3fd064c31eeb10c46df10a413e550fea70a05781203967fa16-6c2090b9a2ba1083.service": {
-   "id": "192.168.1.101/unit/103f389a9e75de3fd064c31eeb10c46df10a413e550fea70a05781203967fa16-6c2090b9a2ba1083.service",
+  "192.168.1.101/unit/58264cb6cd9fbb54bb83a6a2d930c4b1cb343457e5c5a275bb4624e2ca8b8e04-472618dc6ad2b0a6.service": {
+   "id": "192.168.1.101/unit/58264cb6cd9fbb54bb83a6a2d930c4b1cb343457e5c5a275bb4624e2ca8b8e04-472618dc6ad2b0a6.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "103f389a9e75de3fd064c31eeb10c46df10a413e550fea70a05781203967fa16-6c2090b9a2ba1083",
+   "name": "58264cb6cd9fbb54bb83a6a2d930c4b1cb343457e5c5a275bb4624e2ca8b8e04-472618dc6ad2b0a6",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 103f389a9e75de3fd064c31eeb10c46df10a413e550fea70a05781203967fa16",
+   "purpose": "/usr/bin/podman healthcheck run 58264cb6cd9fbb54bb83a6a2d930c4b1cb343457e5c5a275bb4624e2ca8b8e04",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 103f389a9e75de3fd064c31eeb10c46df10a413e550fea70a05781203967fa16",
+   "description": "/usr/bin/podman healthcheck run 58264cb6cd9fbb54bb83a6a2d930c4b1cb343457e5c5a275bb4624e2ca8b8e04",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/34e74e4bd6b31d20405fd1f8e3f9ec27cc40bef64a82cb6b2dac929e09c39a65-4acb52b28285fa4d.service": {
-   "id": "192.168.1.101/unit/34e74e4bd6b31d20405fd1f8e3f9ec27cc40bef64a82cb6b2dac929e09c39a65-4acb52b28285fa4d.service",
+  "192.168.1.101/unit/628f01d7f305ae6b8966bca59d8293a7b5a56cd2768292eda0171c07aec3b1e3-603e993eeb142828.service": {
+   "id": "192.168.1.101/unit/628f01d7f305ae6b8966bca59d8293a7b5a56cd2768292eda0171c07aec3b1e3-603e993eeb142828.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "34e74e4bd6b31d20405fd1f8e3f9ec27cc40bef64a82cb6b2dac929e09c39a65-4acb52b28285fa4d",
+   "name": "628f01d7f305ae6b8966bca59d8293a7b5a56cd2768292eda0171c07aec3b1e3-603e993eeb142828",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 34e74e4bd6b31d20405fd1f8e3f9ec27cc40bef64a82cb6b2dac929e09c39a65",
+   "purpose": "/usr/bin/podman healthcheck run 628f01d7f305ae6b8966bca59d8293a7b5a56cd2768292eda0171c07aec3b1e3",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 34e74e4bd6b31d20405fd1f8e3f9ec27cc40bef64a82cb6b2dac929e09c39a65",
+   "description": "/usr/bin/podman healthcheck run 628f01d7f305ae6b8966bca59d8293a7b5a56cd2768292eda0171c07aec3b1e3",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/588654bc2804aae6b4a481a72ab801668bc0c9d62f0794b1bef8d953a143dadf-427254d233559795.service": {
-   "id": "192.168.1.101/unit/588654bc2804aae6b4a481a72ab801668bc0c9d62f0794b1bef8d953a143dadf-427254d233559795.service",
+  "192.168.1.101/unit/6e6265cd44ac2aa11c7284d37b688c51dece5fa0b186e9ab6abcfa7b99011ee0-796a1c9dd0df307.service": {
+   "id": "192.168.1.101/unit/6e6265cd44ac2aa11c7284d37b688c51dece5fa0b186e9ab6abcfa7b99011ee0-796a1c9dd0df307.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "588654bc2804aae6b4a481a72ab801668bc0c9d62f0794b1bef8d953a143dadf-427254d233559795",
+   "name": "6e6265cd44ac2aa11c7284d37b688c51dece5fa0b186e9ab6abcfa7b99011ee0-796a1c9dd0df307",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 588654bc2804aae6b4a481a72ab801668bc0c9d62f0794b1bef8d953a143dadf",
+   "purpose": "/usr/bin/podman healthcheck run 6e6265cd44ac2aa11c7284d37b688c51dece5fa0b186e9ab6abcfa7b99011ee0",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 588654bc2804aae6b4a481a72ab801668bc0c9d62f0794b1bef8d953a143dadf",
+   "description": "/usr/bin/podman healthcheck run 6e6265cd44ac2aa11c7284d37b688c51dece5fa0b186e9ab6abcfa7b99011ee0",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/5d8b610d1c7d5d1ec1a651adae6d5d0971f5e40e918b6df0e9bf175e33fa61db-2f641bb774c350b.service": {
-   "id": "192.168.1.101/unit/5d8b610d1c7d5d1ec1a651adae6d5d0971f5e40e918b6df0e9bf175e33fa61db-2f641bb774c350b.service",
+  "192.168.1.101/unit/7712d527bc779fa56a177ccf1e97c9841f9e39c167d502cddf21840294fe11b6-3779e229bce56d2d.service": {
+   "id": "192.168.1.101/unit/7712d527bc779fa56a177ccf1e97c9841f9e39c167d502cddf21840294fe11b6-3779e229bce56d2d.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "5d8b610d1c7d5d1ec1a651adae6d5d0971f5e40e918b6df0e9bf175e33fa61db-2f641bb774c350b",
+   "name": "7712d527bc779fa56a177ccf1e97c9841f9e39c167d502cddf21840294fe11b6-3779e229bce56d2d",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 5d8b610d1c7d5d1ec1a651adae6d5d0971f5e40e918b6df0e9bf175e33fa61db",
+   "purpose": "/usr/bin/podman healthcheck run 7712d527bc779fa56a177ccf1e97c9841f9e39c167d502cddf21840294fe11b6",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 5d8b610d1c7d5d1ec1a651adae6d5d0971f5e40e918b6df0e9bf175e33fa61db",
+   "description": "/usr/bin/podman healthcheck run 7712d527bc779fa56a177ccf1e97c9841f9e39c167d502cddf21840294fe11b6",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/8c5aaf784cf8383b1f91882575e4a12ef1bb55e3d1f407d7f98dad1bccbd8c03-4d59c29c10da42f7.service": {
-   "id": "192.168.1.101/unit/8c5aaf784cf8383b1f91882575e4a12ef1bb55e3d1f407d7f98dad1bccbd8c03-4d59c29c10da42f7.service",
+  "192.168.1.101/unit/790d23c9bc6a13a56e2ad5472cfaaff7a9dddb38e39e6ea705947e2dc9b89060-7446a241fbc4010a.service": {
+   "id": "192.168.1.101/unit/790d23c9bc6a13a56e2ad5472cfaaff7a9dddb38e39e6ea705947e2dc9b89060-7446a241fbc4010a.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "8c5aaf784cf8383b1f91882575e4a12ef1bb55e3d1f407d7f98dad1bccbd8c03-4d59c29c10da42f7",
+   "name": "790d23c9bc6a13a56e2ad5472cfaaff7a9dddb38e39e6ea705947e2dc9b89060-7446a241fbc4010a",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 8c5aaf784cf8383b1f91882575e4a12ef1bb55e3d1f407d7f98dad1bccbd8c03",
+   "purpose": "/usr/bin/podman healthcheck run 790d23c9bc6a13a56e2ad5472cfaaff7a9dddb38e39e6ea705947e2dc9b89060",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 8c5aaf784cf8383b1f91882575e4a12ef1bb55e3d1f407d7f98dad1bccbd8c03",
+   "description": "/usr/bin/podman healthcheck run 790d23c9bc6a13a56e2ad5472cfaaff7a9dddb38e39e6ea705947e2dc9b89060",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/96da3234d3cdebe9f4cf5d2fd1d5ea7d41ab9c3e6f2b313b0c1fb8988bc761a7-604626ad863f674e.service": {
-   "id": "192.168.1.101/unit/96da3234d3cdebe9f4cf5d2fd1d5ea7d41ab9c3e6f2b313b0c1fb8988bc761a7-604626ad863f674e.service",
+  "192.168.1.101/unit/8cb6512652c477f6b70c20af58a7d36188c215eb7ac2b79e134cc416e18ff7ab-3576293d7059c80e.service": {
+   "id": "192.168.1.101/unit/8cb6512652c477f6b70c20af58a7d36188c215eb7ac2b79e134cc416e18ff7ab-3576293d7059c80e.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "96da3234d3cdebe9f4cf5d2fd1d5ea7d41ab9c3e6f2b313b0c1fb8988bc761a7-604626ad863f674e",
+   "name": "8cb6512652c477f6b70c20af58a7d36188c215eb7ac2b79e134cc416e18ff7ab-3576293d7059c80e",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 96da3234d3cdebe9f4cf5d2fd1d5ea7d41ab9c3e6f2b313b0c1fb8988bc761a7",
+   "purpose": "/usr/bin/podman healthcheck run 8cb6512652c477f6b70c20af58a7d36188c215eb7ac2b79e134cc416e18ff7ab",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 96da3234d3cdebe9f4cf5d2fd1d5ea7d41ab9c3e6f2b313b0c1fb8988bc761a7",
+   "description": "/usr/bin/podman healthcheck run 8cb6512652c477f6b70c20af58a7d36188c215eb7ac2b79e134cc416e18ff7ab",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/accounts-daemon.service": {
@@ -12830,6 +14085,25 @@
    "user": "root",
    "baseline": true,
    "description": "Accounts Service",
+   "classified_by": "rules"
+  },
+  "192.168.1.101/unit/ae76d8a5dec4a6af075156b5cdd332bef554ead82878f6130d4d34181f983f23-17ffe3eb4df3072d.service": {
+   "id": "192.168.1.101/unit/ae76d8a5dec4a6af075156b5cdd332bef554ead82878f6130d4d34181f983f23-17ffe3eb4df3072d.service",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "timer",
+   "name": "ae76d8a5dec4a6af075156b5cdd332bef554ead82878f6130d4d34181f983f23-17ffe3eb4df3072d",
+   "category": "platform",
+   "ai": false,
+   "purpose": "/usr/bin/podman healthcheck run ae76d8a5dec4a6af075156b5cdd332bef554ead82878f6130d4d34181f983f23",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/bin/podman healthcheck",
+   "user": "root",
+   "baseline": true,
+   "description": "/usr/bin/podman healthcheck run ae76d8a5dec4a6af075156b5cdd332bef554ead82878f6130d4d34181f983f23",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/alloy.service": {
@@ -12908,42 +14182,23 @@
    "description": "Avahi mDNS/DNS-SD Stack",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/bc1b46747ab688eab66fba63a4d4cbffbfbc2c083c3405144f736558d48c95c5-62437fb431769890.service": {
-   "id": "192.168.1.101/unit/bc1b46747ab688eab66fba63a4d4cbffbfbc2c083c3405144f736558d48c95c5-62437fb431769890.service",
+  "192.168.1.101/unit/be0b33a0bfdb328926c788465a5b8b4a3d82c6725e0dfd25fcb63db5de117459-6e408745390fae61.service": {
+   "id": "192.168.1.101/unit/be0b33a0bfdb328926c788465a5b8b4a3d82c6725e0dfd25fcb63db5de117459-6e408745390fae61.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "bc1b46747ab688eab66fba63a4d4cbffbfbc2c083c3405144f736558d48c95c5-62437fb431769890",
+   "name": "be0b33a0bfdb328926c788465a5b8b4a3d82c6725e0dfd25fcb63db5de117459-6e408745390fae61",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run bc1b46747ab688eab66fba63a4d4cbffbfbc2c083c3405144f736558d48c95c5",
+   "purpose": "/usr/bin/podman healthcheck run be0b33a0bfdb328926c788465a5b8b4a3d82c6725e0dfd25fcb63db5de117459",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run bc1b46747ab688eab66fba63a4d4cbffbfbc2c083c3405144f736558d48c95c5",
-   "classified_by": "rules"
-  },
-  "192.168.1.101/unit/c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5-767cba602f42792f.service": {
-   "id": "192.168.1.101/unit/c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5-767cba602f42792f.service",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "timer",
-   "name": "c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5-767cba602f42792f",
-   "category": "platform",
-   "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5",
-   "state": "inactive",
-   "schedule": "",
-   "detail": "/usr/bin/podman healthcheck",
-   "user": "root",
-   "baseline": true,
-   "description": "/usr/bin/podman healthcheck run c6499a1467ebb4a0d316c5bca6a855ded50fd2b0485595c40f773d6fd96dc9f5",
+   "description": "/usr/bin/podman healthcheck run be0b33a0bfdb328926c788465a5b8b4a3d82c6725e0dfd25fcb63db5de117459",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/chronyd.service": {
@@ -13022,25 +14277,6 @@
    "description": "CUPS Scheduler",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/d81faa0f11ec4e3376563a6a2523118b5e4f151d34ea0994a3c86ca87be827e0-2c8d4d8b12695ce4.service": {
-   "id": "192.168.1.101/unit/d81faa0f11ec4e3376563a6a2523118b5e4f151d34ea0994a3c86ca87be827e0-2c8d4d8b12695ce4.service",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "timer",
-   "name": "d81faa0f11ec4e3376563a6a2523118b5e4f151d34ea0994a3c86ca87be827e0-2c8d4d8b12695ce4",
-   "category": "platform",
-   "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run d81faa0f11ec4e3376563a6a2523118b5e4f151d34ea0994a3c86ca87be827e0",
-   "state": "inactive",
-   "schedule": "",
-   "detail": "/usr/bin/podman healthcheck",
-   "user": "root",
-   "baseline": true,
-   "description": "/usr/bin/podman healthcheck run d81faa0f11ec4e3376563a6a2523118b5e4f151d34ea0994a3c86ca87be827e0",
-   "classified_by": "rules"
-  },
   "192.168.1.101/unit/dbus-broker.service": {
    "id": "192.168.1.101/unit/dbus-broker.service",
    "host": "192.168.1.101",
@@ -13079,23 +14315,42 @@
    "description": "dnf makecache",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/e2031b7adc872c07ebc37b20f2c9d9a8781bf900cafc8b47a37d381d05b24239-2cd21946d0ff77e6.service": {
-   "id": "192.168.1.101/unit/e2031b7adc872c07ebc37b20f2c9d9a8781bf900cafc8b47a37d381d05b24239-2cd21946d0ff77e6.service",
+  "192.168.1.101/unit/e2c8447f2957833b2b5b9cbf555e3336a37f11f78d82d0af615848a285f0e0f4-79b6f0fd748a1d22.service": {
+   "id": "192.168.1.101/unit/e2c8447f2957833b2b5b9cbf555e3336a37f11f78d82d0af615848a285f0e0f4-79b6f0fd748a1d22.service",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "timer",
-   "name": "e2031b7adc872c07ebc37b20f2c9d9a8781bf900cafc8b47a37d381d05b24239-2cd21946d0ff77e6",
+   "name": "e2c8447f2957833b2b5b9cbf555e3336a37f11f78d82d0af615848a285f0e0f4-79b6f0fd748a1d22",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run e2031b7adc872c07ebc37b20f2c9d9a8781bf900cafc8b47a37d381d05b24239",
+   "purpose": "/usr/bin/podman healthcheck run e2c8447f2957833b2b5b9cbf555e3336a37f11f78d82d0af615848a285f0e0f4",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run e2031b7adc872c07ebc37b20f2c9d9a8781bf900cafc8b47a37d381d05b24239",
+   "description": "/usr/bin/podman healthcheck run e2c8447f2957833b2b5b9cbf555e3336a37f11f78d82d0af615848a285f0e0f4",
+   "classified_by": "rules"
+  },
+  "192.168.1.101/unit/fc4d2aff9c3921cacf0148b4afa31ab94ab40d9b241d10c42aebe9308803510c-17466ca3eaad6b0b.service": {
+   "id": "192.168.1.101/unit/fc4d2aff9c3921cacf0148b4afa31ab94ab40d9b241d10c42aebe9308803510c-17466ca3eaad6b0b.service",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "timer",
+   "name": "fc4d2aff9c3921cacf0148b4afa31ab94ab40d9b241d10c42aebe9308803510c-17466ca3eaad6b0b",
+   "category": "platform",
+   "ai": false,
+   "purpose": "/usr/bin/podman healthcheck run fc4d2aff9c3921cacf0148b4afa31ab94ab40d9b241d10c42aebe9308803510c",
+   "state": "inactive",
+   "schedule": "",
+   "detail": "/usr/bin/podman healthcheck",
+   "user": "root",
+   "baseline": true,
+   "description": "/usr/bin/podman healthcheck run fc4d2aff9c3921cacf0148b4afa31ab94ab40d9b241d10c42aebe9308803510c",
    "classified_by": "rules"
   },
   "192.168.1.101/unit/firewalld.service": {
@@ -15042,17 +16297,17 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "ext/192.168.1.78:9100": {
-   "id": "ext/192.168.1.78:9100",
+  "ext/192.168.1.221:445": {
+   "id": "ext/192.168.1.221:445",
    "host": "",
    "hosts": [],
    "kind": "external",
-   "name": "192.168.1.78:9100 (reserved, not mapped)",
+   "name": "192.168.1.221:445",
    "category": "ops",
    "ai": false,
-   "purpose": "Reserved lab endpoint not mapped to software",
+   "purpose": "External SMB endpoint for lab file sharing or maintenance.",
    "state": "",
-   "detail": "192.168.1.78:9100",
+   "detail": "192.168.1.221:445",
    "baseline": false,
    "classified_by": "llm-cache"
   },
@@ -15067,6 +16322,20 @@
    "purpose": "External endpoint for lab operations.",
    "state": "",
    "detail": "192.168.1.221:9182",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "ext/192.168.1.78:9100": {
+   "id": "ext/192.168.1.78:9100",
+   "host": "",
+   "hosts": [],
+   "kind": "external",
+   "name": "192.168.1.78:9100 (reserved, not mapped)",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Reserved lab endpoint not mapped to software",
+   "state": "",
+   "detail": "192.168.1.78:9100",
    "baseline": false,
    "classified_by": "llm-cache"
   },
