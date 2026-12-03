@@ -1,5 +1,5 @@
 # Lab Inventory — 192.168.1.x home lab
-**Updated:** 2026-11-16 (VM swap: .103–.105 off, .91–.93 on · Noname sensors: .101 and .99 removed, .102 moved to mikec-lab) | 2026-10-30 (ubuntu-1..3 added) | 13 hosts verified live via SSH (2026-10-07) | Rocky Linux 9.8 / 10.2 Hyper-V VMs + 5x Raspberry Pi 5 (Ubuntu 24.04)
+**Updated:** 2026-12-03 (**re-purpose .98–.102**: .100 = infra (Kong, Jenkins, LiteLLM, searxng) · .101 = vulnerable test API apps on Docker, safe to power off · .99 = cloudflared only, k3s retired · VNotes off .98) | 2026-11-16 (VM swap: .103–.105 off, .91–.93 on · Noname sensors: .101 and .99 removed, .102 moved to mikec-lab) | 2026-10-30 (ubuntu-1..3 added) | 13 hosts verified live via SSH (2026-10-07) | Rocky Linux 9.8 / 10.2 Hyper-V VMs + 5x Raspberry Pi 5 (Ubuntu 24.04)
 New since 2026-09-29: **mikes-agents** (lab agents on .98 using the local LLM through LiteLLM): the original
 set (secnews, labwatch, cvewatch, patchwatch, labinventory, servicemap) plus **five added 2026-10-19** —
 alertwatch (event-driven Alertmanager triage), patchrun (approval-gated OS patching), weekrollup (weekly digest
@@ -34,13 +34,15 @@ guardrail eval). The **Agent Lab** traffic generator was retired (~2026-10-05);
 │    [Docker] twingate-jade-limpet · node_exporter · alloy                                        │
 │                                                                                                │
 │  .98  hv-rocky-linux-1  ★ OBSERVABILITY HUB   grafana:3000 prometheus:9090 alertmanager:9093    │
-│                                               loki:3100 cadvisor:8081 · vnotes:8000 (VulnNotes) │
+│                                               loki:3100 cadvisor:8081                           │
 │                         ★ LAB AGENTS (podman+timers): secnews·labwatch·cvewatch·patchwatch      │
 │                           servicemap·alertwatch(:9435)·patchrun·weekrollup·agentdemo·llmredteam │
-│  .99  hv-rocky-linux-2  k3s v1.36 + Cloudflare Tunnel — juice-shop:30300 vampi:30500 nginx      │
-│  .100 hv-rocky-linux-3  Kong:80/8001 (Podman) · Jenkins:8080 (Docker)                           │
-│  .101 hv-rocky-linux-4  ★ LiteLLM AI GATEWAY :4000 (Podman) · crAPI stack · juice-shop · searxng│
-│  .102 hv-rocky-linux-5  Noname sensor · crapi-mcp:8009 ai-sim:8011/8012 vampi-mcp:5000          │
+│  .99  hv-rocky-linux-2  Cloudflare Tunnel (cloudflared) only — k3s retired 2026-12-03           │
+│  .100 hv-rocky-linux-3  ★ INFRA: Kong:80/8001 · LiteLLM:4000 · searxng:8088 (Podman)            │
+│                           Jenkins:8080 (Docker)                                                │
+│  .101 hv-rocky-linux-4  ★ VULNERABLE APPS (Docker, can be powered off): crAPI · juice-shop      │
+│                           dvga · vampi · vnotes                                                │
+│  .102 hv-rocky-linux-5  Noname sensor · crapi-mcp:8009 ai-sim:8011/8012 (vampi-mcp not running)│
 │                                                                                                │
 │  .75 rk1 ┐ microk8s v1.29 (2 nodes): vampi x2, ingress                                          │
 │  .76 rk2 ┘                                                                                      │
@@ -132,9 +134,9 @@ Installed 2026-09-18 (metrics) and 2026-09-19 (logs); coverage extended to all 1
                          │  cAdvisor :8081 (local container metrics) │
                          └──────────────────────────────────────────┘
   node_exporter :9100 → all 13 hosts (.85 .98–.105 rk1–rk4)      Alloy → Loki: all 13 hosts
-  cAdvisor      :8081 → .98 .100                                  (journal + auditd; docker on .98 .100 .85;
-  podman-exp    :9882 → .100 .101 .102 .104                        k3s pods on .99)
-  k3s kubelet   :10250 → .99 (SA-token, TLS-verified)
+  cAdvisor      :8081 → .98 .100 .101                             (journal + auditd; docker on .98 .100 .85)
+  podman-exp    :9882 → .100 .101 .102 .104
+  litellm       :4000/metrics → .100        (k3s kubelet jobs on .99 commented out 2026-12-03: k3s retired)
 ```
 Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all **up**.
 
@@ -171,10 +173,10 @@ Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all 
 | IP | Hostname | Role | OS | RAM (total / avail) | Disk used | Uptime |
 |----|----------|------|----|-----|-----------|--------|
 | .85 | rasp5 | Control node, Twingate | Ubuntu 24.04.5 (RPi 5) | 7.7 / 5.2 Gi | 16 / 117 G | 16h |
-| .98 | hv-rocky-linux-1 | **Observability hub** + **lab agents (mikes-agents)** + VulnNotes API + MCP session host | Rocky 9.8 | 7.5 / 4.9 Gi | 19 / 70 G | 4d |
-| .99 | hv-rocky-linux-2 | k3s cluster + Cloudflare ingress | Rocky 9.8 | 3.6 / 1.5 Gi | 15 / 70 G | 4d |
-| .100 | hv-rocky-linux-3 | Kong + Jenkins CI | Rocky 9.8 | 7.5 / 4.9 Gi | 15 / 70 G | 12h |
-| .101 | hv-rocky-linux-4 | **LiteLLM AI gateway** + crAPI lab | Rocky 9.8 | 3.6 / 1.2 Gi | 19 / 70 G | 4d |
+| .98 | hv-rocky-linux-1 | **Observability hub** + **lab agents (mikes-agents)** + MCP session host | Rocky 9.8 | 7.5 / 4.9 Gi | 19 / 70 G | 4d |
+| .99 | hv-rocky-linux-2 | Cloudflare tunnel only (k3s retired 2026-12-03) | Rocky 9.8 | 3.6 / 1.5 Gi | 15 / 70 G | 4d |
+| .100 | hv-rocky-linux-3 | **Infrastructure:** Kong + Jenkins CI + **LiteLLM AI gateway** + searxng | Rocky 9.8 | 7.5 / 4.9 Gi | 15 / 70 G | 12h |
+| .101 | hv-rocky-linux-4 | **Vulnerable test API apps** (Docker; safe to power off) | Rocky 9.8 | 3.6 / 1.2 Gi | 19 / 70 G | 4d |
 | .102 | hv-rocky-linux-5 | Noname sensor + MCP servers + AI sim | Rocky 9.8 | 3.6 / 2.1 Gi | 19 / 70 G | 4d |
 | .103 | hv-rocky-linux-6 | RHCSA practice workstation (**off** since 2026-11-16) | Rocky 10.2 | 3.6 / 2.6 Gi | 6.5 / 70 G | 4d |
 | .104 | hv-rocky-linux-7 | RHCSA practice workstation (**off** since 2026-11-16) | Rocky 10.2 | 3.6 / 2.5 Gi | 11 / 70 G | 4d |
@@ -214,7 +216,7 @@ RAM/disk/uptime columns are from 2026-09-29 (ubuntu-1..3: 2026-10-30); every Roc
 
 ## .98 — hv-rocky-linux-1
 
-**Role:** Observability hub (Grafana/Prometheus/Loki/Alertmanager) + **lab agents (mikes-agents)** + VulnNotes API lab target + MCP session host
+**Role:** Observability hub (Grafana/Prometheus/Loki/Alertmanager) + **lab agents (mikes-agents)** + MCP session host
 
 | Container (Docker) | Image | Ports |
 |------|-------|-------|
@@ -223,7 +225,7 @@ RAM/disk/uptime columns are from 2026-09-29 (ubuntu-1..3: 2026-10-30); every Roc
 | `alertmanager` | `prom/alertmanager:v0.34.1` | :9093 (host net) |
 | `loki` | `grafana/loki:3.7.8` | :3100 (host net) |
 | `cadvisor` | `ghcr.io/google/cadvisor:v0.60.6` | :8081 (host net) |
-| `vnotes` | `vnotes:latest` | 0.0.0.0:8000→8000 |
+| `vnotes` | `vnotes:latest` | **Stopped 2026-12-03, restart=no** — app moved to .101 (kept for rollback) |
 | `vulnnotes` | `vulnnotes:latest` | **Exited 13 days ago** (old copy of the VulnNotes app; safe to remove) |
 
 Systemd: `docker`, `containerd`, `node_exporter`, `alloy`, `mcp-heartbeat`, `mcp-sweep`.
@@ -237,7 +239,7 @@ Systemd: `docker`, `containerd`, `node_exporter`, `alloy`, `mcp-heartbeat`, `mcp
 | `labwatch.timer` 06:15 · `cvewatch.timer` 06:30 · `patchwatch.timer` 06:45 | `localhost/labagents` (`python -m labagents.<agent>`, `--network host`) | `/opt/labagents/data/reports/<agent>/` |
 
 Secrets: `/opt/secnews/secnews.env`, `/opt/labagents/labagents.env` (root, 600: LiteLLM keys, Gmail app password).
-Git clones here: `~/mikes-agents`, `~/cropsey-lab`, `~/vnotes` (push over HTTPS, token in `~/.git-credentials`).
+Git clones here: `~/mikes-agents`, `~/cropsey-lab` (`~/vnotes` is the old VNotes deploy dir, now unused). ⚠ **Pushes from .98 fail since 2026-11-21:** `~/.git-credentials` is empty, so servicemap's daily commits stay local (14 were relayed to GitHub on 2026-12-03). Needs a new credential — see the 2026-12-03 change log entry.
 .98 has passwordless SSH + `sudo -n` to .99–.105, rasp5, rk1, rk2 (used by labinventory and the reboot run).
 
 | URL | What |
@@ -247,65 +249,76 @@ Git clones here: `~/mikes-agents`, `~/cropsey-lab`, `~/vnotes` (push over HTTPS,
 | http://192.168.1.98:9093 | Alertmanager |
 | http://192.168.1.98:3100 | Loki API (query via Grafana) |
 | http://192.168.1.98:8081 | cAdvisor |
-| http://192.168.1.98:8000 | VulnNotes SPA · `/docs` Swagger · `/openapi.json` · `/health` |
 
-VulnNotes demo users: alice/alice123, bob/bob12345, charlie/charlie1 (user), admin/admin123 (admin).
-Lab scripts in `~/notes-test/`: `normal_traffic.py` (baseline traffic), `exploit_bola.py` (BOLA demo).
+/etc/hosts pins every Kong hostname (crapi, mail, juice, vampi, dvga, notes, jenkins `.cropseyit.com`) to **192.168.1.100** so generator traffic never goes through Cloudflare.
 
 ---
 
 ## .99 — hv-rocky-linux-2
 
-**Role:** k3s v1.36.3+k3s1 single-node cluster + Cloudflare Tunnel ingress (unchanged since 09-19)
+**Role:** Cloudflare Tunnel connector only. **k3s retired 2026-12-03** (`systemctl disable --now k3s` + `k3s-killall.sh`;
+nothing uninstalled — bring back with `sudo systemctl enable --now k3s`). Its VAmPI and Juice Shop moved to Docker on .101;
+the `juice-nomon` copy and the `vampi-k3` / `vampi-k8` Kong routes were removed at the owner's request.
+Pre-retirement state dump: `~/k3s-state-20261203.yaml`.
 
-| Namespace / workload | Service | External |
-|------------------------|---------|----------|
-| `default/nginx` | NodePort | :30453 |
-| `juiceshop/juice-shop` | NodePort | :30300 |
-| `vampi/vampi` (Noname sidecar removed 2026-11-16) | NodePort | :30500 |
-| `ingress-nginx` controller | — | :80/:443/:8443, status :8181 |
-| kube-system: coredns, metrics-server, local-path-provisioner | ClusterIP | — |
-
-- `cloudflared.service` routes tunnel traffic into ingress-nginx. k3s API :6443; kubelet :10250 scraped by Prometheus.
-- ⚠ `sudo` drops `/usr/local/bin` — use `sudo /usr/local/bin/k3s kubectl ...`. Firewall: nft `inet monitoring_acl`.
+- `cloudflared.service` (dashboard-managed tunnel `mcropsey`, `--token-file`, no local config). Tunnel routes
+  (2026-12-03): crapi / mail / jenkins / notes / vampi / dvga / juice `.cropseyit.com` → **Kong http://192.168.1.100:80**;
+  litellm.cropseyit.com → http://192.168.1.100:4000 (direct); the apex + www sites → .85:80 (direct, not via Kong).
+- ⚠ `sudo` drops `/usr/local/bin` — use `sudo /usr/local/bin/k3s kubectl ...` if k3s is ever re-enabled. Firewall: nft `inet monitoring_acl`.
 
 ---
 
 ## .100 — hv-rocky-linux-3
 
-**Role:** Kong API Gateway (Podman) + Jenkins CI/CD (Docker)
+**Role:** **Infrastructure box** — Kong API gateway (front door for every lab app, global Noname plugin), Jenkins CI,
+**LiteLLM AI gateway** and searxng (both moved here from .101 on 2026-12-03). Keep this host up.
 
 | Container | Runtime | Image | Ports |
 |------|---------|-------|-------|
-| `kong` | Podman (rootful) | `localhost/kong-noname:3.9.4-5.0.1-src5` (global `nonamesecurity` plugin → mikec-lab) | 0.0.0.0:80→8000, :8001 admin |
+| `kong` + `kong-db` | Podman (rootful) | `localhost/kong-noname:3.9.4-5.0.1-src5` (global `nonamesecurity` plugin → mikec-lab engine directly, not via the .102 sensor), `postgres:16` | 0.0.0.0:80→8000, :8001 admin |
+| `litellm` + `litellm-db` | Podman quadlets | `ghcr.io/berriai/litellm:v1.104.0`, `postgres:16.15` | :4000 |
+| `searxng` | Podman | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); used by opencode's searxng MCP on .85 |
 | `jenkins` | Docker | `myjenkins-noname:2.568.3-jdk21` | :8080, :50000 |
 | `jenkins-docker` | Docker | `docker:dind` | :2376 (TLS) |
 | `cadvisor` | Docker | `ghcr.io/google/cadvisor:v0.60.6` | :8081 |
 
-Systemd: `docker`, `containerd`, `node_exporter`, `prometheus-podman-exporter` (:9882), `alloy`.
-URLs: Jenkins http://192.168.1.100:8080 (`/blue`), Kong proxy :80, Kong admin :8001, cAdvisor :8081.
-Rebooted ~2026-09-29 09:00 (all containers came back on their own). Firewall: nft `inet monitoring_acl`.
-`jenkins` restart policy changed `on-failure` → `unless-stopped` on 2026-10-07 so it comes back after reboots.
-Jenkins image plugins (as of 2026-09-19): blueocean, docker-workflow, github, github-branch-source,
-pipeline-model-definition, credentials-binding, plain-credentials, git, workflow-aggregator; JDK21 + Docker CLI.
+**Kong routes (2026-12-03)** — exactly the tunnel's Kong hostnames, all services enabled:
 
----
+| Host | Service | Upstream |
+|---|---|---|
+| crapi.cropseyit.com | crapi-app | 192.168.1.101:8888 |
+| mail.cropseyit.com | crapi-mail | 192.168.1.101:8025 |
+| juice.cropseyit.com | juice-shop | 192.168.1.101:3000 |
+| vampi.cropseyit.com | vampi | 192.168.1.101:5000 |
+| dvga.cropseyit.com | dvga | 192.168.1.101:5013 |
+| notes.cropseyit.com | notes | 192.168.1.101:8000 |
+| jenkins.cropseyit.com | jenkins | 192.168.1.100:8080 |
 
-## .101 — hv-rocky-linux-4
+crAPI/mail moved back from `*.cropseyitsolutions.com` (those names never resolved) to `*.cropseyit.com`. Removed:
+`juice-nomon`, `vampi-k3-root`, `vampi-k8-root` and the `k8s` service (→ microk8s .75). Rate limiting stays off for
+crapi-app/crapi-mail (since 11-23), on for the rest. Pre-change export: `~/migration-20261203/` (services, routes,
+plugins JSON + `kong-db.pgdump`). When .101 is powered off, its routes return 502 while Jenkins/LiteLLM keep working.
 
-**Role:** **LiteLLM AI gateway** + crAPI vulnerable-app lab. Noname sensor removed 2026-11-16 (see Noname capture points). (Retired Agent Lab repo still in `~/agent-lab`.)
+Systemd: `docker`, `containerd`, `node_exporter`, `prometheus-podman-exporter` (:9882), `alloy`, `litellm*.service`
+(quadlets in `/etc/containers/systemd/`), `litellm-backup.timer` (02:30, `/opt/litellm/backup.sh`), `podman-restart`.
+URLs: Jenkins http://192.168.1.100:8080 (`/blue`; public https://jenkins.cropseyit.com), Kong proxy :80, Kong admin :8001,
+LiteLLM :4000/ui, searxng :8088, cAdvisor :8081. Firewall: nft `inet monitoring_acl`.
+`jenkins` restart policy `unless-stopped` (since 2026-10-07). Jenkins image plugins (as of 2026-09-19): blueocean,
+docker-workflow, github, github-branch-source, pipeline-model-definition, credentials-binding, plain-credentials, git,
+workflow-aggregator; JDK21 + Docker CLI. Job `vnotes` deploys to **.101** (Jenkinsfile `DEPLOY_HOST`, since 2026-12-03).
 
-### LiteLLM (added 2026-09-29)
+### LiteLLM details (on .100)
+
 
 | Item | Value |
 |------|-------|
-| Container | `litellm` — `ghcr.io/berriai/litellm:v1.108.11`, rootful Podman quadlet (`litellm.service`), `0.0.0.0:4000→4000` |
+| Container | `litellm` — `ghcr.io/berriai/litellm:v1.104.0`, rootful Podman quadlet (`litellm.service`), `0.0.0.0:4000→4000` |
 | Config | `/opt/litellm/config.yaml` (bind-mounted read-only; edit then `sudo systemctl restart litellm`). Backups `config.yaml.bak*` alongside |
 | Secrets | master key / DB URL / UI login in the container env (`/opt/litellm/litellm.env`, root-only) |
 | Database | Its own Postgres container `litellm-db` (`postgres:16.15`, quadlet `litellm-db.service`, volume `litellm-db`), database `litellm` — virtual keys, teams, spend logs. **Not** shared with crAPI: crAPI's `postgresdb` holds only the `crapi` DB, so wiping crAPI does not touch LiteLLM |
 | Networks | `litellm` (10.89.1.0/24, `litellm.network`; just `litellm` + `litellm-db`). Separate from crAPI's `docker_default` |
 | Backend | LM Studio at `http://192.168.1.194:1234/v1` (RTX 5090) |
-| UI | http://192.168.1.101:4000/ui |
+| UI | http://192.168.1.100:4000/ui · public https://litellm.cropseyit.com (tunnel → .100:4000, not via Kong) |
 
 | Model name | Backend model | Notes |
 |---|---|---|
@@ -317,10 +330,10 @@ The `agentlab-main` / `agentlab-main-patient` routes, team `agent-lab` and its k
 Agent Lab (~2026-10-05; backup `config.yaml.bak-pre-agentlab-removal-20261005`).
 
 As of 2026-10-07 LiteLLM runs as **quadlets** (`/etc/containers/systemd/litellm.container` → `litellm.service`,
-image pinned (was v1.104.0, now `v1.108.11`); `litellm-db.container` → own Postgres `postgres:16.15`,
+image pinned `v1.104.0` — ⚠ the doc said v1.108.11, but the 12-01 revert of .101 to its 11-17 checkpoint rolled it back to v1.104.0; that is what was moved; `litellm-db.container` → own Postgres `postgres:16.15`,
 network `litellm.network`).
 
-**Agents page:** 13 registered agents (the lab agents on .98) as of 2026-10-19 — `secnews-agent`,
+**Agents page:** 12 registered agents (36 virtual keys in the DB at the 2026-12-03 move) (the lab agents on .98) as of 2026-10-19 — `secnews-agent`,
 `labwatch-agent`, `cvewatch-agent`, `patchwatch-agent`, `servicemap-agent`, `alertwatch-agent`,
 `weekrollup-agent`, `patchrun-agent`, `agentdemo-baseline`, `agentdemo-anomaly`, `llmredteam-probe`,
 `llmredteam-judge` — each linked to its own virtual key via `agent_id`; keys allow only `qwen3.8-27b`,
@@ -337,41 +350,40 @@ still filtered. The agents do no guardrailing of their own — it is all enforce
 **Metrics (added 2026-10-19):** LiteLLM's native Prometheus integration is on — `litellm_settings:
 callbacks: ["prometheus"]` and `require_auth_for_metrics_endpoint: false` in `/opt/litellm/config.yaml`
 (backup `config.yaml.bak-pre-prometheus-20261019`; restart `sudo systemctl restart litellm`). Prometheus on
-.98 scrapes `192.168.1.101:4000/metrics/` (job `litellm`); `/metrics` is public but carries only aggregate
+.98 scrapes `192.168.1.100:4000/metrics/` (job `litellm`); `/metrics` is public but carries only aggregate
 request/token/spend/latency data (no prompts or secrets) and the lab is firewalled. Grafana dashboard
 **LiteLLM Gateway** (`/d/litellm-gateway`, folder *LiteLLM*) shows requests / failed-or-blocked (a guardrail
 BLOCK is an HTTP 400) / tokens / spend / latency incl. guardrail overhead, all **per agent** (`api_key_alias`).
 Source JSON: `mikes-agents/litellm/grafana/litellm-gateway.json`.
 
-### Podman containers (rootful)
+---
 
-| Name | Image | Ports |
-|------|-------|-------|
-| `litellm` | `ghcr.io/berriai/litellm:v1.108.11` (quadlet `litellm.service`) | :4000 |
-| `litellm-db` | `postgres:16.15` (quadlet `litellm-db.service`) | 5432 internal (LiteLLM) |
-| `postgresdb` | `postgres:14` | 5432 internal (crAPI) |
-| `mongodb` | `mongo:4.4` | 27017 internal |
-| `chromadb` | `chromadb/chroma:latest` | 8000 internal |
-| `mailhog` | `crapi/mailhog:latest` | :8025 |
-| `api.mypremiumdealership.com` | `crapi/gateway-service:latest` | 443 internal |
-| `crapi-identity` / `crapi-community` / `crapi-workshop` | `crapi/*` | internal |
-| `crapi-chatbot` | `crapi/crapi-chatbot:latest` | :5500 |
-| `crapi-web` | `crapi/crapi-web:latest` | :8888, :8443, :30080, :30443 |
-| `searxng` | `searxng/searxng:latest` | :8080 |
-| `juice-shop` | `bkimminich/juice-shop:latest` | :3000 |
-| `dvga` | `dolevf/dvga:latest` (Damn Vulnerable GraphQL App) — **capped 768 MB, no swap** | :5013 |
+## .101 — hv-rocky-linux-4
+
+**Role:** **Vulnerable test API apps only**, all on **Docker** (installed 2026-12-03, `userland-proxy: false` so Kong/Noname see
+real client IPs). Nothing else depends on this box — it can be powered off; Kong on .100 then returns 502 for its routes.
+Podman is still installed but runs nothing; the old Podman volumes (`docker_*`, `litellm-db`, `searxng`) are kept for rollback.
+
+| Project (compose) | Containers | Host ports | Data |
+|---|---|---|---|
+| crAPI — `~/crAPI/deploy/docker` (project `docker`, + `docker-compose.override.yml` = restart policy) | crapi-web, crapi-identity, crapi-community, crapi-workshop, crapi-chatbot, api.mypremiumdealership.com, postgresdb, mongodb, chromadb, mailhog | 8888, 8443, 30080, 30443 (web) · 8025 (MailHog) · 5500 (chatbot) | volumes `docker_postgresql-data`, `docker_mongodb-data`, `docker_chromadb-data` (copied from Podman) |
+| labapps — `/opt/labapps/compose.yml` | juice-shop, dvga (**768 MB cap, no swap**), vampi (`vulnerable=1`), cadvisor | 3000, 5013, 5000, 8081 | in-container (VAmPI: `GET /createdb` after a recreate) |
+| vnotes — `~/vnotes` (deployed by Jenkins on .100 over SSH) | vnotes | 8000 | volume `vnotes_vnotes-data` (SQLite + `.jwt_secret`, copied from .98) |
+
+Images were moved with `save | load` (no re-pull), so app versions are unchanged; don't `pull` unless you mean to upgrade.
+`crapi.service` (podman-compose) is disabled; Docker restart policies bring everything back at boot.
 
 ⚠ **DVGA memory cap (2026-12-01):** DVGA's GraphQL DoS bugs are intentional; on 12-01 one query grew it
-56 MB → 1.9 GB, used up the VM's 4 GB RAM + swap, and hung .101 (no OOM kill, only swap thrash). The VM was reverted to the
-11-17 `base` checkpoint. Cap applied: `podman update --memory 768m --memory-swap 768m dvga`. If you recreate it, add
-`--memory 768m --memory-swap 768m` to the `podman run`. Hyper-V "Shut Down" on a thrashing guest falls back to
-Save → Restore, which brings back the same hung RAM image — use **Turn Off**.
+56 MB → 1.9 GB, used up the VM's RAM + swap, and hung .101 (no OOM kill, only swap thrash). The VM was reverted to the
+11-17 `base` checkpoint — which also **silently dropped the cap** (found missing 2026-12-03). The cap now lives in
+`/opt/labapps/compose.yml` (`mem_limit`/`memswap_limit: 768m`), so it survives recreation. Hyper-V "Shut Down" on a
+thrashing guest falls back to Save → Restore, which brings back the same hung RAM image — use **Turn Off**.
 
-Systemd: `crapi.service` (starts the crAPI compose stack at boot), `node_exporter`,
-`prometheus-podman-exporter`, `alloy`.
-URLs: crAPI http://192.168.1.101:8888 / https://…:8443, MailHog :8025, chatbot :5500, SearXNG :8080, Juice Shop :3000,
-**LiteLLM :4000**. Firewall: firewalld rich rules — **never** `firewall-cmd --reload`.
-Also installed 2026-09-29: `chromium-headless` (EPEL) for rendering these docs to PNG.
+Systemd: `docker`, `containerd`, `node_exporter`, `prometheus-podman-exporter`, `alloy`.
+Firewall: firewalld rich rules — **never** `firewall-cmd --reload`.
+VulnNotes demo users: alice/alice123, bob/bob12345, charlie/charlie1 (user), admin/admin123 (admin).
+
+The notes below are from when .101 ran a Noname sensor (removed 2026-11-16); they still apply to .102.
 
 ⚠ **Noname sensor repo** (`/etc/yum.repos.d/noname-registry.repo`, `[Noname-Artifactory]` on Google Artifact
 Registry, credential embedded in the URL) fails since ~2026-10 (repomd.xml can't be downloaded, likely an expired
@@ -485,6 +497,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .98–.102 | **Lab re-purposed.** .101 → vulnerable test API apps on **Docker** (crAPI with its volumes, Juice Shop, DVGA w/ 768 MB cap restored, VAmPI from k3s, VNotes + DB from .98); images moved via save/load. **LiteLLM** (quadlets, `/opt/litellm`, DB volume: 36 keys / 12 agents) and **searxng** (now :8088) → .100; agents' `LITELLM_URL` → .100:4000, opencode on .85 → searxng .100:8088. **Kong stays on .100**: backends repointed to .101, all services enabled, crapi/mail back to `*.cropseyit.com`, unused routes (juice-nomon, vampi-k3, vampi-k8 + `k8s` service) removed. **k3s on .99 retired** (cloudflared kept). .98: `/etc/hosts` pins fixed to the real `*.cropseyit.com` names (generators had been resolving juice/vampi/dvga via Cloudflare), crapi generator config renamed, Prometheus: litellm → .100, cadvisor + .101, k3s jobs commented. Jenkinsfile `DEPLOY_HOST` → .101 (vnotes `0c6cd00`); `LAB_HOSTS` + LiteLLM docs in mikes-agents. Found: `.git-credentials` on .98 empty since 11-21 → servicemap pushes failing; backlog relayed, credential still to be restored. Backups: `~/migration-20261203/` on .98/.100/.101. |
 | 2026-11-30 | .101 | **crAPI reset to a clean DB:** `podman-compose down -v` (containers, `docker_*` volumes, `docker_default` network), fresh `:latest` pulls, restarted via `crapi.service`; only the 7 seeded users remain. LiteLLM untouched. Corrected the LiteLLM section: own `litellm-db` Postgres + `litellm` network (not shared with crAPI), image `v1.108.11`. |
 | 2026-11-16 | .91–.93 .103–.105 | **VM swap for host RAM.** Clean shutdown of hv-rocky-linux-6/7/8 (.103–.105); started ubuntu-1..3 (.91–.93). Expired the ubuntu silence, added 30-day silence `b86e87fa…` for .103–.105. Service map republished with .91–.93 live and .103–.105 carried forward; `noname-mcp` cleared from .102 (`reset-failed`) and dropped from the map. |
 | 2026-11-16 | .99 .101 .102 | **Noname sensors reset for re-creation.** .102 sensor moved by the user to tenant mikec-lab (19:07). Removed the old michaelc-lab sensors: the eBPF RPM on .101 and the VAmPI sidecar + SA/ClusterRole/binding/pull secret on .99 (VAmPI now 1/1, :30500 → 200). The .102 sensor was removed by mistake at 19:50 and reinstalled with its own config at 19:56. Also: `noname-mcp` decommissioned on .102; MCP heartbeat/sweep on .98 got `--reinit-every` so a restarted sensor sees a fresh MCP handshake. |
