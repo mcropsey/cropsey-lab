@@ -45,7 +45,7 @@ guardrail eval). The **Agent Lab** traffic generator was retired (~2026-10-05);
 │  .102 hv-rocky-linux-5  Noname sensor · crapi-mcp:8009 ai-sim:8011/8012 (vampi-mcp not running)│
 │                                                                                                │
 │  .75 rk1 ┐                                                                                      │
-│  .76 rk2 ┼ microk8s v1.29 (3 nodes): vampi x2, ingress                                          │
+│  .76 rk2 ┼ microk8s v1.29 (3 nodes): pulseboard (Apache 2.4.70+HTTP/2 + Flask), ingress          │
 │  .77 rk3 ┘   joined as worker 2026-12-03 (was rk4 @ .78, renamed/readdressed)                   │
 │                                                                                                │
 │  .103 hv-rocky-linux-6 ┐ RHCSA RHEL10 practice lab — POWERED OFF since 2026-11-16 (host RAM)    │
@@ -440,7 +440,7 @@ user 2026-11-16 19:07 (was michaelc-lab). `noname-mcp` (:8013) was decommissione
 
 | microk8s workload | Status |
 |---|---|
-| `vampi/vampi` (2 pods) | Running |
+| `pulseboard/pulseboard` (1 pod, 2 containers: apache + app) | Running |
 | `ingress/nginx-ingress-microk8s-controller` (per node) | Running |
 | kube-system: calico, coredns, hostpath-provisioner, metrics-server | Running |
 
@@ -477,6 +477,13 @@ All three: `node_exporter` + `alloy` running and scraped/shipped to .98. No cont
 
 **Role:** general-purpose Ubuntu 24.04 VMs on the Hyper-V host (OFFICE-PC, .221), stored under `D:\Virtual Machines`.
 Gen2, 2 vCPU, 4 GB static RAM, 40 GB disk, built from the Ubuntu cloud image with a cloud-init seed (cloud-init now disabled).
+
+> **The Hyper-V host itself (OFFICE-PC, .221, Windows 11 Pro)** is reached over SSH as the Microsoft account
+> email `mwcropsey@outlook.com` (OpenSSH Server's Windows auth, not a local username) - distinct from the plain
+> `mcropsey` login used for the guest VMs below. Passwordless key access set up 2026-12-03: lab `id_ed25519.pub`
+> installed into `C:\ProgramData\ssh\administrators_authorized_keys` (ACL restricted to SYSTEM + Administrators,
+> required for admin-account pubkey auth on Windows OpenSSH). Guests confirmed via `Get-VM`: `hv-rocky-linux-1..8`
+> (`.98`-`.102` + 3 powered-off spares) and `ubuntu-1..3` (`.91`-`.93`).
 Static IP, gateway .1, DNS 1.1.1.1 / 8.8.8.8.
 
 | Item | Detail |
@@ -508,6 +515,8 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .75/.76/.77 | **VAmPI removed from the microk8s cluster, replaced by PulseBoard.** `kubectl delete namespace vampi` (nginx ingress controller preserved). PulseBoard: intentionally-vulnerable lab dashboard (BFLA on `POST /api/v1/theme` - client-side-only admin gate, no server check; stored XSS via unescaped banner `innerHTML`), fancy Prometheus-backed host-metrics view. Two-container pod: Apache httpd **2.4.70** built from source (`--enable-proxy --enable-proxy-http --enable-http2 --enable-rewrite --with-mpm=event`, HTTP/2 over cleartext via `Protocols h2c`) reverse-proxies `/api/` + `/health` to a Flask/gunicorn container over `127.0.0.1` (gunicorn now loopback-only, `127.0.0.1:5000`); gunicorn's probes are `exec`, not `httpGet`, since kubelet's httpGet probes hit the Pod IP from outside the netns and can't reach a loopback-bound service. Images built once on rk1, pushed to the cluster-wide microk8s registry (`localhost:32000`, resolved the same way on every node). Default-backend Ingress, NodePort 30090, confirmed serving on rk1/rk2/rk3. Source + README staged for GitHub at `mcropsey/pulseboard` via the `.85` relay - repo creation itself is blocked by the permission system pending the user running `gh repo create` directly. |
+| 2026-12-03 | .221 (OFFICE-PC) | **ubuntu-2/ubuntu-3 accidentally deleted, recovered.** User was deleting Hyper-V checkpoints and apparently deleted the VMs themselves: `.vmcx` config gone from `D:\Virtual Machines\ubuntu-2\` and `\ubuntu-3\`, but the `.vhdx` disks survived untouched (plain disks, not `.avhdx` - no checkpoint was mid-merge). Recreated both via `New-VM` against the existing disks, matching sibling `ubuntu-1`'s config as a template (Gen2, 2 vCPU, 4 GB static RAM, `ExternalVSwitch`, Secure Boot on w/ `MicrosoftUEFICertificateAuthority`). Both back up, `Running`/healthy heartbeat, original disk data intact. Also added passwordless SSH key access to the OFFICE-PC host itself (see `.91/.92/.93` section). |
 | 2026-12-03 | .77 (rk3) | **rk4 renamed to rk3, joined microk8s cluster as worker.** Box was reserved/spare at .78 as rk4; owner moved its DHCP lease to .77 and rebooted. Hostname fixed with `hostnamectl set-hostname rk3` + `/etc/hosts` + `preserve_hostname: true` (cloud-init `manage_etc_hosts` would've reverted it otherwise) since the rename hadn't actually taken effect at the OS level. Installed `microk8s` (snap, `1.29/stable`, matching rk1/rk2's v1.29.15), cleared a stale dqlite membership record for .77 on rk1 (`microk8s remove-node --force`), then joined with `--worker`. Cluster now 3 nodes, all Ready; pulseboard/vampi untouched. Prometheus `role` label and target updated (.78→.77), Grafana `Raspberry Pis` + `Logs` dashboards and `lab-inventory.md`/`common.py` updated rk4→rk3; alloy restarted to pick up the new hostname. |
 | 2026-12-03 | .98 → .100, all opencode boxes | **AI/MCP traffic generators moved to .100** (`ai-sim-traffic`, `mcp-heartbeat`, `mcp-sweep` as systemd units; .102 now sees only .100 + the user's laptop .188 on :8009/:8011/:8012); stopped/disabled on .98. **searxng → quadlet** with healthcheck (auto-restart verified). **opencode** `SEARXNG_URL` → `http://192.168.1.100:8088` on the Mac, .98–.102, rk1, rk2, rk4, ubuntu-1 (backups `config.json.bak-20261203-searxng`). **Git:** .98 has no GitHub credential; rasp5 `~/bin/lab-git-relay` (ff-only, lab SSH → GitHub SSH) publishes .98's commits; `servicemap_publish.sh` push is best-effort (unit no longer fails). |
 | 2026-12-03 | .99 .98 .85 .100 .101 | **k3s removed + Grafana roles refreshed.** .99: `k3s-uninstall.sh`, removed podman/buildah/netavark/crun/conmon/container-selinux/k3s-selinux/cloudflared (+ token, repo, update timer) and `k3s-pods.alloy`; was running nothing but node_exporter + Alloy. node_exporter units on .98–.102 no longer mention k3s. Prometheus: k3s jobs and scraper token/CA deleted; `role` labels fixed (.85 web origin, .98–.102 new roles, RHCSA VMs, rk4 spare). Grafana: *Vulnerable Apps (.101)* rebuilt on cAdvisor (the Podman one was empty after the move), *Infra Host (.100)* with tunnel/Kong/LiteLLM/Jenkins tiles, .98/.102/Logs texts fixed, k3s dashboard + 5 old folders deleted, *Raspberry Pi Cluster* → *Raspberry Pis*; `gen_dashboards.py` retired. Alloy: **.101 had lost the 11-24 secret-redaction stage in the 12-01 revert** — restored; `docker.alloy` added on .101 and all `docker.alloy` now go through `loki.process.redact`. rasp5: k3s sections cut from `MONITORING_SETUP.md` (banner added), September docs archived. |
