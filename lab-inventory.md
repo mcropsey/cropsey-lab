@@ -44,9 +44,9 @@ guardrail eval). The **Agent Lab** traffic generator was retired (~2026-10-05);
 │                           dvga · vampi · vnotes                                                │
 │  .102 hv-rocky-linux-5  Noname sensor · crapi-mcp:8009 ai-sim:8011/8012 (vampi-mcp not running)│
 │                                                                                                │
-│  .75 rk1 ┐ microk8s v1.29 (2 nodes): vampi x2, ingress                                          │
-│  .76 rk2 ┘                                                                                      │
-│  .77 rk3 · .78 rk4    spare Raspberry Pi 5s (monitoring agents only; reserved)                  │
+│  .75 rk1 ┐                                                                                      │
+│  .76 rk2 ┼ microk8s v1.29 (3 nodes): vampi x2, ingress                                          │
+│  .77 rk3 ┘   joined as worker 2026-12-03 (was rk4 @ .78, renamed/readdressed)                   │
 │                                                                                                │
 │  .103 hv-rocky-linux-6 ┐ RHCSA RHEL10 practice lab — POWERED OFF since 2026-11-16 (host RAM)    │
 │  .104 hv-rocky-linux-7 ┘                                                                        │
@@ -133,7 +133,7 @@ Installed 2026-09-18 (metrics) and 2026-09-19 (logs); coverage extended to all 1
    (Alloy)               │  Grafana :3000 ◄── queries both           │
                          │  cAdvisor :8081 (local container metrics) │
                          └──────────────────────────────────────────┘
-  node_exporter :9100 → all 13 hosts (.85 .98–.105 rk1–rk4)      Alloy → Loki: all 13 hosts
+  node_exporter :9100 → all 12 hosts (.85 .98–.105 rk1–rk3)      Alloy → Loki: all 13 hosts
   cAdvisor      :8081 → .98 .100 .101                             (journal + auditd; docker on .98 .100 .85)
   podman-exp    :9882 → .100 .101 .102 .104
   litellm       :4000/metrics → .100
@@ -145,7 +145,7 @@ Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all 
   one directory = one folder, backups in `/opt/monitoring/grafana/backups/`): Fleet Overview (incl. *Monitoring + Agents Host
   (.98)*), **Infra Host (.100)** (tunnel / Kong / LiteLLM / Jenkins tiles + Docker & Podman containers), **Vulnerable Apps (.101)**
   (cAdvisor-based; uid `crapi-stack-101` kept; DVGA %-of-768 MB-cap tile), **MCP + Sensor Host (.102)**, Logs, **Raspberry Pis**
-  (CPU temps of rasp5 + rk1–rk4; not a cluster), Agent Lab, Lab Service Map, LiteLLM, Windows Host (.221).
+  (CPU temps of rasp5 + rk1–rk3), Agent Lab, Lab Service Map, LiteLLM, Windows Host (.221).
   The *Fleet Overview* role column comes from the Prometheus `role` labels in `prometheus.yml` (node job).
 - `gen_dashboards.py` is **retired** (renamed `*.retired-20261203` on .98 and rasp5, see `RETIRED-gen_dashboards.md`): it
   regenerated the 2026-09 set (k3s, crAPI-on-Podman) and its deploy step wiped the hand-made folders.
@@ -187,8 +187,7 @@ Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all 
 | .93 | ubuntu-3 | General purpose (new) | Ubuntu 24.04.5 (Hyper-V) | 3.8 / 3.3 Gi | 3.6 / 38 G | 2h |
 | .75 | rk1 | microk8s node | Ubuntu 24.04.4 (RPi 5) | 7.8 / 6.5 Gi | 8.6 / 58 G | 4d |
 | .76 | rk2 | microk8s node | Ubuntu 24.04.4 (RPi 5) | 7.8 / 6.4 Gi | 8.7 / 58 G | 4d |
-| .77 | rk3 | spare (reserved) | Ubuntu 24.04.4 (RPi 5) | 7.8 / 7.3 Gi | 3.9 / 58 G | 2d |
-| .78 | rk4 | spare (reserved) | Ubuntu 24.04.4 (RPi 5) | 7.8 / 7.3 Gi | 4.0 / 58 G | 4d |
+| .77 | rk3 | microk8s worker node (joined 2026-12-03; was rk4 @ .78) | Ubuntu 24.04.4 (RPi 5) | 7.8 / 7.3 Gi | 4.0 / 58 G | <1h |
 
 Rocky VMs: Hyper-V on an Intel i9-9900K @ 3.60 GHz. Raspberry Pis: Pi 5 Model B, aarch64.
 ⚠ RAM on .99 (was 6.0 Gi) and .101 (was 8.1 Gi) now reports 3.6 Gi — cause not verified (Hyper-V dynamic
@@ -212,7 +211,7 @@ cluster is microk8s on rk1 + rk2. Superseded September docs moved to `~/archive/
 | `glances.service` / `atop` / `cups` | local monitoring, accounting, printing | Running |
 
 - Docker Compose CLI plugin v5.5.1 installed per-user (`~/.docker/cli-plugins`) for the Agent Lab (2026-09-29; Agent Lab since retired).
-- SSH mesh hub: passwordless to .98–.102 and rk1–rk4 with `~/.ssh/id_ed25519`; **.103–.105 still reject this key**
+- SSH mesh hub: passwordless to .98–.102 and rk1–rk3 with `~/.ssh/id_ed25519`; **.103–.105 still reject this key**
   (they accept the key on .101).
 
 ---
@@ -276,7 +275,7 @@ Firewall: nft `inet monitoring_acl`.
 |------|---------|-------|-------|
 | `kong` + `kong-db` | Podman (rootful) | `localhost/kong-noname:3.9.4-5.0.1-src5` (global `nonamesecurity` plugin → mikec-lab engine directly, not via the .102 sensor), `postgres:16` | 0.0.0.0:80→8000, :8001 admin |
 | `litellm` + `litellm-db` | Podman quadlets | `ghcr.io/berriai/litellm:v1.108.11`, `postgres:16.15` | :4000 |
-| `searxng` | Podman **quadlet** (`/etc/containers/systemd/searxng.container` → `searxng.service`, `Restart=always`, healthcheck `/healthz`, kill-tested 2026-12-03) | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); `SEARXNG_URL` in opencode `~/.config/opencode/config.json` on the Mac, .85, .98–.102, rk1, rk2, rk4, ubuntu-1 (.92/.93/.103–.105 were off — update them when powered on) |
+| `searxng` | Podman **quadlet** (`/etc/containers/systemd/searxng.container` → `searxng.service`, `Restart=always`, healthcheck `/healthz`, kill-tested 2026-12-03) | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); `SEARXNG_URL` in opencode `~/.config/opencode/config.json` on the Mac, .85, .98–.102, rk1, rk2, rk3, ubuntu-1 (.92/.93/.103–.105 were off — update them when powered on) |
 | `jenkins` | Docker | `myjenkins-noname:2.568.3-jdk21` | :8080, :50000 |
 | `jenkins-docker` | Docker | `docker:dind` | :2376 (TLS) |
 | `cadvisor` | Docker | `ghcr.io/google/cadvisor:v0.60.6` | :8081 |
@@ -449,9 +448,9 @@ Add-ons: dns, ha-cluster, helm/helm3, hostpath-storage, ingress, metrics-server,
 The Agent Lab `agentlab.service` is gone (retired); `~/agent-lab` + `.venv` remain on both nodes.
 `node_exporter` + `alloy` running (log shipping TODO from 09-19 is done).
 
-## .77 / .78 — rk3, rk4 (Raspberry Pi 5)
+## .77 — rk3 (Raspberry Pi 5, microk8s worker)
 
-**Role:** spare — reserved for other plans. Only `node_exporter` and `alloy` run. rk3 rebooted ~2026-09-27.
+**Role:** third microk8s worker node, joined the rk1/rk2 cluster 2026-12-03 (`--worker`, via `microk8s add-node`/`microk8s join`). This is the Pi formerly called rk4 at .78 — renamed (`hostnamectl set-hostname rk3`, `preserve_hostname: true` in cloud-init so it sticks across reboots) and readdressed to .77 by the owner's own DHCP lease change, then rebooted. Runs `node_exporter`, `alloy`, and now `microk8s` (kubelet/containerd) like rk1/rk2. The .78/rk4 identity is retired.
 
 ---
 
@@ -509,6 +508,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .77 (rk3) | **rk4 renamed to rk3, joined microk8s cluster as worker.** Box was reserved/spare at .78 as rk4; owner moved its DHCP lease to .77 and rebooted. Hostname fixed with `hostnamectl set-hostname rk3` + `/etc/hosts` + `preserve_hostname: true` (cloud-init `manage_etc_hosts` would've reverted it otherwise) since the rename hadn't actually taken effect at the OS level. Installed `microk8s` (snap, `1.29/stable`, matching rk1/rk2's v1.29.15), cleared a stale dqlite membership record for .77 on rk1 (`microk8s remove-node --force`), then joined with `--worker`. Cluster now 3 nodes, all Ready; pulseboard/vampi untouched. Prometheus `role` label and target updated (.78→.77), Grafana `Raspberry Pis` + `Logs` dashboards and `lab-inventory.md`/`common.py` updated rk4→rk3; alloy restarted to pick up the new hostname. |
 | 2026-12-03 | .98 → .100, all opencode boxes | **AI/MCP traffic generators moved to .100** (`ai-sim-traffic`, `mcp-heartbeat`, `mcp-sweep` as systemd units; .102 now sees only .100 + the user's laptop .188 on :8009/:8011/:8012); stopped/disabled on .98. **searxng → quadlet** with healthcheck (auto-restart verified). **opencode** `SEARXNG_URL` → `http://192.168.1.100:8088` on the Mac, .98–.102, rk1, rk2, rk4, ubuntu-1 (backups `config.json.bak-20261203-searxng`). **Git:** .98 has no GitHub credential; rasp5 `~/bin/lab-git-relay` (ff-only, lab SSH → GitHub SSH) publishes .98's commits; `servicemap_publish.sh` push is best-effort (unit no longer fails). |
 | 2026-12-03 | .99 .98 .85 .100 .101 | **k3s removed + Grafana roles refreshed.** .99: `k3s-uninstall.sh`, removed podman/buildah/netavark/crun/conmon/container-selinux/k3s-selinux/cloudflared (+ token, repo, update timer) and `k3s-pods.alloy`; was running nothing but node_exporter + Alloy. node_exporter units on .98–.102 no longer mention k3s. Prometheus: k3s jobs and scraper token/CA deleted; `role` labels fixed (.85 web origin, .98–.102 new roles, RHCSA VMs, rk4 spare). Grafana: *Vulnerable Apps (.101)* rebuilt on cAdvisor (the Podman one was empty after the move), *Infra Host (.100)* with tunnel/Kong/LiteLLM/Jenkins tiles, .98/.102/Logs texts fixed, k3s dashboard + 5 old folders deleted, *Raspberry Pi Cluster* → *Raspberry Pis*; `gen_dashboards.py` retired. Alloy: **.101 had lost the 11-24 secret-redaction stage in the 12-01 revert** — restored; `docker.alloy` added on .101 and all `docker.alloy` now go through `loki.process.redact`. rasp5: k3s sections cut from `MONITORING_SETUP.md` (banner added), September docs archived. |
 | 2026-12-03 | .99 → .100 | **Cloudflare tunnel connector moved to .100.** Installed `cloudflared` 2026.12.0 (repo's only version; .99 ran 2026.10.6) with the same token + unit, confirmed both connectors registered, then stopped/disabled .99's. All 12 public hostnames 200 via the single .100 connector. .99 is now idle (Prometheus `role: idle`). |
