@@ -231,7 +231,7 @@ cluster is microk8s on rk1 + rk2. Superseded September docs moved to `~/archive/
 | `vnotes` | `vnotes:latest` | **Stopped 2026-12-03, restart=no** — app moved to .101 (kept for rollback) |
 | `vulnnotes` | `vulnnotes:latest` | **Exited 13 days ago** (old copy of the VulnNotes app; safe to remove) |
 
-Systemd: `docker`, `containerd`, `node_exporter`, `alloy`, `mcp-heartbeat`, `mcp-sweep`.
+Systemd: `docker`, `containerd`, `node_exporter`, `alloy`. (`mcp-heartbeat` / `mcp-sweep` and the ai-sim generator moved to .100 on 2026-12-03; units disabled here, code left in `~/mcp-heartbeat`, `~/ai-sim`; the commented ai-sim cron line is obsolete.)
 
 **Lab agents** (rootful **podman**, started by systemd timers; see *AI Gateway & Lab Agents* above):
 
@@ -276,10 +276,20 @@ Firewall: nft `inet monitoring_acl`.
 |------|---------|-------|-------|
 | `kong` + `kong-db` | Podman (rootful) | `localhost/kong-noname:3.9.4-5.0.1-src5` (global `nonamesecurity` plugin → mikec-lab engine directly, not via the .102 sensor), `postgres:16` | 0.0.0.0:80→8000, :8001 admin |
 | `litellm` + `litellm-db` | Podman quadlets | `ghcr.io/berriai/litellm:v1.108.11`, `postgres:16.15` | :4000 |
-| `searxng` | Podman | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); used by opencode's searxng MCP on .85 |
+| `searxng` | Podman **quadlet** (`/etc/containers/systemd/searxng.container` → `searxng.service`, `Restart=always`, healthcheck `/healthz`, kill-tested 2026-12-03) | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); `SEARXNG_URL` in opencode `~/.config/opencode/config.json` on the Mac, .85, .98–.102, rk1, rk2, rk4, ubuntu-1 (.92/.93/.103–.105 were off — update them when powered on) |
 | `jenkins` | Docker | `myjenkins-noname:2.568.3-jdk21` | :8080, :50000 |
 | `jenkins-docker` | Docker | `docker:dind` | :2376 (TLS) |
 | `cadvisor` | Docker | `ghcr.io/google/cadvisor:v0.60.6` | :8081 |
+
+**Traffic generators (moved from .98 on 2026-12-03, clients here → servers on .102):**
+
+| systemd unit | Code | Target | Notes |
+|---|---|---|---|
+| `ai-sim-traffic.service` | `~/ai-sim/generate_traffic.py --rounds 0 --delay 1` (stdlib) | ai-sim LLM :8011 + GenAI :8012 on .102 | log `~/ai-sim/traffic.log`, `/etc/logrotate.d/ai-sim-traffic` (200M ×3) |
+| `mcp-heartbeat.service` | `~/mcp-heartbeat/mcp_heartbeat.py --loop --interval 45 --reinit-every 20` | crapi-mcp :8009 on .102 | long-lived MCP session for Noname |
+| `mcp-sweep.service` | `~/mcp-heartbeat/crapi_sweep.py --loop --interval 60 --mode reads --reinit-every 15` | crapi-mcp :8009 on .102 | crapi-mcp → crAPI on .101, so it errors while .101 is off |
+
+All `Restart=always`/`on-failure`, enabled at boot, visible in node_exporter (`unit-include`) and as tiles on *Infra Host (.100)*.
 
 **Tunnel routes (2026-12-03):** crapi / mail / jenkins / notes / vampi / dvga / juice `.cropseyit.com` → Kong http://192.168.1.100:80;
 litellm.cropseyit.com → http://192.168.1.100:4000 (direct); apex + www of cropseyit.com / cropseyconsulting.com / cropseyitsolutions.com → .85:80 (direct).
@@ -499,6 +509,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .98 → .100, all opencode boxes | **AI/MCP traffic generators moved to .100** (`ai-sim-traffic`, `mcp-heartbeat`, `mcp-sweep` as systemd units; .102 now sees only .100 + the user's laptop .188 on :8009/:8011/:8012); stopped/disabled on .98. **searxng → quadlet** with healthcheck (auto-restart verified). **opencode** `SEARXNG_URL` → `http://192.168.1.100:8088` on the Mac, .98–.102, rk1, rk2, rk4, ubuntu-1 (backups `config.json.bak-20261203-searxng`). **Git:** .98 has no GitHub credential; rasp5 `~/bin/lab-git-relay` (ff-only, lab SSH → GitHub SSH) publishes .98's commits; `servicemap_publish.sh` push is best-effort (unit no longer fails). |
 | 2026-12-03 | .99 .98 .85 .100 .101 | **k3s removed + Grafana roles refreshed.** .99: `k3s-uninstall.sh`, removed podman/buildah/netavark/crun/conmon/container-selinux/k3s-selinux/cloudflared (+ token, repo, update timer) and `k3s-pods.alloy`; was running nothing but node_exporter + Alloy. node_exporter units on .98–.102 no longer mention k3s. Prometheus: k3s jobs and scraper token/CA deleted; `role` labels fixed (.85 web origin, .98–.102 new roles, RHCSA VMs, rk4 spare). Grafana: *Vulnerable Apps (.101)* rebuilt on cAdvisor (the Podman one was empty after the move), *Infra Host (.100)* with tunnel/Kong/LiteLLM/Jenkins tiles, .98/.102/Logs texts fixed, k3s dashboard + 5 old folders deleted, *Raspberry Pi Cluster* → *Raspberry Pis*; `gen_dashboards.py` retired. Alloy: **.101 had lost the 11-24 secret-redaction stage in the 12-01 revert** — restored; `docker.alloy` added on .101 and all `docker.alloy` now go through `loki.process.redact`. rasp5: k3s sections cut from `MONITORING_SETUP.md` (banner added), September docs archived. |
 | 2026-12-03 | .99 → .100 | **Cloudflare tunnel connector moved to .100.** Installed `cloudflared` 2026.12.0 (repo's only version; .99 ran 2026.10.6) with the same token + unit, confirmed both connectors registered, then stopped/disabled .99's. All 12 public hostnames 200 via the single .100 connector. .99 is now idle (Prometheus `role: idle`). |
 | 2026-12-03 | .100 | **LiteLLM re-upgraded v1.104.0 → v1.108.11** (after the move). Pre-upgrade `pg_dump` + `backup.sh` run, quadlet `Image=` bumped, migrations applied on start; 36 keys / 12 agents intact, agent completion + Prometheus scrape verified. |
