@@ -276,7 +276,7 @@ Pre-retirement state dump: `~/k3s-state-20261203.yaml`.
 | Container | Runtime | Image | Ports |
 |------|---------|-------|-------|
 | `kong` + `kong-db` | Podman (rootful) | `localhost/kong-noname:3.9.4-5.0.1-src5` (global `nonamesecurity` plugin → mikec-lab engine directly, not via the .102 sensor), `postgres:16` | 0.0.0.0:80→8000, :8001 admin |
-| `litellm` + `litellm-db` | Podman quadlets | `ghcr.io/berriai/litellm:v1.104.0`, `postgres:16.15` | :4000 |
+| `litellm` + `litellm-db` | Podman quadlets | `ghcr.io/berriai/litellm:v1.108.11`, `postgres:16.15` | :4000 |
 | `searxng` | Podman | `searxng/searxng:latest` (volume `searxng`) | **:8088** (Jenkins owns :8080); used by opencode's searxng MCP on .85 |
 | `jenkins` | Docker | `myjenkins-noname:2.568.3-jdk21` | :8080, :50000 |
 | `jenkins-docker` | Docker | `docker:dind` | :2376 (TLS) |
@@ -312,7 +312,7 @@ workflow-aggregator; JDK21 + Docker CLI. Job `vnotes` deploys to **.101** (Jenki
 
 | Item | Value |
 |------|-------|
-| Container | `litellm` — `ghcr.io/berriai/litellm:v1.104.0`, rootful Podman quadlet (`litellm.service`), `0.0.0.0:4000→4000` |
+| Container | `litellm` — `ghcr.io/berriai/litellm:v1.108.11`, rootful Podman quadlet (`litellm.service`), `0.0.0.0:4000→4000` |
 | Config | `/opt/litellm/config.yaml` (bind-mounted read-only; edit then `sudo systemctl restart litellm`). Backups `config.yaml.bak*` alongside |
 | Secrets | master key / DB URL / UI login in the container env (`/opt/litellm/litellm.env`, root-only) |
 | Database | Its own Postgres container `litellm-db` (`postgres:16.15`, quadlet `litellm-db.service`, volume `litellm-db`), database `litellm` — virtual keys, teams, spend logs. **Not** shared with crAPI: crAPI's `postgresdb` holds only the `crapi` DB, so wiping crAPI does not touch LiteLLM |
@@ -330,7 +330,7 @@ The `agentlab-main` / `agentlab-main-patient` routes, team `agent-lab` and its k
 Agent Lab (~2026-10-05; backup `config.yaml.bak-pre-agentlab-removal-20261005`).
 
 As of 2026-10-07 LiteLLM runs as **quadlets** (`/etc/containers/systemd/litellm.container` → `litellm.service`,
-image pinned `v1.104.0` — ⚠ the doc said v1.108.11, but the 12-01 revert of .101 to its 11-17 checkpoint rolled it back to v1.104.0; that is what was moved; `litellm-db.container` → own Postgres `postgres:16.15`,
+image pinned `v1.108.11` (the 12-01 revert of .101 to its 11-17 checkpoint had silently rolled it back to v1.104.0; moved to .100 as v1.104.0 and re-upgraded there 2026-12-03 — DB dump `backups/litellm-pre-1.108.11-20261203.pgdump`, quadlet backup `litellm.container.bak-pre-1.108.11-20261203`); `litellm-db.container` → own Postgres `postgres:16.15`,
 network `litellm.network`).
 
 **Agents page:** 12 registered agents (36 virtual keys in the DB at the 2026-12-03 move) (the lab agents on .98) as of 2026-10-19 — `secnews-agent`,
@@ -497,6 +497,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .100 | **LiteLLM re-upgraded v1.104.0 → v1.108.11** (after the move). Pre-upgrade `pg_dump` + `backup.sh` run, quadlet `Image=` bumped, migrations applied on start; 36 keys / 12 agents intact, agent completion + Prometheus scrape verified. |
 | 2026-12-03 | .98–.102 | **Lab re-purposed.** .101 → vulnerable test API apps on **Docker** (crAPI with its volumes, Juice Shop, DVGA w/ 768 MB cap restored, VAmPI from k3s, VNotes + DB from .98); images moved via save/load. **LiteLLM** (quadlets, `/opt/litellm`, DB volume: 36 keys / 12 agents) and **searxng** (now :8088) → .100; agents' `LITELLM_URL` → .100:4000, opencode on .85 → searxng .100:8088. **Kong stays on .100**: backends repointed to .101, all services enabled, crapi/mail back to `*.cropseyit.com`, unused routes (juice-nomon, vampi-k3, vampi-k8 + `k8s` service) removed. **k3s on .99 retired** (cloudflared kept). .98: `/etc/hosts` pins fixed to the real `*.cropseyit.com` names (generators had been resolving juice/vampi/dvga via Cloudflare), crapi generator config renamed, Prometheus: litellm → .100, cadvisor + .101, k3s jobs commented. Jenkinsfile `DEPLOY_HOST` → .101 (vnotes `0c6cd00`); `LAB_HOSTS` + LiteLLM docs in mikes-agents. Found: `.git-credentials` on .98 empty since 11-21 → servicemap pushes failing; backlog relayed, credential still to be restored. Backups: `~/migration-20261203/` on .98/.100/.101. |
 | 2026-11-30 | .101 | **crAPI reset to a clean DB:** `podman-compose down -v` (containers, `docker_*` volumes, `docker_default` network), fresh `:latest` pulls, restarted via `crapi.service`; only the 7 seeded users remain. LiteLLM untouched. Corrected the LiteLLM section: own `litellm-db` Postgres + `litellm` network (not shared with crAPI), image `v1.108.11`. |
 | 2026-11-16 | .91–.93 .103–.105 | **VM swap for host RAM.** Clean shutdown of hv-rocky-linux-6/7/8 (.103–.105); started ubuntu-1..3 (.91–.93). Expired the ubuntu silence, added 30-day silence `b86e87fa…` for .103–.105. Service map republished with .91–.93 live and .103–.105 carried forward; `noname-mcp` cleared from .102 (`reset-failed`) and dropped from the map. |
