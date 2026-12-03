@@ -1,5 +1,5 @@
 # Lab Inventory — 192.168.1.x home lab
-**Updated:** 2026-12-03 (**re-purpose .98–.102**: .100 = infra (Kong, Jenkins, LiteLLM, searxng) · .101 = vulnerable test API apps on Docker, safe to power off · .99 = idle (k3s retired, cloudflared moved to .100) · VNotes off .98) | 2026-11-16 (VM swap: .103–.105 off, .91–.93 on · Noname sensors: .101 and .99 removed, .102 moved to mikec-lab) | 2026-10-30 (ubuntu-1..3 added) | 13 hosts verified live via SSH (2026-10-07) | Rocky Linux 9.8 / 10.2 Hyper-V VMs + 5x Raspberry Pi 5 (Ubuntu 24.04)
+**Updated:** 2026-12-03 (**re-purpose .98–.102**: .100 = infra (Kong, Jenkins, LiteLLM, searxng) · .101 = vulnerable test API apps on Docker, safe to power off · .99 = idle (k3s uninstalled, cloudflared moved to .100) · .85 relabelled web origin · VNotes off .98) | 2026-11-16 (VM swap: .103–.105 off, .91–.93 on · Noname sensors: .101 and .99 removed, .102 moved to mikec-lab) | 2026-10-30 (ubuntu-1..3 added) | 13 hosts verified live via SSH (2026-10-07) | Rocky Linux 9.8 / 10.2 Hyper-V VMs + 5x Raspberry Pi 5 (Ubuntu 24.04)
 New since 2026-09-29: **mikes-agents** (lab agents on .98 using the local LLM through LiteLLM): the original
 set (secnews, labwatch, cvewatch, patchwatch, labinventory, servicemap) plus **five added 2026-10-19** —
 alertwatch (event-driven Alertmanager triage), patchrun (approval-gated OS patching), weekrollup (weekly digest
@@ -30,14 +30,14 @@ guardrail eval). The **Agent Lab** traffic generator was retired (~2026-10-05);
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                  192.168.1.x Home Lab                                          │
 │                                                                                                │
-│  .85 rasp5 (RPi 5)            CONTROL NODE — Claude Code/opencode, inventory, runbooks          │
+│  .85 rasp5 (RPi 5)            WEB ORIGIN cropseyit.com (Apache) · admin box (Claude Code)       │
 │    [Docker] twingate-jade-limpet · node_exporter · alloy                                        │
 │                                                                                                │
 │  .98  hv-rocky-linux-1  ★ OBSERVABILITY HUB   grafana:3000 prometheus:9090 alertmanager:9093    │
 │                                               loki:3100 cadvisor:8081                           │
 │                         ★ LAB AGENTS (podman+timers): secnews·labwatch·cvewatch·patchwatch      │
 │                           servicemap·alertwatch(:9435)·patchrun·weekrollup·agentdemo·llmredteam │
-│  .99  hv-rocky-linux-2  IDLE — k3s retired, cloudflared moved to .100 (2026-12-03)              │
+│  .99  hv-rocky-linux-2  IDLE — no workloads (node_exporter + Alloy only) since 2026-12-03       │
 │  .100 hv-rocky-linux-3  ★ INFRA: cloudflared tunnel · Kong:80/8001 · LiteLLM:4000 · searxng:8088│
 │                           Jenkins:8080 (Docker)                                                │
 │  .101 hv-rocky-linux-4  ★ VULNERABLE APPS (Docker, can be powered off): crAPI · juice-shop      │
@@ -136,18 +136,19 @@ Installed 2026-09-18 (metrics) and 2026-09-19 (logs); coverage extended to all 1
   node_exporter :9100 → all 13 hosts (.85 .98–.105 rk1–rk4)      Alloy → Loki: all 13 hosts
   cAdvisor      :8081 → .98 .100 .101                             (journal + auditd; docker on .98 .100 .85)
   podman-exp    :9882 → .100 .101 .102 .104
-  litellm       :4000/metrics → .100        (k3s kubelet jobs on .99 commented out 2026-12-03: k3s retired)
+  litellm       :4000/metrics → .100
 ```
 Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all **up**.
 
 **Notes**
-- Grafana dashboard folders on .98: Fleet Overview, k3s Cluster (.99), Gateway + CI Host (.100), crAPI Stack (.101),
-  MCP Host (.102), Logs, **Raspberry Pi Cluster**, **Agent Lab** (*Daily Reports* + *Agents II*, hand-written, from mikes-agents),
-  **Lab Service Map** (from mikes-agents/servicemap-agent) and **LiteLLM** (*LiteLLM Gateway*, from
-  mikes-agents/litellm, added 2026-10-19). Daily Reports, Agents II, Lab Service Map, LiteLLM Gateway and the
-  Fleet Overview fix are not produced by `gen_dashboards.py`.
-- ⚠ `gen_dashboards.py` (rasp5) does **not** generate the *Raspberry Pi Cluster* or *Agent Lab* folders, and its
-  documented deploy step runs `rm -rf /opt/monitoring/grafana/dashboards/*` — running it as written deletes both.
+- Grafana dashboard folders on .98 (since 2026-12-03, **all hand-maintained JSON** in `/opt/monitoring/grafana/dashboards`,
+  one directory = one folder, backups in `/opt/monitoring/grafana/backups/`): Fleet Overview (incl. *Monitoring + Agents Host
+  (.98)*), **Infra Host (.100)** (tunnel / Kong / LiteLLM / Jenkins tiles + Docker & Podman containers), **Vulnerable Apps (.101)**
+  (cAdvisor-based; uid `crapi-stack-101` kept; DVGA %-of-768 MB-cap tile), **MCP + Sensor Host (.102)**, Logs, **Raspberry Pis**
+  (CPU temps of rasp5 + rk1–rk4; not a cluster), Agent Lab, Lab Service Map, LiteLLM, Windows Host (.221).
+  The *Fleet Overview* role column comes from the Prometheus `role` labels in `prometheus.yml` (node job).
+- `gen_dashboards.py` is **retired** (renamed `*.retired-20261203` on .98 and rasp5, see `RETIRED-gen_dashboards.md`): it
+  regenerated the 2026-09 set (k3s, crAPI-on-Podman) and its deploy step wiped the hand-made folders.
   The retired *Agent Lab: AI agent traffic via LiteLLM* dashboard (`/d/agent-lab`) was removed 2026-10-19; don't
   re-run `~/agent-lab/grafana/install.sh` (it would bring it back). JSON kept in `/opt/monitoring/grafana/dashboards-retired/`.
 - The provider has `disableDeletion: true`, so deleting a dashboard's JSON file does **not** remove it from Grafana; also
@@ -172,9 +173,9 @@ Prometheus: 25 active targets (the `litellm` gateway job added 2026-10-19), all 
 
 | IP | Hostname | Role | OS | RAM (total / avail) | Disk used | Uptime |
 |----|----------|------|----|-----|-----------|--------|
-| .85 | rasp5 | Control node, Twingate | Ubuntu 24.04.5 (RPi 5) | 7.7 / 5.2 Gi | 16 / 117 G | 16h |
+| .85 | rasp5 | **cropseyit.com web origin** (Apache) + Twingate + admin box | Ubuntu 24.04.5 (RPi 5) | 7.7 / 5.2 Gi | 16 / 117 G | 16h |
 | .98 | hv-rocky-linux-1 | **Observability hub** + **lab agents (mikes-agents)** + MCP session host | Rocky 9.8 | 7.5 / 4.9 Gi | 19 / 70 G | 4d |
-| .99 | hv-rocky-linux-2 | **Idle** (k3s retired, cloudflared moved to .100 — 2026-12-03) | Rocky 9.8 | 3.6 / 1.5 Gi | 15 / 70 G | 4d |
+| .99 | hv-rocky-linux-2 | **Idle** — no workloads (2026-12-03) | Rocky 9.8 | 3.6 / 1.5 Gi | 15 / 70 G | 4d |
 | .100 | hv-rocky-linux-3 | **Infrastructure:** Cloudflare tunnel + Kong + Jenkins CI + **LiteLLM AI gateway** + searxng | Rocky 9.8 | 7.5 / 4.9 Gi | 15 / 70 G | 12h |
 | .101 | hv-rocky-linux-4 | **Vulnerable test API apps** (Docker; safe to power off) | Rocky 9.8 | 3.6 / 1.2 Gi | 19 / 70 G | 4d |
 | .102 | hv-rocky-linux-5 | Noname sensor + MCP servers + AI sim | Rocky 9.8 | 3.6 / 2.1 Gi | 19 / 70 G | 4d |
@@ -198,8 +199,10 @@ RAM/disk/uptime columns are from 2026-09-29 (ubuntu-1..3: 2026-10-30); every Roc
 
 ## .85 — rasp5
 
-**Role:** Control / management node — Claude Code and opencode run here; holds the monitoring runbook
-(`~/MONITORING_SETUP.md`) and staging (`~/monitoring/`).
+**Role:** **Web origin for cropseyit.com / cropseyconsulting.com / cropseyitsolutions.com** (Apache, docroot `/var/www/html`;
+reached through the Cloudflare tunnel connector on .100, not via Kong) + Twingate connector + admin box (Claude Code,
+opencode, monitoring runbook `~/MONITORING_SETUP.md`, `~/monitoring/`). **Not** part of any Kubernetes cluster — the only
+cluster is microk8s on rk1 + rk2. Superseded September docs moved to `~/archive/lab-docs-2026-09/` (2026-12-03).
 
 | Service / container | Description | Status |
 |---------|-------------|--------|
@@ -256,12 +259,11 @@ Git clones here: `~/mikes-agents`, `~/cropsey-lab` (`~/vnotes` is the old VNotes
 
 ## .99 — hv-rocky-linux-2
 
-**Role:** **Idle since 2026-12-03** — no workloads; only node_exporter + alloy (Prometheus label `role: idle`).
-- **k3s retired** (`systemctl disable --now k3s` + `k3s-killall.sh`; not uninstalled — `sudo systemctl enable --now k3s`).
-  Its VAmPI and Juice Shop moved to Docker on .101; `juice-nomon`, `vampi-k3`, `vampi-k8` removed. State dump `~/k3s-state-20261203.yaml`.
-- **cloudflared moved to .100** (stopped + disabled here, package and `/etc/cloudflared/token` left in place for rollback:
-  `sudo systemctl enable --now cloudflared` adds this box back as a second connector).
-- Firewall: nft `inet monitoring_acl`.
+**Role:** **Idle since 2026-12-03** — no workloads; only node_exporter + Alloy (Prometheus `role: "idle (no workloads)"`).
+All container and Kubernetes software was **removed** on 2026-12-03 (k3s via its uninstaller, ~6.9 GB freed; Podman/buildah
+stack; cloudflared + tunnel token; nothing was running at the time). The tunnel connector now runs on .100.
+Archive of the old cluster state / kubeconfig / sidecar manifests: `.98:~/migration-20261203/99-k3s-home-archive.tgz`.
+Firewall: nft `inet monitoring_acl`.
 
 ---
 
@@ -497,6 +499,7 @@ Not captured anywhere: opencode → LM Studio on .194:1234 (direct, no sensor on
 
 | Date | Host | Change |
 |------|------|--------|
+| 2026-12-03 | .99 .98 .85 .100 .101 | **k3s removed + Grafana roles refreshed.** .99: `k3s-uninstall.sh`, removed podman/buildah/netavark/crun/conmon/container-selinux/k3s-selinux/cloudflared (+ token, repo, update timer) and `k3s-pods.alloy`; was running nothing but node_exporter + Alloy. node_exporter units on .98–.102 no longer mention k3s. Prometheus: k3s jobs and scraper token/CA deleted; `role` labels fixed (.85 web origin, .98–.102 new roles, RHCSA VMs, rk4 spare). Grafana: *Vulnerable Apps (.101)* rebuilt on cAdvisor (the Podman one was empty after the move), *Infra Host (.100)* with tunnel/Kong/LiteLLM/Jenkins tiles, .98/.102/Logs texts fixed, k3s dashboard + 5 old folders deleted, *Raspberry Pi Cluster* → *Raspberry Pis*; `gen_dashboards.py` retired. Alloy: **.101 had lost the 11-24 secret-redaction stage in the 12-01 revert** — restored; `docker.alloy` added on .101 and all `docker.alloy` now go through `loki.process.redact`. rasp5: k3s sections cut from `MONITORING_SETUP.md` (banner added), September docs archived. |
 | 2026-12-03 | .99 → .100 | **Cloudflare tunnel connector moved to .100.** Installed `cloudflared` 2026.12.0 (repo's only version; .99 ran 2026.10.6) with the same token + unit, confirmed both connectors registered, then stopped/disabled .99's. All 12 public hostnames 200 via the single .100 connector. .99 is now idle (Prometheus `role: idle`). |
 | 2026-12-03 | .100 | **LiteLLM re-upgraded v1.104.0 → v1.108.11** (after the move). Pre-upgrade `pg_dump` + `backup.sh` run, quadlet `Image=` bumped, migrations applied on start; 36 keys / 12 agents intact, agent completion + Prometheus scrape verified. |
 | 2026-12-03 | .98–.102 | **Lab re-purposed.** .101 → vulnerable test API apps on **Docker** (crAPI with its volumes, Juice Shop, DVGA w/ 768 MB cap restored, VAmPI from k3s, VNotes + DB from .98); images moved via save/load. **LiteLLM** (quadlets, `/opt/litellm`, DB volume: 36 keys / 12 agents) and **searxng** (now :8088) → .100; agents' `LITELLM_URL` → .100:4000, opencode on .85 → searxng .100:8088. **Kong stays on .100**: backends repointed to .101, all services enabled, crapi/mail back to `*.cropseyit.com`, unused routes (juice-nomon, vampi-k3, vampi-k8 + `k8s` service) removed. **k3s on .99 retired** (cloudflared kept). .98: `/etc/hosts` pins fixed to the real `*.cropseyit.com` names (generators had been resolving juice/vampi/dvga via Cloudflare), crapi generator config renamed, Prometheus: litellm → .100, cadvisor + .101, k3s jobs commented. Jenkinsfile `DEPLOY_HOST` → .101 (vnotes `0c6cd00`); `LAB_HOSTS` + LiteLLM docs in mikes-agents. Found: `.git-credentials` on .98 empty since 11-21 → servicemap pushes failing; backlog relayed, credential still to be restored. Backups: `~/migration-20261203/` on .98/.100/.101. |
