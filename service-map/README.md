@@ -1,97 +1,11 @@
 # Lab service map
 
-Generated **2026-12-04 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-05 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `litellm` (root podman on hv-rocky-linux-3)
-- ➕ `litellm-db` (root podman on hv-rocky-linux-3)
-- ➕ `searxng` (root podman on hv-rocky-linux-3)
-- ➕ `ai-sim-traffic` (systemd on hv-rocky-linux-3)
-- ➕ `cloudflared` (systemd on hv-rocky-linux-3)
-- ➕ `litellm-backup` (timer on hv-rocky-linux-3)
-- ➕ `mcp-heartbeat` (systemd on hv-rocky-linux-3)
-- ➕ `mcp-sweep` (systemd on hv-rocky-linux-3)
-- ➕ `api.mypremiumdealership.com` (docker on hv-rocky-linux-4)
-- ➕ `cadvisor` (docker on hv-rocky-linux-4)
-- ➕ `chromadb` (docker on hv-rocky-linux-4)
-- ➕ `crapi-chatbot` (docker on hv-rocky-linux-4)
-- ➕ `crapi-community` (docker on hv-rocky-linux-4)
-- ➕ `crapi-identity` (docker on hv-rocky-linux-4)
-- ➕ `crapi-web` (docker on hv-rocky-linux-4)
-- ➕ `crapi-workshop` (docker on hv-rocky-linux-4)
-- ➕ `dvga` (docker on hv-rocky-linux-4)
-- ➕ `juice-shop` (docker on hv-rocky-linux-4)
-- ➕ `mailhog` (docker on hv-rocky-linux-4)
-- ➕ `mongodb` (docker on hv-rocky-linux-4)
-- ➕ `postgresdb` (docker on hv-rocky-linux-4)
-- ➕ `vampi` (docker on hv-rocky-linux-4)
-- ➕ `vnotes` (docker on hv-rocky-linux-4)
-- ➕ `containerd` (systemd on hv-rocky-linux-4)
-- ➕ `docker` (systemd on hv-rocky-linux-4)
-- ➕ `containerd` (systemd on rk1)
-- ➕ `docker` (systemd on rk1)
-- ➕ `alloy` (systemd on jellyfin)
-- ➕ `homemovies-sync` (timer on jellyfin)
-- ➕ `hv-kvp-daemon` (systemd on jellyfin)
-- ➕ `hv-vss-daemon` (systemd on jellyfin)
-- ➕ `jellyfin` (systemd on jellyfin)
-- ➕ `multipathd` (systemd on jellyfin)
-- ➕ `node_exporter` (systemd on jellyfin)
-- ➕ `alloy` (systemd on ubuntu-2)
-- ➕ `containerd` (systemd on ubuntu-2)
-- ➕ `docker` (systemd on ubuntu-2)
-- ➕ `hv-kvp-daemon` (systemd on ubuntu-2)
-- ➕ `hv-vss-daemon` (systemd on ubuntu-2)
-- ➕ `multipathd` (systemd on ubuntu-2)
-- ➕ `node_exporter` (systemd on ubuntu-2)
-- ➕ `alloy` (systemd on ubuntu-3)
-- ➕ `containerd` (systemd on ubuntu-3)
-- ➕ `docker` (systemd on ubuntu-3)
-- ➕ `hv-kvp-daemon` (systemd on ubuntu-3)
-- ➕ `hv-vss-daemon` (systemd on ubuntu-3)
-- ➕ `multipathd` (systemd on ubuntu-3)
-- ➕ `node_exporter` (systemd on ubuntu-3)
-- ➕ `artex-artex-1` (docker on hv-rocky-linux-2)
-- ➕ `artex-postgres-1` (docker on hv-rocky-linux-2)
-- ➕ `containerd` (systemd on hv-rocky-linux-2)
-- ➕ `docker` (systemd on hv-rocky-linux-2)
-- ➕ `192.168.1.221:445` (external on )
-- ➕ `192.168.1.77:9100 (reserved, not mapped)` (external on )
-- ➕ `registry` (k8s on rk1)
-- ➕ `pulseboard` (k8s on 192.168.1.77)
-- ➖ `api.mypremiumdealership.com` (root podman on hv-rocky-linux-4)
-- ➖ `chromadb` (root podman on hv-rocky-linux-4)
-- ➖ `crapi-chatbot` (root podman on hv-rocky-linux-4)
-- ➖ `crapi-community` (root podman on hv-rocky-linux-4)
-- ➖ `crapi-identity` (root podman on hv-rocky-linux-4)
-- ➖ `crapi-web` (root podman on hv-rocky-linux-4)
-- ➖ `crapi-workshop` (root podman on hv-rocky-linux-4)
-- ➖ `dvga` (root podman on hv-rocky-linux-4)
-- ➖ `juice-shop` (root podman on hv-rocky-linux-4)
-- ➖ `litellm` (root podman on hv-rocky-linux-4)
-- ➖ `litellm-db` (root podman on hv-rocky-linux-4)
-- ➖ `mailhog` (root podman on hv-rocky-linux-4)
-- ➖ `mongodb` (root podman on hv-rocky-linux-4)
-- ➖ `postgresdb` (root podman on hv-rocky-linux-4)
-- ➖ `searxng` (root podman on hv-rocky-linux-4)
-- ➖ `litellm-backup` (timer on hv-rocky-linux-4)
-- ➖ `generate_traffic.py` (process on hv-rocky-linux-1)
-- ➖ `mcp-heartbeat` (systemd on hv-rocky-linux-1)
-- ➖ `mcp-sweep` (systemd on hv-rocky-linux-1)
-- ➖ `cloudflared` (systemd on hv-rocky-linux-2)
-- ➖ `k3s` (systemd on hv-rocky-linux-2)
-- ➖ `192.168.1.78:9100 (reserved, not mapped)` (external on )
-- ➖ `nginx` (k8s on hv-rocky-linux-2)
-- ➖ `ingress-nginx-controller` (k8s on hv-rocky-linux-2)
-- ➖ `juice-shop` (k8s on hv-rocky-linux-2)
-- ➖ `vampi` (k8s on hv-rocky-linux-2)
-- ➖ `vampi` (k8s on rk1)
-- `vnotes` on hv-rocky-linux-1: state running → exited
-- host jellyfin: kernel  → 6.8.0-149-generic
-- host ubuntu-2: kernel  → 6.8.0-151-generic
-- host ubuntu-3: kernel  → 6.8.0-151-generic
-- host hv-rocky-linux-4: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.29.1.el9_9.x86_64
+- ➕ `jenkins-2.568.3-old` (docker on hv-rocky-linux-3)
+- `jenkins` on hv-rocky-linux-3: image myjenkins-noname:2.568.3-jdk21 → myjenkins-noname:2.580.3-jdk21
 
 ## AI agents & dependencies
 
@@ -179,7 +93,7 @@ flowchart LR
 | **ubuntu-3** `192.168.1.93` | Ubuntu general-purpose VM with Docker and Hyper-V tools | 7 | 0 | 0 | 0 | alloy, node_exporter, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker |
 | **hv-rocky-linux-1** `192.168.1.98` | Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents | 6 | 8 | 8 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and PostgreSQL | 4 | 0 | 2 | 0 | alloy, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
-| **hv-rocky-linux-3** `192.168.1.100` | Kong gateway, Jenkins CI, LiteLLM, Cloudflare | 9 | 1 | 8 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, jenkins, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
+| **hv-rocky-linux-3** `192.168.1.100` | Kong gateway, Jenkins CI, LiteLLM, SearXNG, Cloudflare tunnel | 9 | 1 | 9 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
 | **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
 | **hv-rocky-linux-5** `192.168.1.102` | Noname sensor, MCP servers, AI simulator | 6 | 1 | 1 | 0 | 🤖 ai-sim, 🤖 crapi-mcp, 🤖 vampi-mcp, alloy, node_exporter, prometheus-podman-exporter, noname-sensor, sensor_updater.sh |
 | hv-rocky-linux-6 `192.168.1.103` | unreachable | | | | | |
@@ -365,7 +279,7 @@ flowchart LR
 
 </details>
 
-<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 18 components</summary>
+<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 19 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
@@ -380,7 +294,8 @@ flowchart LR
 | prometheus-podman-exporter | systemd | Observability | Exports Podman container metrics for Prometheus | running |  | `/usr/bin/prometheus-podman-exporter $PODMAN_EXPORTER_OPTS` |
 | kong | root podman | Network & ingress | Current Kong API gateway instance | running | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | cloudflared | systemd | Network & ingress | Exposes lab services through Cloudflare tunnel | running |  | `/usr/bin/cloudflared tunnel` |
-| jenkins | docker | Ops & CI | Jenkins CI server for lab builds | running | 0.0.0.0:50000->50000/tcp, 0.0.0.0:8080->8080/tcp, [::]:50000->50000/tcp | `myjenkins-noname:2.568.3-jdk21` |
+| jenkins | docker | Ops & CI | Jenkins CI server for lab builds | running | 0.0.0.0:50000->50000/tcp, 0.0.0.0:8080->8080/tcp, [::]:50000->50000/tcp | `myjenkins-noname:2.580.3-jdk21` |
+| jenkins-2.568.3-old | docker | Ops & CI | Old Jenkins CI image for rollback | exited |  | `myjenkins-noname:2.568.3-jdk21` |
 | jenkins-docker | docker | Ops & CI | Docker daemon for Jenkins CI builds | running | 0.0.0.0:2376->2376/tcp, [::]:2376->2376/tcp | `docker:dind` |
 | litellm-backup | timer | Ops & CI (AI) | Nightly backup of LiteLLM database and config | inactive | *-*-* 02:30:00 | `/opt/litellm/backup.sh` |
 | kong-db | root podman | Platform & data | Postgres database backing Kong gateway | running |  | `docker.io/library/postgres:16` |
@@ -433,4 +348,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 9f2767be84220f49 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint a5d15cf62e489170 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>

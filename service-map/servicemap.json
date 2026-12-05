@@ -1,638 +1,30 @@
 {
- "generated_at": "2026-12-04T05:40:23",
- "fingerprint": "9f2767be84220f49",
- "change_summary": "+56 (litellm, litellm-db, searxng, ai-sim-traffic\u2026); -27 (api.mypremiumdealership.com, chromadb, crapi-chatbot, crapi-community\u2026); 1 changed; 4 host changes",
+ "generated_at": "2026-12-05T05:40:23",
+ "fingerprint": "a5d15cf62e489170",
+ "change_summary": "+1 (jenkins-2.568.3-old); 1 changed",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "192.168.1.100/podman-root/root/litellm",
-    "name": "litellm",
+    "id": "192.168.1.100/docker/root/jenkins-2.568.3-old",
+    "name": "jenkins-2.568.3-old",
     "host": "192.168.1.100",
-    "kind": "podman-root",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.100/podman-root/root/litellm-db",
-    "name": "litellm-db",
-    "host": "192.168.1.100",
-    "kind": "podman-root",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.100/podman-root/root/searxng",
-    "name": "searxng",
-    "host": "192.168.1.100",
-    "kind": "podman-root",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.100/unit/ai-sim-traffic.service",
-    "name": "ai-sim-traffic",
-    "host": "192.168.1.100",
-    "kind": "systemd",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.100/unit/cloudflared.service",
-    "name": "cloudflared",
-    "host": "192.168.1.100",
-    "kind": "systemd",
-    "category": "network"
-   },
-   {
-    "id": "192.168.1.100/unit/litellm-backup.service",
-    "name": "litellm-backup",
-    "host": "192.168.1.100",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.100/unit/mcp-heartbeat.service",
-    "name": "mcp-heartbeat",
-    "host": "192.168.1.100",
-    "kind": "systemd",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.100/unit/mcp-sweep.service",
-    "name": "mcp-sweep",
-    "host": "192.168.1.100",
-    "kind": "systemd",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.101/docker/root/api.mypremiumdealership.com",
-    "name": "api.mypremiumdealership.com",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.101/docker/root/chromadb",
-    "name": "chromadb",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.101/docker/root/crapi-chatbot",
-    "name": "crapi-chatbot",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/crapi-community",
-    "name": "crapi-community",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/crapi-identity",
-    "name": "crapi-identity",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/crapi-web",
-    "name": "crapi-web",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/crapi-workshop",
-    "name": "crapi-workshop",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/dvga",
-    "name": "dvga",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/juice-shop",
-    "name": "juice-shop",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/mailhog",
-    "name": "mailhog",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/mongodb",
-    "name": "mongodb",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/docker/root/postgresdb",
-    "name": "postgresdb",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/docker/root/vampi",
-    "name": "vampi",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/docker/root/vnotes",
-    "name": "vnotes",
-    "host": "192.168.1.101",
-    "kind": "docker",
-    "category": "security"
-   },
-   {
-    "id": "192.168.1.101/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.101",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.101",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.75/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.75",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.75/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.75",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.90/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.90/unit/homemovies-sync.service",
-    "name": "homemovies-sync",
-    "host": "192.168.1.90",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/jellyfin.service",
-    "name": "jellyfin",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.90/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.90",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.92/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.92/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.92/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.92/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.92/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.93/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.93/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.93/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.93/unit/hv-kvp-daemon.service",
-    "name": "hv-kvp-daemon",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/hv-vss-daemon.service",
-    "name": "hv-vss-daemon",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/multipathd.service",
-    "name": "multipathd",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.93/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.99/docker/root/artex-artex-1",
-    "name": "artex-artex-1",
-    "host": "192.168.1.99",
     "kind": "docker",
     "category": "ops"
-   },
-   {
-    "id": "192.168.1.99/docker/root/artex-postgres-1",
-    "name": "artex-postgres-1",
-    "host": "192.168.1.99",
-    "kind": "docker",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.99/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.99",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.99/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.99",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "ext/192.168.1.221:445",
-    "name": "192.168.1.221:445",
-    "host": "",
-    "kind": "external",
-    "category": "ops"
-   },
-   {
-    "id": "ext/192.168.1.77:9100",
-    "name": "192.168.1.77:9100 (reserved, not mapped)",
-    "host": "",
-    "kind": "external",
-    "category": "ops"
-   },
-   {
-    "id": "k8s/microk8s-ab2639/container-registry/Deployment/registry",
-    "name": "registry",
-    "host": "192.168.1.75",
-    "kind": "k8s",
-    "category": "ops"
-   },
-   {
-    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
-    "name": "pulseboard",
-    "host": "192.168.1.77",
-    "kind": "k8s",
-    "category": "observability"
    }
   ],
-  "removed": [
-   {
-    "id": "192.168.1.101/podman-root/root/api.mypremiumdealership.com",
-    "name": "api.mypremiumdealership.com",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/chromadb",
-    "name": "chromadb",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/crapi-chatbot",
-    "name": "crapi-chatbot",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/crapi-community",
-    "name": "crapi-community",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/crapi-identity",
-    "name": "crapi-identity",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/crapi-web",
-    "name": "crapi-web",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/crapi-workshop",
-    "name": "crapi-workshop",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/dvga",
-    "name": "dvga",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/juice-shop",
-    "name": "juice-shop",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/litellm",
-    "name": "litellm",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/litellm-db",
-    "name": "litellm-db",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/mailhog",
-    "name": "mailhog",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "app"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/mongodb",
-    "name": "mongodb",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/postgresdb",
-    "name": "postgresdb",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.101/podman-root/root/searxng",
-    "name": "searxng",
-    "host": "192.168.1.101",
-    "kind": "podman-root",
-    "category": "ai-platform"
-   },
-   {
-    "id": "192.168.1.101/unit/litellm-backup.service",
-    "name": "litellm-backup",
-    "host": "192.168.1.101",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.98/proc/mcropsey/generate_traffic.py",
-    "name": "generate_traffic.py",
-    "host": "192.168.1.98",
-    "kind": "process",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.98/unit/mcp-heartbeat.service",
-    "name": "mcp-heartbeat",
-    "host": "192.168.1.98",
-    "kind": "systemd",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.98/unit/mcp-sweep.service",
-    "name": "mcp-sweep",
-    "host": "192.168.1.98",
-    "kind": "systemd",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.99/unit/cloudflared.service",
-    "name": "cloudflared",
-    "host": "192.168.1.99",
-    "kind": "systemd",
-    "category": "network"
-   },
-   {
-    "id": "192.168.1.99/unit/k3s.service",
-    "name": "k3s",
-    "host": "192.168.1.99",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "ext/192.168.1.78:9100",
-    "name": "192.168.1.78:9100 (reserved, not mapped)",
-    "host": "",
-    "kind": "external",
-    "category": "ops"
-   },
-   {
-    "id": "k8s/k3s-dbacb5/default/Deployment/nginx",
-    "name": "nginx",
-    "host": "192.168.1.99",
-    "kind": "k8s",
-    "category": "network"
-   },
-   {
-    "id": "k8s/k3s-dbacb5/ingress-nginx/DaemonSet/ingress-nginx-controller",
-    "name": "ingress-nginx-controller",
-    "host": "192.168.1.99",
-    "kind": "k8s",
-    "category": "network"
-   },
-   {
-    "id": "k8s/k3s-dbacb5/juiceshop/Deployment/juice-shop",
-    "name": "juice-shop",
-    "host": "192.168.1.99",
-    "kind": "k8s",
-    "category": "app"
-   },
-   {
-    "id": "k8s/k3s-dbacb5/vampi/Deployment/vampi",
-    "name": "vampi",
-    "host": "192.168.1.99",
-    "kind": "k8s",
-    "category": "app"
-   },
-   {
-    "id": "k8s/microk8s-ab2639/vampi/DaemonSet/vampi",
-    "name": "vampi",
-    "host": "192.168.1.75",
-    "kind": "k8s",
-    "category": "app"
-   }
-  ],
+  "removed": [],
   "changed": [
    {
-    "id": "192.168.1.98/docker/root/vnotes",
-    "name": "vnotes",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "running",
-    "new": "exited"
+    "id": "192.168.1.100/docker/root/jenkins",
+    "name": "jenkins",
+    "host": "192.168.1.100",
+    "field": "image",
+    "old": "myjenkins-noname:2.568.3-jdk21",
+    "new": "myjenkins-noname:2.580.3-jdk21"
    }
   ],
-  "hosts": [
-   {
-    "ip": "192.168.1.90",
-    "name": "jellyfin",
-    "kernel": [
-     "",
-     "6.8.0-149-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.92",
-    "name": "ubuntu-2",
-    "kernel": [
-     "",
-     "6.8.0-151-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.93",
-    "name": "ubuntu-3",
-    "kernel": [
-     "",
-     "6.8.0-151-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.101",
-    "name": "hv-rocky-linux-4",
-    "kernel": [
-     "5.14.0-687.66.1.el9_8.x86_64",
-     "5.14.0-741.29.1.el9_9.x86_64"
-    ]
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -876,7 +268,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-04 04:00:32",
+   "booted": "2026-12-05 04:00:27",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -918,7 +310,7 @@
      "component": "alloy"
     },
     {
-     "port": 45851,
+     "port": 43065,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1357,7 +749,7 @@
      "component": "docker"
     }
    ],
-   "role": "Kong gateway, Jenkins CI, LiteLLM, Cloudflare"
+   "role": "Kong gateway, Jenkins CI, LiteLLM, SearXNG, Cloudflare tunnel"
   },
   "192.168.1.101": {
    "ip": "192.168.1.101",
@@ -1626,20 +1018,20 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1657,16 +1049,6 @@
   },
   {
    "src": "192.168.1.90/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.92/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1700,16 +1082,6 @@
    "dst": "192.168.1.102/unit/node_exporter.service",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -1797,19 +1169,19 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
+   "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
-    9100
+    9882
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    9882
+    3100
    ],
    "how": [
     "observed"
@@ -1840,6 +1212,16 @@
    "dst": "192.168.1.100/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -2493,6 +1875,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.75/unit/fwupd.service": {
+   "id": "192.168.1.75/unit/fwupd.service",
+   "host": "192.168.1.75",
+   "hosts": [
+    "192.168.1.75"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.75/unit/getty@tty1.service": {
@@ -3669,25 +3070,6 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
-   "classified_by": "rules"
-  },
-  "192.168.1.76/unit/fwupd.service": {
-   "id": "192.168.1.76/unit/fwupd.service",
-   "host": "192.168.1.76",
-   "hosts": [
-    "192.168.1.76"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.76/unit/getty@tty1.service": {
@@ -13106,6 +12488,31 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
+  "192.168.1.100/docker/root/jenkins": {
+   "id": "192.168.1.100/docker/root/jenkins",
+   "host": "192.168.1.100",
+   "hosts": [
+    "192.168.1.100"
+   ],
+   "kind": "docker",
+   "name": "jenkins",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Jenkins CI server for lab builds",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:50000->50000/tcp",
+    "0.0.0.0:8080->8080/tcp",
+    "[::]:50000->50000/tcp",
+    "[::]:8080->8080/tcp"
+   ],
+   "image": "myjenkins-noname:2.580.3-jdk21",
+   "detail": "myjenkins-noname:2.580.3-jdk21",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm"
+  },
   "192.168.1.100/docker/root/cadvisor": {
    "id": "192.168.1.100/docker/root/cadvisor",
    "host": "192.168.1.100",
@@ -13149,30 +12556,25 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.100/docker/root/jenkins": {
-   "id": "192.168.1.100/docker/root/jenkins",
+  "192.168.1.100/docker/root/jenkins-2.568.3-old": {
+   "id": "192.168.1.100/docker/root/jenkins-2.568.3-old",
    "host": "192.168.1.100",
    "hosts": [
     "192.168.1.100"
    ],
    "kind": "docker",
-   "name": "jenkins",
+   "name": "jenkins-2.568.3-old",
    "category": "ops",
    "ai": false,
-   "purpose": "Jenkins CI server for lab builds",
-   "state": "running",
-   "ports": [
-    "0.0.0.0:50000->50000/tcp",
-    "0.0.0.0:8080->8080/tcp",
-    "[::]:50000->50000/tcp",
-    "[::]:8080->8080/tcp"
-   ],
+   "purpose": "Old Jenkins CI image for rollback",
+   "state": "exited",
+   "ports": [],
    "image": "myjenkins-noname:2.568.3-jdk21",
    "detail": "myjenkins-noname:2.568.3-jdk21",
    "user": "root",
    "group": "",
    "baseline": false,
-   "classified_by": "llm-cache"
+   "classified_by": "llm"
   },
   "192.168.1.100/unit/5216fb748907766fe872978ade0a754c5d45901f6fc15ccf6f642d18729610c2-3f44c51e7510fdff.service": {
    "id": "192.168.1.100/unit/5216fb748907766fe872978ade0a754c5d45901f6fc15ccf6f642d18729610c2-3f44c51e7510fdff.service",
@@ -13248,7 +12650,7 @@
    "user": "mcropsey",
    "baseline": false,
    "description": "ai-sim traffic generator (.100 client -> ai-sim LLM/GenAI server on .102)",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.100/unit/alloy.service": {
    "id": "192.168.1.100/unit/alloy.service",
@@ -13685,7 +13087,7 @@
    "user": "mcropsey",
    "baseline": false,
    "description": "MCP heartbeat (long-lived session for Noname) [.100 client -> crapi-mcp on .102]",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.100/unit/mcp-sweep.service": {
    "id": "192.168.1.100/unit/mcp-sweep.service",
@@ -13704,7 +13106,7 @@
    "user": "mcropsey",
    "baseline": false,
    "description": "MCP full sweep (long-lived session, reads) [.100 client -> crapi-mcp on .102]",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.100/unit/mlocate-updatedb.service": {
    "id": "192.168.1.100/unit/mlocate-updatedb.service",
@@ -14196,6 +13598,28 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
+  "192.168.1.101/docker/root/dvga": {
+   "id": "192.168.1.101/docker/root/dvga",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "dvga",
+   "category": "app",
+   "ai": false,
+   "purpose": "Vulnerable API gateway demo target",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:5013->5013/tcp"
+   ],
+   "image": "dolevf/dvga:latest",
+   "detail": "dolevf/dvga:latest",
+   "user": "root",
+   "group": "labapps",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
   "192.168.1.101/docker/root/vnotes": {
    "id": "192.168.1.101/docker/root/vnotes",
    "host": "192.168.1.101",
@@ -14260,7 +13684,7 @@
    "user": "root",
    "group": "labapps",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/juice-shop": {
    "id": "192.168.1.101/docker/root/juice-shop",
@@ -14282,29 +13706,7 @@
    "user": "root",
    "group": "labapps",
    "baseline": false,
-   "classified_by": "llm"
-  },
-  "192.168.1.101/docker/root/dvga": {
-   "id": "192.168.1.101/docker/root/dvga",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "dvga",
-   "category": "app",
-   "ai": false,
-   "purpose": "Vulnerable API gateway demo target",
-   "state": "running",
-   "ports": [
-    "0.0.0.0:5013->5013/tcp"
-   ],
-   "image": "dolevf/dvga:latest",
-   "detail": "dolevf/dvga:latest",
-   "user": "root",
-   "group": "labapps",
-   "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/crapi-web": {
    "id": "192.168.1.101/docker/root/crapi-web",
@@ -14329,7 +13731,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/crapi-workshop": {
    "id": "192.168.1.101/docker/root/crapi-workshop",
@@ -14349,7 +13751,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/crapi-community": {
    "id": "192.168.1.101/docker/root/crapi-community",
@@ -14369,7 +13771,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/crapi-chatbot": {
    "id": "192.168.1.101/docker/root/crapi-chatbot",
@@ -14391,7 +13793,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/crapi-identity": {
    "id": "192.168.1.101/docker/root/crapi-identity",
@@ -14411,7 +13813,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/mongodb": {
    "id": "192.168.1.101/docker/root/mongodb",
@@ -14431,7 +13833,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/postgresdb": {
    "id": "192.168.1.101/docker/root/postgresdb",
@@ -14451,7 +13853,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/chromadb": {
    "id": "192.168.1.101/docker/root/chromadb",
@@ -14471,7 +13873,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/mailhog": {
    "id": "192.168.1.101/docker/root/mailhog",
@@ -14493,7 +13895,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/docker/root/api.mypremiumdealership.com": {
    "id": "192.168.1.101/docker/root/api.mypremiumdealership.com",
@@ -14513,7 +13915,7 @@
    "user": "root",
    "group": "docker",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.101/unit/accounts-daemon.service": {
    "id": "192.168.1.101/unit/accounts-daemon.service",
@@ -16377,7 +15779,7 @@
    "replicas": 1,
    "ready": 1,
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "k8s/microk8s-ab2639/kube-system/Deployment/calico-kube-controllers": {
    "id": "k8s/microk8s-ab2639/kube-system/Deployment/calico-kube-controllers",
@@ -16495,7 +15897,7 @@
    "replicas": 1,
    "ready": 1,
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller": {
    "id": "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller",
@@ -16573,7 +15975,7 @@
    "state": "",
    "detail": "192.168.1.77:9100",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "ext/192.168.1.221:9182": {
    "id": "ext/192.168.1.221:9182",
