@@ -1,11 +1,10 @@
 # Lab service map
 
-Generated **2026-12-05 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-06 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `jenkins-2.568.3-old` (docker on hv-rocky-linux-3)
-- `jenkins` on hv-rocky-linux-3: image myjenkins-noname:2.568.3-jdk21 → myjenkins-noname:2.580.3-jdk21
+No changes.
 
 ## AI agents & dependencies
 
@@ -348,4 +347,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint a5d15cf62e489170 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 1d1004b24c73e568 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
