@@ -1,64 +1,31 @@
 {
- "generated_at": "2026-12-09T05:40:12",
- "fingerprint": "321f1bb34a09352e",
- "change_summary": "+9 (httpd, alloy, containerd, docker\u2026); 5 host changes",
+ "generated_at": "2026-12-10T05:40:12",
+ "fingerprint": "2df802df30fa667c",
+ "change_summary": "+1 (pulseboard-redis); -3 (cvewatch, labwatch, patchwatch); 1 changed",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "192.168.1.100/unit/httpd.service",
-    "name": "httpd",
-    "host": "192.168.1.100",
-    "kind": "systemd",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.85/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.85",
-    "kind": "systemd",
+    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis",
+    "name": "pulseboard-redis",
+    "host": "192.168.1.77",
+    "kind": "k8s",
     "category": "platform"
+   }
+  ],
+  "removed": [
+   {
+    "id": "192.168.1.98/podman-root/root/cvewatch",
+    "name": "cvewatch",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
+    "category": "ai-agent"
    },
    {
-    "id": "192.168.1.85/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.85/unit/glances.service",
-    "name": "glances",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/scheduled-reboot.service",
-    "name": "scheduled-reboot",
-    "host": "192.168.1.85",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.85/user/mcropsey/grafana-kiosk.service",
-    "name": "grafana-kiosk",
-    "host": "192.168.1.85",
-    "kind": "user-unit",
+    "id": "192.168.1.98/podman-root/root/labwatch",
+    "name": "labwatch",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
     "category": "observability"
    },
    {
@@ -69,50 +36,17 @@
     "category": "ai-agent"
    }
   ],
-  "removed": [],
-  "changed": [],
-  "hosts": [
+  "changed": [
    {
-    "ip": "192.168.1.85",
-    "name": "rasp5",
-    "kernel": [
-     "",
-     "6.8.0-1068-raspi"
-    ]
-   },
-   {
-    "ip": "192.168.1.90",
-    "name": "jellyfin",
-    "kernel": [
-     "6.8.0-149-generic",
-     "6.8.0-151-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.91",
-    "name": "ubuntu-1",
-    "kernel": [
-     "6.8.0-151-generic",
-     "6.8.0-155-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.92",
-    "name": "ubuntu-2",
-    "kernel": [
-     "6.8.0-151-generic",
-     "6.8.0-155-generic"
-    ]
-   },
-   {
-    "ip": "192.168.1.93",
-    "name": "ubuntu-3",
-    "kernel": [
-     "6.8.0-151-generic",
-     "6.8.0-155-generic"
-    ]
+    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
+    "name": "pulseboard",
+    "host": "192.168.1.75",
+    "field": "image",
+    "old": "localhost:32000/pulseboard-apache:latest, localhost:32000/pulseboard-app:latest",
+    "new": "localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209"
    }
-  ]
+  ],
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -234,7 +168,7 @@
      "component": "containerd"
     }
    ],
-   "role": "Raspberry Pi 5 microk8s node, registry, ingress"
+   "role": ""
   },
   "192.168.1.76": {
    "ip": "192.168.1.76",
@@ -349,14 +283,14 @@
      "component": "snap.microk8s.daemon-containerd"
     }
    ],
-   "role": "Raspberry Pi 5 microk8s node with ingress"
+   "role": ""
   },
   "192.168.1.85": {
    "ip": "192.168.1.85",
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-09 04:00:38",
+   "booted": "2026-12-10 04:00:45",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -369,7 +303,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.53%lo",
+     "addr": "127.0.0.54",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -392,7 +326,7 @@
      "component": "alloy"
     },
     {
-     "port": 45671,
+     "port": 40527,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -496,7 +430,7 @@
      "component": "alloy"
     },
     {
-     "port": 37733,
+     "port": 43819,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -507,49 +441,6 @@
   "192.168.1.92": {
    "ip": "192.168.1.92",
    "name": "ubuntu-2",
-   "os": "Ubuntu 24.04.5 LTS",
-   "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-08 18:35:00",
-   "cpus": 2,
-   "mem_gb": 1.1,
-   "error": "",
-   "listen": [
-    {
-     "port": 22,
-     "addr": "::",
-     "process": "sshd,systemd",
-     "component": "ssh"
-    },
-    {
-     "port": 53,
-     "addr": "127.0.0.53%lo",
-     "process": "systemd-resolve",
-     "component": "systemd-resolved"
-    },
-    {
-     "port": 9100,
-     "addr": "*",
-     "process": "node_exporter",
-     "component": "node_exporter"
-    },
-    {
-     "port": 12345,
-     "addr": "127.0.0.1",
-     "process": "alloy",
-     "component": "alloy"
-    },
-    {
-     "port": 34117,
-     "addr": "127.0.0.1",
-     "process": "containerd",
-     "component": "containerd"
-    }
-   ],
-   "role": "Ubuntu general-purpose VM with Docker and Hyper-V tools"
-  },
-  "192.168.1.93": {
-   "ip": "192.168.1.93",
-   "name": "ubuntu-3",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
    "booted": "2026-12-08 18:35:00",
@@ -582,7 +473,50 @@
      "component": "alloy"
     },
     {
-     "port": 42149,
+     "port": 41553,
+     "addr": "127.0.0.1",
+     "process": "containerd",
+     "component": "containerd"
+    }
+   ],
+   "role": "Ubuntu general-purpose VM with Docker and Hyper-V tools"
+  },
+  "192.168.1.93": {
+   "ip": "192.168.1.93",
+   "name": "ubuntu-3",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "6.8.0-155-generic",
+   "booted": "2026-12-08 18:35:00",
+   "cpus": 2,
+   "mem_gb": 1.1,
+   "error": "",
+   "listen": [
+    {
+     "port": 22,
+     "addr": "::",
+     "process": "sshd,systemd",
+     "component": "ssh"
+    },
+    {
+     "port": 53,
+     "addr": "127.0.0.53%lo",
+     "process": "systemd-resolve",
+     "component": "systemd-resolved"
+    },
+    {
+     "port": 9100,
+     "addr": "*",
+     "process": "node_exporter",
+     "component": "node_exporter"
+    },
+    {
+     "port": 12345,
+     "addr": "127.0.0.1",
+     "process": "alloy",
+     "component": "alloy"
+    },
+    {
+     "port": 39887,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -679,7 +613,7 @@
      "component": "alloy"
     }
    ],
-   "role": ""
+   "role": "Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -1079,22 +1013,13 @@
     "k8s/microk8s-ab2639/kube-system/Deployment/hostpath-provisioner",
     "k8s/microk8s-ab2639/kube-system/Deployment/metrics-server",
     "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
+    "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis",
     "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller",
     "k8s/microk8s-ab2639/kube-system/DaemonSet/calico-node"
    ]
   }
  ],
  "edges": [
-  {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
   {
    "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
@@ -1106,7 +1031,7 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
+   "src": "192.168.1.75/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1126,7 +1051,7 @@
    ]
   },
   {
-   "src": "192.168.1.85/unit/alloy.service",
+   "src": "192.168.1.76/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1136,7 +1061,7 @@
    ]
   },
   {
-   "src": "192.168.1.93/unit/alloy.service",
+   "src": "192.168.1.85/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1266,6 +1191,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
@@ -1340,16 +1275,6 @@
    "dst": "192.168.1.90/unit/node_exporter.service",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -1606,6 +1531,16 @@
    ]
   },
   {
+   "src": "192.168.1.100/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.100/unit/ai-sim-traffic.service",
    "dst": "192.168.1.102/unit/ai-sim.service",
    "ports": [
@@ -1618,13 +1553,13 @@
    ]
   },
   {
-   "src": "192.168.1.100/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.100/podman-root/root/litellm",
+   "dst": "ext/192.168.1.194:1234",
    "ports": [
-    3100
+    1234
    ],
    "how": [
-    "observed"
+    "configured"
    ]
   },
   {
@@ -1632,17 +1567,6 @@
    "dst": "192.168.1.102/unit/crapi-mcp.service",
    "ports": [
     8009
-   ],
-   "how": [
-    "configured",
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.100/podman-root/root/litellm",
-   "dst": "ext/192.168.1.194:1234",
-   "ports": [
-    1234
    ],
    "how": [
     "configured"
@@ -3130,25 +3054,6 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
-   "classified_by": "rules"
-  },
-  "192.168.1.76/unit/fwupd.service": {
-   "id": "192.168.1.76/unit/fwupd.service",
-   "host": "192.168.1.76",
-   "hosts": [
-    "192.168.1.76"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.76/unit/getty@tty1.service": {
@@ -10286,66 +10191,6 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
-  "192.168.1.98/podman-root/root/labwatch": {
-   "id": "192.168.1.98/podman-root/root/labwatch",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "labwatch",
-   "category": "observability",
-   "ai": false,
-   "purpose": "Lab monitoring agent on observability hub.",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.98/podman-root/root/cvewatch": {
-   "id": "192.168.1.98/podman-root/root/cvewatch",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "cvewatch",
-   "category": "ai-agent",
-   "ai": true,
-   "purpose": "CVE watch AI agent on observability hub.",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.98/podman-root/root/patchwatch": {
-   "id": "192.168.1.98/podman-root/root/patchwatch",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "patchwatch",
-   "category": "ai-agent",
-   "ai": true,
-   "purpose": "",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "rules"
-  },
   "192.168.1.98/docker/root/loki-proxy": {
    "id": "192.168.1.98/docker/root/loki-proxy",
    "host": "192.168.1.98",
@@ -16128,21 +15973,46 @@
   },
   "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard": {
    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
-   "host": "192.168.1.77",
+   "host": "192.168.1.75",
    "hosts": [
+    "192.168.1.75",
+    "192.168.1.76",
     "192.168.1.77"
    ],
    "kind": "k8s",
    "name": "pulseboard",
-   "category": "observability",
+   "category": "network",
    "ai": false,
-   "purpose": "Pulseboard web dashboard",
+   "purpose": "",
    "state": "running",
    "schedule": "",
    "ports": [
     "30090/TCP"
    ],
-   "image": "localhost:32000/pulseboard-apache:latest, localhost:32000/pulseboard-app:latest",
+   "image": "localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209",
+   "detail": "Deployment in pulseboard",
+   "namespace": "pulseboard",
+   "k8s_kind": "Deployment",
+   "cluster": "microk8s (rk1, rk2, rk3)",
+   "replicas": 3,
+   "ready": 3,
+   "baseline": false,
+   "classified_by": "rules"
+  },
+  "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis": {
+   "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis",
+   "host": "192.168.1.77",
+   "hosts": [
+    "192.168.1.77"
+   ],
+   "kind": "k8s",
+   "name": "pulseboard-redis",
+   "category": "platform",
+   "ai": false,
+   "purpose": "",
+   "state": "running",
+   "schedule": "",
+   "image": "redis:7-alpine",
    "detail": "Deployment in pulseboard",
    "namespace": "pulseboard",
    "k8s_kind": "Deployment",
@@ -16150,7 +16020,7 @@
    "replicas": 1,
    "ready": 1,
    "baseline": false,
-   "classified_by": "llm-cache"
+   "classified_by": "rules"
   },
   "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller": {
    "id": "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller",
