@@ -1,115 +1,58 @@
 {
- "generated_at": "2026-12-11T05:40:16",
- "fingerprint": "9ea50ce6ba7f7299",
- "change_summary": "+11 (kong-pre-realip, cadvisor, cadvisor, kubelet\u2026); -2 (artex-artex-1, artex-postgres-1); 1 host changes",
+ "generated_at": "2026-12-13T05:40:26",
+ "fingerprint": "0071044031ffc798",
+ "change_summary": "+5 (cvewatch, labwatch, patchwatch, servicemap\u2026); 1 changed",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "192.168.1.100/podman-root/root/kong-pre-realip",
-    "name": "kong-pre-realip",
-    "host": "192.168.1.100",
+    "id": "192.168.1.98/podman-root/root/cvewatch",
+    "name": "cvewatch",
+    "host": "192.168.1.98",
     "kind": "podman-root",
-    "category": "network"
+    "category": "ai-agent"
    },
    {
-    "id": "192.168.1.75/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.75",
-    "kind": "docker",
+    "id": "192.168.1.98/podman-root/root/labwatch",
+    "name": "labwatch",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
     "category": "observability"
    },
    {
-    "id": "192.168.1.91/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.91",
-    "kind": "docker",
-    "category": "observability"
+    "id": "192.168.1.98/podman-root/root/patchwatch",
+    "name": "patchwatch",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
+    "category": "ai-agent"
    },
    {
-    "id": "192.168.1.91/unit/kubelet.service",
-    "name": "kubelet",
-    "host": "192.168.1.91",
-    "kind": "systemd",
-    "category": "platform"
+    "id": "192.168.1.98/podman-root/root/servicemap",
+    "name": "servicemap",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
+    "category": "ai-agent"
    },
    {
-    "id": "192.168.1.92/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.92",
-    "kind": "docker",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.92/unit/kubelet.service",
-    "name": "kubelet",
-    "host": "192.168.1.92",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.93/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.93",
-    "kind": "docker",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.93/unit/kubelet.service",
-    "name": "kubelet",
-    "host": "192.168.1.93",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.99/docker/root/cadvisor",
-    "name": "cadvisor",
-    "host": "192.168.1.99",
-    "kind": "docker",
-    "category": "observability"
-   },
-   {
-    "id": "ext/192.168.1.77:10250",
-    "name": "192.168.1.77:10250 (reserved, not mapped)",
-    "host": "",
-    "kind": "external",
+    "id": "192.168.1.98/podman-root/root/weekrollup",
+    "name": "weekrollup",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
     "category": "ops"
-   },
-   {
-    "id": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
-    "name": "kube-state-metrics",
-    "host": "192.168.1.77",
-    "kind": "k8s",
-    "category": "observability"
    }
   ],
-  "removed": [
+  "removed": [],
+  "changed": [
    {
-    "id": "192.168.1.91/docker/root/artex-artex-1",
-    "name": "artex-artex-1",
-    "host": "192.168.1.91",
-    "kind": "docker",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.91/docker/root/artex-postgres-1",
-    "name": "artex-postgres-1",
-    "host": "192.168.1.91",
-    "kind": "docker",
-    "category": "platform"
+    "id": "192.168.1.98/unit/weekrollup.service",
+    "name": "weekrollup",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "inactive",
+    "new": "failed"
    }
   ],
-  "changed": [],
-  "hosts": [
-   {
-    "ip": "192.168.1.90",
-    "name": "jellyfin",
-    "kernel": [
-     "6.8.0-151-generic",
-     "6.8.0-155-generic"
-    ]
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -359,7 +302,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-11 04:00:35",
+   "booted": "2026-12-13 04:00:24",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -395,7 +338,7 @@
      "component": "alloy"
     },
     {
-     "port": 41859,
+     "port": 45227,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -414,7 +357,7 @@
    "name": "jellyfin",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-11 00:32:09",
+   "booted": "2026-12-12 00:32:23",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -457,7 +400,7 @@
    "name": "ubuntu-1",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-11 00:32:10",
+   "booted": "2026-12-12 00:32:24",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -553,7 +496,7 @@
      "component": "alloy"
     },
     {
-     "port": 39153,
+     "port": 44143,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -566,82 +509,9 @@
    "name": "ubuntu-2",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-11 00:32:10",
+   "booted": "2026-12-12 00:32:25",
    "cpus": 2,
-   "mem_gb": 4.3,
-   "error": "",
-   "listen": [
-    {
-     "port": 22,
-     "addr": "::",
-     "process": "sshd,systemd",
-     "component": "ssh"
-    },
-    {
-     "port": 53,
-     "addr": "127.0.0.54",
-     "process": "systemd-resolve",
-     "component": "systemd-resolved"
-    },
-    {
-     "port": 8081,
-     "addr": "::",
-     "process": "docker-proxy",
-     "component": "docker"
-    },
-    {
-     "port": 9100,
-     "addr": "*",
-     "process": "node_exporter",
-     "component": "node_exporter"
-    },
-    {
-     "port": 10248,
-     "addr": "127.0.0.1",
-     "process": "kubelet",
-     "component": "kubelet"
-    },
-    {
-     "port": 10249,
-     "addr": "*",
-     "process": "kube-proxy",
-     "component": ""
-    },
-    {
-     "port": 10250,
-     "addr": "*",
-     "process": "kubelet",
-     "component": "kubelet"
-    },
-    {
-     "port": 10256,
-     "addr": "*",
-     "process": "kube-proxy",
-     "component": ""
-    },
-    {
-     "port": 12345,
-     "addr": "127.0.0.1",
-     "process": "alloy",
-     "component": "alloy"
-    },
-    {
-     "port": 33943,
-     "addr": "127.0.0.1",
-     "process": "containerd",
-     "component": "containerd"
-    }
-   ],
-   "role": "Ubuntu Hyper-V general-purpose VM with kubelet, Docker"
-  },
-  "192.168.1.93": {
-   "ip": "192.168.1.93",
-   "name": "ubuntu-3",
-   "os": "Ubuntu 24.04.5 LTS",
-   "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-11 00:32:10",
-   "cpus": 2,
-   "mem_gb": 3.1,
+   "mem_gb": 4.1,
    "error": "",
    "listen": [
     {
@@ -699,7 +569,80 @@
      "component": "alloy"
     },
     {
-     "port": 42175,
+     "port": 38377,
+     "addr": "127.0.0.1",
+     "process": "containerd",
+     "component": "containerd"
+    }
+   ],
+   "role": "Ubuntu Hyper-V general-purpose VM with kubelet, Docker"
+  },
+  "192.168.1.93": {
+   "ip": "192.168.1.93",
+   "name": "ubuntu-3",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "6.8.0-155-generic",
+   "booted": "2026-12-12 00:32:25",
+   "cpus": 2,
+   "mem_gb": 2.9,
+   "error": "",
+   "listen": [
+    {
+     "port": 22,
+     "addr": "::",
+     "process": "sshd,systemd",
+     "component": "ssh"
+    },
+    {
+     "port": 53,
+     "addr": "127.0.0.53%lo",
+     "process": "systemd-resolve",
+     "component": "systemd-resolved"
+    },
+    {
+     "port": 8081,
+     "addr": "::",
+     "process": "docker-proxy",
+     "component": "docker"
+    },
+    {
+     "port": 9100,
+     "addr": "*",
+     "process": "node_exporter",
+     "component": "node_exporter"
+    },
+    {
+     "port": 10248,
+     "addr": "127.0.0.1",
+     "process": "kubelet",
+     "component": "kubelet"
+    },
+    {
+     "port": 10249,
+     "addr": "*",
+     "process": "kube-proxy",
+     "component": ""
+    },
+    {
+     "port": 10250,
+     "addr": "*",
+     "process": "kubelet",
+     "component": "kubelet"
+    },
+    {
+     "port": 10256,
+     "addr": "*",
+     "process": "kube-proxy",
+     "component": ""
+    },
+    {
+     "port": 12345,
+     "addr": "127.0.0.1",
+     "process": "alloy",
+     "component": "alloy"
+    },
+    {
+     "port": 38509,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -712,7 +655,7 @@
    "name": "hv-rocky-linux-1",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:39:39",
+   "booted": "2026-11-10 09:42:49",
    "cpus": 8,
    "mem_gb": 7.5,
    "error": "",
@@ -796,14 +739,14 @@
      "component": "alloy"
     }
    ],
-   "role": "Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents"
+   "role": "observability hub, Prometheus, Grafana, Loki, VulnNotes, AI agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
    "name": "hv-rocky-linux-2",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:30:25",
+   "booted": "2026-11-10 09:33:30",
    "cpus": 8,
    "mem_gb": 3.6,
    "error": "",
@@ -858,7 +801,7 @@
    "name": "hv-rocky-linux-3",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:34:26",
+   "booted": "2026-11-10 09:37:37",
    "cpus": 8,
    "mem_gb": 7.5,
    "error": "",
@@ -967,7 +910,7 @@
    "name": "hv-rocky-linux-4",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-741.29.1.el9_9.x86_64",
-   "booted": "2026-12-03 19:26:00",
+   "booted": "2026-12-03 19:29:10",
    "cpus": 8,
    "mem_gb": 7.5,
    "error": "",
@@ -1076,7 +1019,7 @@
    "name": "hv-rocky-linux-5",
    "os": "Rocky Linux 9.8 (Blue Onyx)",
    "kernel": "5.14.0-687.66.1.el9_8.x86_64",
-   "booted": "2026-11-10 09:32:50",
+   "booted": "2026-11-10 09:35:54",
    "cpus": 8,
    "mem_gb": 3.6,
    "error": "",
@@ -1211,20 +1154,20 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.75/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1271,10 +1214,30 @@
    ]
   },
   {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.93/unit/node_exporter.service",
+   "src": "192.168.1.91/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    9100
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.92/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.93/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
    ],
    "how": [
     "observed"
@@ -1292,26 +1255,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
-   "ports": [
-    10250
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
@@ -1322,7 +1265,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.91/unit/node_exporter.service",
+   "dst": "ext/192.168.1.77:9100",
    "ports": [
     9100
    ],
@@ -1332,7 +1275,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.92/docker/root/cadvisor",
+   "dst": "192.168.1.93/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1352,39 +1295,19 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/docker/root/cadvisor",
-   "ports": [
-    8081
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.99/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.77:9100",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.91/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
    ],
    "how": [
     "observed"
@@ -1402,6 +1325,16 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.99/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/docker/root/cadvisor",
    "ports": [
     8081
@@ -1412,9 +1345,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.221:9182",
+   "dst": "192.168.1.98/unit/node_exporter.service",
    "ports": [
-    9182
+    9100
    ],
    "how": [
     "observed"
@@ -1422,9 +1355,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.98/unit/node_exporter.service",
+   "dst": "ext/192.168.1.221:9182",
    "ports": [
-    9100
+    9182
    ],
    "how": [
     "observed"
@@ -1462,16 +1395,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.92/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/docker/root/cadvisor",
    "ports": [
     8081
@@ -1482,7 +1405,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.93/docker/root/cadvisor",
+   "dst": "192.168.1.92/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1492,9 +1415,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.90/unit/node_exporter.service",
+   "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
-    9100
+    8081
    ],
    "how": [
     "observed"
@@ -1512,7 +1435,47 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.90/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "ports": [
+    10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.91/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1542,16 +1505,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
@@ -1562,19 +1515,39 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/podman-root/root/litellm",
+   "dst": "192.168.1.93/unit/node_exporter.service",
    "ports": [
-    4000
+    9100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
-    3100
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.92/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -2201,6 +2174,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.75/unit/fwupd.service": {
+   "id": "192.168.1.75/unit/fwupd.service",
+   "host": "192.168.1.75",
+   "hosts": [
+    "192.168.1.75"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.75/unit/getty@tty1.service": {
@@ -5512,7 +5504,7 @@
    "user": "mcropsey",
    "baseline": false,
    "description": "Grafana Fleet Overview kiosk on rasp5's screen (snap Firefox)",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.85/user/mcropsey/gvfs-afc-volume-monitor.service": {
    "id": "192.168.1.85/user/mcropsey/gvfs-afc-volume-monitor.service",
@@ -7629,7 +7621,7 @@
    "user": "root",
    "baseline": false,
    "description": "kubelet: The Kubernetes Node Agent",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.91/unit/logrotate.service": {
    "id": "192.168.1.91/unit/logrotate.service",
@@ -8726,14 +8718,14 @@
    "name": "kubelet",
    "category": "platform",
    "ai": false,
-   "purpose": "Kubernetes node agent on ubuntu-2",
+   "purpose": "Kubernetes node agent on Ubuntu VM",
    "state": "running",
    "schedule": "",
    "detail": "/usr/bin/kubelet $KUBELET_KUBECONFIG_ARGS",
    "user": "root",
    "baseline": false,
    "description": "kubelet: The Kubernetes Node Agent",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.92/unit/logrotate.service": {
    "id": "192.168.1.92/unit/logrotate.service",
@@ -9837,7 +9829,7 @@
    "user": "root",
    "baseline": false,
    "description": "kubelet: The Kubernetes Node Agent",
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.93/unit/logrotate.service": {
    "id": "192.168.1.93/unit/logrotate.service",
@@ -10596,6 +10588,106 @@
    "baseline": true,
    "description": "cron (dir)",
    "classified_by": "rules"
+  },
+  "192.168.1.98/podman-root/root/weekrollup": {
+   "id": "192.168.1.98/podman-root/root/weekrollup",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "weekrollup",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Weekly lab rollup job",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm"
+  },
+  "192.168.1.98/podman-root/root/servicemap": {
+   "id": "192.168.1.98/podman-root/root/servicemap",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "servicemap",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "AI agent that drafts the lab service map",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm"
+  },
+  "192.168.1.98/podman-root/root/labwatch": {
+   "id": "192.168.1.98/podman-root/root/labwatch",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "labwatch",
+   "category": "observability",
+   "ai": false,
+   "purpose": "Lab monitoring agent on observability hub.",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.98/podman-root/root/cvewatch": {
+   "id": "192.168.1.98/podman-root/root/cvewatch",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "cvewatch",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "CVE watch AI agent on observability hub.",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.98/podman-root/root/patchwatch": {
+   "id": "192.168.1.98/podman-root/root/patchwatch",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "patchwatch",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "AI agent that watches patch updates",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm"
   },
   "192.168.1.98/docker/root/loki-proxy": {
    "id": "192.168.1.98/docker/root/loki-proxy",
@@ -11737,7 +11829,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Weekly lab digest and agent quality check.",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "Fri *-*-* 06:55:00 America/Chicago",
    "detail": "/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports",
    "user": "root",
@@ -12930,7 +13022,7 @@
    "user": "root",
    "group": "",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.100/podman-root/root/litellm-db": {
    "id": "192.168.1.100/podman-root/root/litellm-db",
@@ -14148,6 +14240,28 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
+  "192.168.1.101/docker/root/dvga": {
+   "id": "192.168.1.101/docker/root/dvga",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "dvga",
+   "category": "app",
+   "ai": false,
+   "purpose": "Vulnerable API gateway demo target",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:5013->5013/tcp"
+   ],
+   "image": "dolevf/dvga:latest",
+   "detail": "dolevf/dvga:latest",
+   "user": "root",
+   "group": "labapps",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
   "192.168.1.101/docker/root/crapi-web": {
    "id": "192.168.1.101/docker/root/crapi-web",
    "host": "192.168.1.101",
@@ -14354,28 +14468,6 @@
    "detail": "crapi/mailhog:latest",
    "user": "root",
    "group": "docker",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.101/docker/root/dvga": {
-   "id": "192.168.1.101/docker/root/dvga",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "dvga",
-   "category": "app",
-   "ai": false,
-   "purpose": "Vulnerable API gateway demo target",
-   "state": "running",
-   "ports": [
-    "0.0.0.0:5013->5013/tcp"
-   ],
-   "image": "dolevf/dvga:latest",
-   "detail": "dolevf/dvga:latest",
-   "user": "root",
-   "group": "labapps",
    "baseline": false,
    "classified_by": "llm-cache"
   },
@@ -16447,7 +16539,7 @@
    "replicas": 1,
    "ready": 1,
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard": {
    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
@@ -16475,7 +16567,7 @@
    "replicas": 3,
    "ready": 3,
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis": {
    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis",
@@ -16498,7 +16590,7 @@
    "replicas": 1,
    "ready": 1,
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller": {
    "id": "k8s/microk8s-ab2639/ingress/DaemonSet/nginx-ingress-microk8s-controller",
@@ -16604,7 +16696,7 @@
    "state": "",
    "detail": "192.168.1.77:10250",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "ext/192.168.1.194:1234": {
    "id": "ext/192.168.1.194:1234",
