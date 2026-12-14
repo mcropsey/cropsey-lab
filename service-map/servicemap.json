@@ -1,51 +1,31 @@
 {
- "generated_at": "2026-12-13T05:40:26",
- "fingerprint": "0071044031ffc798",
- "change_summary": "+5 (cvewatch, labwatch, patchwatch, servicemap\u2026); 1 changed",
+ "generated_at": "2026-12-14T05:40:27",
+ "fingerprint": "ebb71188e89738fb",
+ "change_summary": "+1 (llmredteam); -1 (servicemap); 1 changed",
  "changes": {
   "first_run": false,
   "added": [
    {
-    "id": "192.168.1.98/podman-root/root/cvewatch",
-    "name": "cvewatch",
+    "id": "192.168.1.98/podman-root/root/llmredteam",
+    "name": "llmredteam",
     "host": "192.168.1.98",
     "kind": "podman-root",
     "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.98/podman-root/root/labwatch",
-    "name": "labwatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.98/podman-root/root/patchwatch",
-    "name": "patchwatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "ai-agent"
-   },
+   }
+  ],
+  "removed": [
    {
     "id": "192.168.1.98/podman-root/root/servicemap",
     "name": "servicemap",
     "host": "192.168.1.98",
     "kind": "podman-root",
     "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.98/podman-root/root/weekrollup",
-    "name": "weekrollup",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "ops"
    }
   ],
-  "removed": [],
   "changed": [
    {
-    "id": "192.168.1.98/unit/weekrollup.service",
-    "name": "weekrollup",
+    "id": "192.168.1.98/unit/llmredteam.service",
+    "name": "llmredteam",
     "host": "192.168.1.98",
     "field": "state",
     "old": "inactive",
@@ -302,7 +282,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-13 04:00:24",
+   "booted": "2026-12-14 04:00:23",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -315,7 +295,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.54",
+     "addr": "127.0.0.53%lo",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -338,7 +318,7 @@
      "component": "alloy"
     },
     {
-     "port": 45227,
+     "port": 39645,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -400,7 +380,7 @@
    "name": "ubuntu-1",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-12 00:32:24",
+   "booted": "2026-12-12 00:32:25",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -511,7 +491,7 @@
    "kernel": "6.8.0-155-generic",
    "booted": "2026-12-12 00:32:25",
    "cpus": 2,
-   "mem_gb": 4.1,
+   "mem_gb": 6.0,
    "error": "",
    "listen": [
     {
@@ -582,9 +562,9 @@
    "name": "ubuntu-3",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-12 00:32:25",
+   "booted": "2026-12-12 00:32:45",
    "cpus": 2,
-   "mem_gb": 2.9,
+   "mem_gb": 6.7,
    "error": "",
    "listen": [
     {
@@ -739,7 +719,7 @@
      "component": "alloy"
     }
    ],
-   "role": "observability hub, Prometheus, Grafana, Loki, VulnNotes, AI agents"
+   "role": "Observability hub: Prometheus, Grafana, Loki, Alertmanager, VulnNotes API, agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -1204,16 +1184,6 @@
    ]
   },
   {
-   "src": "192.168.1.90/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.91/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
@@ -1245,9 +1215,29 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.93/docker/root/cadvisor",
+   "ports": [
+    8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
+   "ports": [
+    30808
    ],
    "how": [
     "observed"
@@ -1274,10 +1264,10 @@
    ]
   },
   {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.93/docker/root/cadvisor",
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    8081
+    3100
    ],
    "how": [
     "observed"
@@ -1305,19 +1295,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/podman-root/root/litellm",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
-    4000
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
-   "ports": [
-    30808
+    9100
    ],
    "how": [
     "observed"
@@ -1338,6 +1318,16 @@
    "dst": "192.168.1.100/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.93/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1378,6 +1368,16 @@
    "dst": "192.168.1.102/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.92/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1454,16 +1454,6 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
    "ports": [
@@ -1475,7 +1465,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.91/unit/node_exporter.service",
+   "dst": "192.168.1.101/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1485,9 +1475,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.101/unit/node_exporter.service",
+   "dst": "192.168.1.100/podman-root/root/litellm",
    "ports": [
-    9100
+    4000
    ],
    "how": [
     "observed"
@@ -1515,16 +1505,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.93/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
     9100
@@ -1535,17 +1515,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.92/unit/node_exporter.service",
+   "dst": "192.168.1.91/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1801,6 +1771,16 @@
    ],
    "how": [
     "configured"
+   ]
+  },
+  {
+   "src": "192.168.1.99/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
    ]
   },
   {
@@ -2174,25 +2154,6 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
-   "classified_by": "rules"
-  },
-  "192.168.1.75/unit/fwupd.service": {
-   "id": "192.168.1.75/unit/fwupd.service",
-   "host": "192.168.1.75",
-   "hosts": [
-    "192.168.1.75"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.75/unit/getty@tty1.service": {
@@ -7528,6 +7489,25 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
+  "192.168.1.91/unit/fwupd.service": {
+   "id": "192.168.1.91/unit/fwupd.service",
+   "host": "192.168.1.91",
+   "hosts": [
+    "192.168.1.91"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
   "192.168.1.91/unit/getty@tty1.service": {
    "id": "192.168.1.91/unit/getty@tty1.service",
    "host": "192.168.1.91",
@@ -8649,6 +8629,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.92/unit/fwupd.service": {
+   "id": "192.168.1.92/unit/fwupd.service",
+   "host": "192.168.1.92",
+   "hosts": [
+    "192.168.1.92"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.92/unit/getty@tty1.service": {
@@ -10607,27 +10606,7 @@
    "user": "root",
    "group": "",
    "baseline": false,
-   "classified_by": "llm"
-  },
-  "192.168.1.98/podman-root/root/servicemap": {
-   "id": "192.168.1.98/podman-root/root/servicemap",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "servicemap",
-   "category": "ai-agent",
-   "ai": true,
-   "purpose": "AI agent that drafts the lab service map",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
   },
   "192.168.1.98/podman-root/root/labwatch": {
    "id": "192.168.1.98/podman-root/root/labwatch",
@@ -10680,6 +10659,26 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "AI agent that watches patch updates",
+   "state": "running",
+   "ports": [],
+   "image": "localhost/labagents:latest",
+   "detail": "localhost/labagents:latest",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.98/podman-root/root/llmredteam": {
+   "id": "192.168.1.98/podman-root/root/llmredteam",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "podman-root",
+   "name": "llmredteam",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "LLM red-team agent for lab AI testing",
    "state": "running",
    "ports": [],
    "image": "localhost/labagents:latest",
@@ -11297,7 +11296,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Weekly LLM guardrail evaluation agent.",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "Sun *-*-* 06:50:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
