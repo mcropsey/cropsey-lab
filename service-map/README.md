@@ -1,12 +1,31 @@
 # Lab service map
 
-Generated **2026-12-14 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-15 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `llmredteam` (root podman on hv-rocky-linux-1)
-- ➖ `servicemap` (root podman on hv-rocky-linux-1)
-- `llmredteam` on hv-rocky-linux-1: state inactive → failed
+- ➕ `kong-pre-adminlock` (root podman on hv-rocky-linux-3)
+- ➖ `cadvisor` (docker on ubuntu-2)
+- ➖ `alloy` (systemd on ubuntu-2)
+- ➖ `containerd` (systemd on ubuntu-2)
+- ➖ `docker` (systemd on ubuntu-2)
+- ➖ `hv-kvp-daemon` (systemd on ubuntu-2)
+- ➖ `hv-vss-daemon` (systemd on ubuntu-2)
+- ➖ `kubelet` (systemd on ubuntu-2)
+- ➖ `multipathd` (systemd on ubuntu-2)
+- ➖ `node_exporter` (systemd on ubuntu-2)
+- ➖ `cadvisor` (docker on ubuntu-3)
+- ➖ `alloy` (systemd on ubuntu-3)
+- ➖ `containerd` (systemd on ubuntu-3)
+- ➖ `docker` (systemd on ubuntu-3)
+- ➖ `hv-kvp-daemon` (systemd on ubuntu-3)
+- ➖ `hv-vss-daemon` (systemd on ubuntu-3)
+- ➖ `kubelet` (systemd on ubuntu-3)
+- ➖ `multipathd` (systemd on ubuntu-3)
+- ➖ `node_exporter` (systemd on ubuntu-3)
+- `secnews` on hv-rocky-linux-1: state failed → inactive
+- host ubuntu-2: RuntimeError: ssh: connect to host 192.168.1.92 port 22: No route to host
+- host ubuntu-3: RuntimeError: ssh: connect to host 192.168.1.93 port 22: No route to host
 
 ## AI agents & dependencies
 
@@ -52,7 +71,6 @@ flowchart LR
   subgraph n27d5482e["outside the map"]
     nda547473["LM Studio (qwen3.8-27b, RTX 5090)<br/><small>external</small>"]
   end
-  n02586a2d -->|4000| nabdfa33b
   n8dc796a2 -.->|4000| nabdfa33b
   n8dc796a2 -.->|3100| n941b31c1
   n8dc796a2 -.->|9090| n02586a2d
@@ -94,11 +112,11 @@ flowchart LR
 | **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Grafana | 6 | 1 | 0 | 0 | alloy, glances, grafana-kiosk, node_exporter, scheduled-reboot, containerd, docker |
 | **jellyfin** `192.168.1.90` | Jellyfin media server, home movie sync | 6 | 1 | 0 | 0 | alloy, node_exporter, homemovies-sync, hv-kvp-daemon, hv-vss-daemon, jellyfin, multipathd |
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
-| **ubuntu-2** `192.168.1.92` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 8 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
-| **ubuntu-3** `192.168.1.93` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 8 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
+| ubuntu-2 `192.168.1.92` | unreachable | | | | | |
+| ubuntu-3 `192.168.1.93` | unreachable | | | | | |
 | **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, VulnNotes API, agents | 6 | 8 | 13 | 0 | 🤖 cvewatch, 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 llmredteam, 🤖 patchwatch, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, labwatch, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, weekrollup, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and Postgres | 4 | 0 | 3 | 0 | alloy, cadvisor, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
-| **hv-rocky-linux-3** `192.168.1.100` | Rocky Kong/Jenkins host with LiteLLM, SearXNG, Cloudflare | 10 | 1 | 10 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
+| **hv-rocky-linux-3** `192.168.1.100` |  | 10 | 1 | 11 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, kong-pre-adminlock, cloudflared, kong, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
 | **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
 | **hv-rocky-linux-5** `192.168.1.102` | Noname sensor, MCP servers, AI simulator | 6 | 1 | 1 | 0 | 🤖 ai-sim, 🤖 crapi-mcp, 🤖 vampi-mcp, alloy, node_exporter, prometheus-podman-exporter, noname-sensor, sensor_updater.sh |
 | hv-rocky-linux-6 `192.168.1.103` | unreachable | | | | | |
@@ -219,38 +237,6 @@ flowchart LR
 
 </details>
 
-<details><summary><b>ubuntu-2</b> (192.168.1.92): 9 components</summary>
-
-| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
-|---|---|---|---|---|---|---|
-| cadvisor | docker | Observability | Container metrics exporter for Prometheus | running | 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp | `ghcr.io/google/cadvisor:v0.60.6` |
-| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
-| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
-| hv-kvp-daemon | systemd | Ops & CI | Hyper-V key-value pair protocol daemon | running |  | `/usr/sbin/hv_kvp_daemon` |
-| hv-vss-daemon | systemd | Ops & CI | Hyper-V volume shadow copy daemon | running |  | `/usr/sbin/hv_vss_daemon` |
-| multipathd | systemd | Ops & CI | Device-mapper multipath storage controller | running |  | `/sbin/multipathd` |
-| containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
-| docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
-| kubelet | systemd | Platform & data | Kubernetes node agent on Ubuntu VM | running |  | `/usr/bin/kubelet $KUBELET_KUBECONFIG_ARGS` |
-
-</details>
-
-<details><summary><b>ubuntu-3</b> (192.168.1.93): 9 components</summary>
-
-| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
-|---|---|---|---|---|---|---|
-| cadvisor | docker | Observability | Container metrics exporter for Prometheus | running | 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp | `ghcr.io/google/cadvisor:v0.60.6` |
-| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
-| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
-| hv-kvp-daemon | systemd | Ops & CI | Hyper-V key-value pair protocol daemon | running |  | `/usr/sbin/hv_kvp_daemon` |
-| hv-vss-daemon | systemd | Ops & CI | Hyper-V volume shadow copy daemon | running |  | `/usr/sbin/hv_vss_daemon` |
-| multipathd | systemd | Ops & CI | Device-mapper multipath storage controller | running |  | `/sbin/multipathd` |
-| containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
-| docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
-| kubelet | systemd | Platform & data | Kubernetes node agent on Ubuntu VM | running |  | `/usr/bin/kubelet $KUBELET_KUBECONFIG_ARGS` |
-
-</details>
-
 <details><summary><b>hv-rocky-linux-1</b> (192.168.1.98): 27 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
@@ -262,7 +248,7 @@ flowchart LR
 | labwatch | timer | AI agents (AI) | Generates lab health briefings. | failed | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | failed | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | failed | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
-| secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | failed | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
+| secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
 | servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
 | weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | failed | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
@@ -299,7 +285,7 @@ flowchart LR
 
 </details>
 
-<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 21 components</summary>
+<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 22 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
@@ -312,7 +298,8 @@ flowchart LR
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | prometheus-podman-exporter | systemd | Observability | Exports Podman container metrics for Prometheus | running |  | `/usr/bin/prometheus-podman-exporter $PODMAN_EXPORTER_OPTS` |
-| kong | root podman | Network & ingress | Current Kong API gateway instance | running | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong-pre-adminlock | root podman | API security |  | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong | root podman | Network & ingress | Current Kong API gateway instance | running | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | kong-pre-realip | root podman | Network & ingress | Kong API gateway for Noname sensor traffic | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | cloudflared | systemd | Network & ingress | Exposes lab services through Cloudflare tunnel | running |  | `/usr/bin/cloudflared tunnel` |
 | jenkins | docker | Ops & CI | Jenkins CI server for lab builds | running | 0.0.0.0:50000->50000/tcp, 0.0.0.0:8080->8080/tcp, [::]:50000->50000/tcp | `myjenkins-noname:2.580.3-jdk21` |
@@ -370,4 +357,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint ebb71188e89738fb · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 5c2af7af85290bde · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
