@@ -1,31 +1,16 @@
 # Lab service map
 
-Generated **2026-12-15 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-16 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `kong-pre-adminlock` (root podman on hv-rocky-linux-3)
-- ➖ `cadvisor` (docker on ubuntu-2)
-- ➖ `alloy` (systemd on ubuntu-2)
-- ➖ `containerd` (systemd on ubuntu-2)
-- ➖ `docker` (systemd on ubuntu-2)
-- ➖ `hv-kvp-daemon` (systemd on ubuntu-2)
-- ➖ `hv-vss-daemon` (systemd on ubuntu-2)
-- ➖ `kubelet` (systemd on ubuntu-2)
-- ➖ `multipathd` (systemd on ubuntu-2)
-- ➖ `node_exporter` (systemd on ubuntu-2)
-- ➖ `cadvisor` (docker on ubuntu-3)
-- ➖ `alloy` (systemd on ubuntu-3)
-- ➖ `containerd` (systemd on ubuntu-3)
-- ➖ `docker` (systemd on ubuntu-3)
-- ➖ `hv-kvp-daemon` (systemd on ubuntu-3)
-- ➖ `hv-vss-daemon` (systemd on ubuntu-3)
-- ➖ `kubelet` (systemd on ubuntu-3)
-- ➖ `multipathd` (systemd on ubuntu-3)
-- ➖ `node_exporter` (systemd on ubuntu-3)
-- `secnews` on hv-rocky-linux-1: state failed → inactive
-- host ubuntu-2: RuntimeError: ssh: connect to host 192.168.1.92 port 22: No route to host
-- host ubuntu-3: RuntimeError: ssh: connect to host 192.168.1.93 port 22: No route to host
+- ➖ `cvewatch` (root podman on hv-rocky-linux-1)
+- ➖ `labwatch` (root podman on hv-rocky-linux-1)
+- ➖ `patchwatch` (root podman on hv-rocky-linux-1)
+- ➖ `192.168.1.77:10250 (reserved, not mapped)` (external on )
+- ➖ `192.168.1.77:9100 (reserved, not mapped)` (external on )
+- `secnews` on hv-rocky-linux-1: state inactive → failed
+- `pulseboard` on rk1: state running → degraded
 
 ## AI agents & dependencies
 
@@ -35,14 +20,12 @@ Solid arrows: live connections seen at collection time. Dotted: configured in th
 flowchart LR
   subgraph ned5a715a["hv-rocky-linux-1 (192.168.1.98)"]
     n8f651301["alertmanager<br/><small>docker</small>"]
-    n6d9362e6["cvewatch<br/><small>root podman</small>"]
     n8dc796a2["cvewatch<br/><small>timer</small>"]
     nd6fb9104["labwatch<br/><small>timer</small>"]
-    n8203cbf4["llmredteam<br/><small>timer</small>"]
     n79d276e2["llmredteam<br/><small>root podman</small>"]
+    n8203cbf4["llmredteam<br/><small>timer</small>"]
     n941b31c1["loki<br/><small>docker</small>"]
     nce8753db["patchwatch<br/><small>timer</small>"]
-    ne5b6843a["patchwatch<br/><small>root podman</small>"]
     n02586a2d["prometheus<br/><small>docker</small>"]
     n6d57d599["secnews<br/><small>timer</small>"]
     n6a5837e4["servicemap<br/><small>timer</small>"]
@@ -71,6 +54,7 @@ flowchart LR
   subgraph n27d5482e["outside the map"]
     nda547473["LM Studio (qwen3.8-27b, RTX 5090)<br/><small>external</small>"]
   end
+  n02586a2d -->|4000| nabdfa33b
   n8dc796a2 -.->|4000| nabdfa33b
   n8dc796a2 -.->|3100| n941b31c1
   n8dc796a2 -.->|9090| n02586a2d
@@ -107,14 +91,14 @@ flowchart LR
 
 | Host | Role | Services | Scheduled | Containers | k8s | Notable components |
 |---|---|---|---|---|---|---|
-| **rk1** `192.168.1.75` | Raspberry Pi 5 microk8s node with registry, ingress | 9 | 1 | 1 | 3 | alloy, cadvisor, node_exporter, pulseboard, nginx-ingress-microk8s-controller, registry, scheduled-reboot, containerd, docker, microk8s (snap) ×5 |
+| **rk1** `192.168.1.75` |  | 9 | 1 | 1 | 5 | alloy, cadvisor, kube-state-metrics, node_exporter, pulseboard, nginx-ingress-microk8s-controller, registry, scheduled-reboot, containerd, docker, microk8s (snap) ×5, pulseboard-redis |
 | **rk2** `192.168.1.76` | Raspberry Pi 5 microk8s node with ingress | 7 | 1 | 0 | 2 | alloy, node_exporter, pulseboard, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5 |
 | **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Grafana | 6 | 1 | 0 | 0 | alloy, glances, grafana-kiosk, node_exporter, scheduled-reboot, containerd, docker |
 | **jellyfin** `192.168.1.90` | Jellyfin media server, home movie sync | 6 | 1 | 0 | 0 | alloy, node_exporter, homemovies-sync, hv-kvp-daemon, hv-vss-daemon, jellyfin, multipathd |
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
 | ubuntu-3 `192.168.1.93` | unreachable | | | | | |
-| **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, VulnNotes API, agents | 6 | 8 | 13 | 0 | 🤖 cvewatch, 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 llmredteam, 🤖 patchwatch, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, labwatch, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, weekrollup, containerd, docker |
+| **hv-rocky-linux-1** `192.168.1.98` |  | 6 | 8 | 10 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 llmredteam, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, weekrollup, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and Postgres | 4 | 0 | 3 | 0 | alloy, cadvisor, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
 | **hv-rocky-linux-3** `192.168.1.100` |  | 10 | 1 | 11 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, kong-pre-adminlock, cloudflared, kong, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
 | **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
@@ -127,12 +111,10 @@ flowchart LR
 
 | Component | Host | Runtime | Category | Purpose | Schedule / ports |
 |---|---|---|---|---|---|
-| cvewatch | hv-rocky-linux-1 | root podman | AI agents | CVE watch AI agent on observability hub. |  |
 | cvewatch | hv-rocky-linux-1 | timer | AI agents | Matches CVEs to lab software. | *-*-* 06:30:00 America/Chicago |
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | root podman | AI agents | LLM red-team agent for lab AI testing |  |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
-| patchwatch | hv-rocky-linux-1 | root podman | AI agents | AI agent that watches patch updates |  |
 | patchwatch | hv-rocky-linux-1 | timer | AI agents | Daily AI patch and image drift planning | *-*-* 06:45:00 America/Chicago |
 | secnews | hv-rocky-linux-1 | timer | AI agents | Creates daily cybersecurity news digest. | *-*-* 06:00:00 America/Chicago |
 | servicemap | hv-rocky-linux-1 | timer | AI agents | Daily SSH inventory and LLM labeling for lab service map | *-*-* 05:40:00 America/Chicago |
@@ -154,17 +136,19 @@ flowchart LR
 
 ## Every component
 
-<details><summary><b>rk1</b> (192.168.1.75): 14 components</summary>
+<details><summary><b>rk1</b> (192.168.1.75): 16 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running | 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp | `ghcr.io/google/cadvisor:v0.60.6` |
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| kube-state-metrics | k8s | Observability | Exposes Kubernetes object metrics for monitoring | running | 30808/TCP | `registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
 | registry | k8s | Ops & CI | Local container image registry for microk8s | running | 32000/TCP | `registry:2.8.1` |
 | scheduled-reboot | timer | Ops & CI | Guarded daily reboot maintenance job | inactive | *-*-* 03:00:00 | `/usr/local/sbin/safe-reboot.sh` |
+| pulseboard-redis | k8s | Platform & data | Redis data store for Pulseboard | running |  | `redis:7-alpine` |
 | containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
 | docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 | snap.microk8s.daemon-apiserver-kicker | systemd | Platform & data | Supports microk8s API server on rk2 | running |  | `/usr/bin/snap run` |
@@ -179,7 +163,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
@@ -237,18 +221,16 @@ flowchart LR
 
 </details>
 
-<details><summary><b>hv-rocky-linux-1</b> (192.168.1.98): 27 components</summary>
+<details><summary><b>hv-rocky-linux-1</b> (192.168.1.98): 24 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| cvewatch | root podman | AI agents (AI) | CVE watch AI agent on observability hub. | running |  | `localhost/labagents:latest` |
 | llmredteam | root podman | AI agents (AI) | LLM red-team agent for lab AI testing | running |  | `localhost/labagents:latest` |
-| patchwatch | root podman | AI agents (AI) | AI agent that watches patch updates | running |  | `localhost/labagents:latest` |
 | cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | failed | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | labwatch | timer | AI agents (AI) | Generates lab health briefings. | failed | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | failed | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | failed | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
-| secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
+| secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | failed | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
 | servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
 | weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | failed | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
@@ -257,7 +239,6 @@ flowchart LR
 | loki | docker | Observability | Collects and stores lab logs. | running |  | `grafana/loki:3.7.8` |
 | loki-proxy | docker | Observability | Nginx reverse proxy for Loki logs on observability hub. | running |  | `nginx:1.28.0-alpine` |
 | prometheus | docker | Observability | Collects and stores lab metrics. | running |  | `prom/prometheus:v3.14.0` |
-| labwatch | root podman | Observability | Lab monitoring agent on observability hub. | running |  | `localhost/labagents:latest` |
 | agenthub | systemd | Observability | Exports agent reports to Prometheus and Loki. | running |  | `/usr/bin/python3 /opt/agenthub/agenthub.py` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
@@ -357,4 +338,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 5c2af7af85290bde · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint c6b39eb5480cd326 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
