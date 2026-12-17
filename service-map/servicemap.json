@@ -1,32 +1,10 @@
 {
- "generated_at": "2026-12-16T05:40:26",
- "fingerprint": "c6b39eb5480cd326",
- "change_summary": "-5 (cvewatch, labwatch, patchwatch, 192.168.1.77:10250 (reserved, not mapped)\u2026); 2 changed",
+ "generated_at": "2026-12-17T05:40:26",
+ "fingerprint": "c1281544b09a5241",
+ "change_summary": "+2 (192.168.1.77:10250 (reserved, not mapped), 192.168.1.77:9100 (reserved, not mapped)); 1 changed; 1 host changes",
  "changes": {
   "first_run": false,
-  "added": [],
-  "removed": [
-   {
-    "id": "192.168.1.98/podman-root/root/cvewatch",
-    "name": "cvewatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "ai-agent"
-   },
-   {
-    "id": "192.168.1.98/podman-root/root/labwatch",
-    "name": "labwatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.98/podman-root/root/patchwatch",
-    "name": "patchwatch",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "ai-agent"
-   },
+  "added": [
    {
     "id": "ext/192.168.1.77:10250",
     "name": "192.168.1.77:10250 (reserved, not mapped)",
@@ -42,33 +20,35 @@
     "category": "ops"
    }
   ],
+  "removed": [],
   "changed": [
-   {
-    "id": "192.168.1.98/unit/secnews.service",
-    "name": "secnews",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "inactive",
-    "new": "failed"
-   },
    {
     "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard",
     "name": "pulseboard",
     "host": "192.168.1.75",
     "field": "state",
-    "old": "running",
-    "new": "degraded"
+    "old": "degraded",
+    "new": "running"
    }
   ],
-  "hosts": []
+  "hosts": [
+   {
+    "ip": "192.168.1.75",
+    "name": "rk1",
+    "kernel": [
+     "6.8.0-1065-raspi",
+     "6.8.0-1068-raspi"
+    ]
+   }
+  ]
  },
  "hosts": {
   "192.168.1.75": {
    "ip": "192.168.1.75",
    "name": "rk1",
    "os": "Ubuntu 24.04.4 LTS",
-   "kernel": "6.8.0-1065-raspi",
-   "booted": "2026-10-30 08:35:26",
+   "kernel": "6.8.0-1068-raspi",
+   "booted": "2026-12-16 13:33:51",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -176,19 +156,19 @@
      "component": "snap.microk8s.daemon-cluster-agent"
     },
     {
-     "port": 39091,
+     "port": 33967,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "snap.microk8s.daemon-containerd"
     },
     {
-     "port": 39221,
+     "port": 38029,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
     }
    ],
-   "role": ""
+   "role": "microk8s node: kubelite, nginx ingress, registry, pulseboard"
   },
   "192.168.1.76": {
    "ip": "192.168.1.76",
@@ -310,7 +290,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-16 04:00:22",
+   "booted": "2026-12-17 04:00:24",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -323,7 +303,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.53%lo",
+     "addr": "127.0.0.54",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -346,7 +326,7 @@
      "component": "alloy"
     },
     {
-     "port": 38581,
+     "port": 43773,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -625,7 +605,7 @@
      "component": "alloy"
     }
    ],
-   "role": ""
+   "role": "Observability hub: Prometheus, Grafana, Loki, Alertmanager, VulnNotes, agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -783,7 +763,7 @@
      "component": "docker"
     }
    ],
-   "role": ""
+   "role": "Kong gateway and Jenkins CI; LiteLLM, SearXNG, cloudflared"
   },
   "192.168.1.101": {
    "ip": "192.168.1.101",
@@ -1034,16 +1014,6 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
@@ -1054,7 +1024,7 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
+   "src": "192.168.1.75/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1068,6 +1038,16 @@
    "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
     19001
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
    ],
    "how": [
     "observed"
@@ -1095,16 +1075,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
@@ -1118,6 +1088,16 @@
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
+   "ports": [
+    30808
    ],
    "how": [
     "observed"
@@ -1145,16 +1125,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
-   "ports": [
-    30808
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/unit/node_exporter.service",
    "ports": [
     9100
@@ -1168,6 +1138,26 @@
    "dst": "192.168.1.100/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.77:10250",
+   "ports": [
+    10250
    ],
    "how": [
     "observed"
@@ -1235,9 +1225,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/docker/root/cadvisor",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
-    8081
+    9100
    ],
    "how": [
     "observed"
@@ -1265,9 +1255,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/unit/node_exporter.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
    "ports": [
-    9100
+    10250
    ],
    "how": [
     "observed"
@@ -1275,9 +1265,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "dst": "192.168.1.100/unit/node_exporter.service",
    "ports": [
-    10250
+    9100
    ],
    "how": [
     "observed"
@@ -1296,6 +1286,16 @@
   {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.98/docker/root/cadvisor",
+   "ports": [
+    8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1324,10 +1324,10 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.77:9100",
    "ports": [
-    3100
+    9100
    ],
    "how": [
     "observed"
@@ -1594,7 +1594,7 @@
    ]
   },
   {
-   "src": "192.168.1.99/unit/alloy.service",
+   "src": "192.168.1.100/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
     3100
@@ -1612,16 +1612,6 @@
    ],
    "how": [
     "configured",
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.100/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
     "observed"
    ]
   },
@@ -1974,6 +1964,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.75/unit/fwupd.service": {
+   "id": "192.168.1.75/unit/fwupd.service",
+   "host": "192.168.1.75",
+   "hosts": [
+    "192.168.1.75"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.75/unit/getty@tty1.service": {
@@ -10647,9 +10656,9 @@
    ],
    "kind": "podman-root",
    "name": "kong-pre-adminlock",
-   "category": "security",
+   "category": "network",
    "ai": false,
-   "purpose": "",
+   "purpose": "Kong gateway with Noname plugin, serving proxy and admin API traffic",
    "state": "exited",
    "ports": [
     "80->8000/tcp",
@@ -10660,7 +10669,7 @@
    "user": "root",
    "group": "",
    "baseline": false,
-   "classified_by": "rules"
+   "classified_by": "llm"
   },
   "192.168.1.100/podman-root/root/kong": {
    "id": "192.168.1.100/podman-root/root/kong",
@@ -11858,26 +11867,6 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/docker/root/crapi-community": {
-   "id": "192.168.1.101/docker/root/crapi-community",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "crapi-community",
-   "category": "app",
-   "ai": false,
-   "purpose": "crAPI community service",
-   "state": "running",
-   "ports": [],
-   "image": "crapi/crapi-community:latest",
-   "detail": "crapi/crapi-community:latest",
-   "user": "root",
-   "group": "docker",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
   "192.168.1.101/docker/root/crapi-chatbot": {
    "id": "192.168.1.101/docker/root/crapi-chatbot",
    "host": "192.168.1.101",
@@ -11895,6 +11884,26 @@
    ],
    "image": "crapi/crapi-chatbot:latest",
    "detail": "crapi/crapi-chatbot:latest",
+   "user": "root",
+   "group": "docker",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.101/docker/root/crapi-community": {
+   "id": "192.168.1.101/docker/root/crapi-community",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "crapi-community",
+   "category": "app",
+   "ai": false,
+   "purpose": "crAPI community service",
+   "state": "running",
+   "ports": [],
+   "image": "crapi/crapi-community:latest",
+   "detail": "crapi/crapi-community:latest",
    "user": "root",
    "group": "docker",
    "baseline": false,
@@ -11920,21 +11929,23 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/docker/root/postgresdb": {
-   "id": "192.168.1.101/docker/root/postgresdb",
+  "192.168.1.101/docker/root/mailhog": {
+   "id": "192.168.1.101/docker/root/mailhog",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "docker",
-   "name": "postgresdb",
-   "category": "platform",
+   "name": "mailhog",
+   "category": "app",
    "ai": false,
-   "purpose": "PostgreSQL database for crAPI",
+   "purpose": "MailHog email catcher for lab",
    "state": "running",
-   "ports": [],
-   "image": "postgres:14",
-   "detail": "postgres:14",
+   "ports": [
+    "0.0.0.0:8025->8025/tcp"
+   ],
+   "image": "crapi/mailhog:latest",
+   "detail": "crapi/mailhog:latest",
    "user": "root",
    "group": "docker",
    "baseline": false,
@@ -11960,26 +11971,6 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/docker/root/mongodb": {
-   "id": "192.168.1.101/docker/root/mongodb",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "mongodb",
-   "category": "platform",
-   "ai": false,
-   "purpose": "MongoDB database for crAPI",
-   "state": "running",
-   "ports": [],
-   "image": "mongo:4.4",
-   "detail": "mongo:4.4",
-   "user": "root",
-   "group": "docker",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
   "192.168.1.101/docker/root/api.mypremiumdealership.com": {
    "id": "192.168.1.101/docker/root/api.mypremiumdealership.com",
    "host": "192.168.1.101",
@@ -12000,25 +11991,87 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.101/docker/root/mailhog": {
-   "id": "192.168.1.101/docker/root/mailhog",
+  "192.168.1.101/docker/root/postgresdb": {
+   "id": "192.168.1.101/docker/root/postgresdb",
    "host": "192.168.1.101",
    "hosts": [
     "192.168.1.101"
    ],
    "kind": "docker",
-   "name": "mailhog",
-   "category": "app",
+   "name": "postgresdb",
+   "category": "platform",
    "ai": false,
-   "purpose": "MailHog email catcher for lab",
+   "purpose": "PostgreSQL database for crAPI",
    "state": "running",
-   "ports": [
-    "0.0.0.0:8025->8025/tcp"
-   ],
-   "image": "crapi/mailhog:latest",
-   "detail": "crapi/mailhog:latest",
+   "ports": [],
+   "image": "postgres:14",
+   "detail": "postgres:14",
    "user": "root",
    "group": "docker",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.101/docker/root/mongodb": {
+   "id": "192.168.1.101/docker/root/mongodb",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "mongodb",
+   "category": "platform",
+   "ai": false,
+   "purpose": "MongoDB database for crAPI",
+   "state": "running",
+   "ports": [],
+   "image": "mongo:4.4",
+   "detail": "mongo:4.4",
+   "user": "root",
+   "group": "docker",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.101/docker/root/vampi": {
+   "id": "192.168.1.101/docker/root/vampi",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "vampi",
+   "category": "app",
+   "ai": false,
+   "purpose": "Vulnerable API security demo target",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:5000->5000/tcp"
+   ],
+   "image": "erev0s/vampi:latest",
+   "detail": "erev0s/vampi:latest",
+   "user": "root",
+   "group": "labapps",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.101/docker/root/juice-shop": {
+   "id": "192.168.1.101/docker/root/juice-shop",
+   "host": "192.168.1.101",
+   "hosts": [
+    "192.168.1.101"
+   ],
+   "kind": "docker",
+   "name": "juice-shop",
+   "category": "app",
+   "ai": false,
+   "purpose": "Vulnerable web shop demo target",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:3000->3000/tcp"
+   ],
+   "image": "bkimminich/juice-shop:latest",
+   "detail": "bkimminich/juice-shop:latest",
+   "user": "root",
+   "group": "labapps",
    "baseline": false,
    "classified_by": "llm-cache"
   },
@@ -12083,50 +12136,6 @@
    ],
    "image": "ghcr.io/google/cadvisor:v0.60.6",
    "detail": "ghcr.io/google/cadvisor:v0.60.6",
-   "user": "root",
-   "group": "labapps",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.101/docker/root/vampi": {
-   "id": "192.168.1.101/docker/root/vampi",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "vampi",
-   "category": "app",
-   "ai": false,
-   "purpose": "Vulnerable API security demo target",
-   "state": "running",
-   "ports": [
-    "0.0.0.0:5000->5000/tcp"
-   ],
-   "image": "erev0s/vampi:latest",
-   "detail": "erev0s/vampi:latest",
-   "user": "root",
-   "group": "labapps",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.101/docker/root/juice-shop": {
-   "id": "192.168.1.101/docker/root/juice-shop",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "docker",
-   "name": "juice-shop",
-   "category": "app",
-   "ai": false,
-   "purpose": "Vulnerable web shop demo target",
-   "state": "running",
-   "ports": [
-    "0.0.0.0:3000->3000/tcp"
-   ],
-   "image": "bkimminich/juice-shop:latest",
-   "detail": "bkimminich/juice-shop:latest",
    "user": "root",
    "group": "labapps",
    "baseline": false,
@@ -14092,8 +14101,7 @@
    "id": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
    "host": "192.168.1.75",
    "hosts": [
-    "192.168.1.75",
-    "192.168.1.77"
+    "192.168.1.75"
    ],
    "kind": "k8s",
    "name": "kube-state-metrics",
@@ -14128,7 +14136,7 @@
    "category": "observability",
    "ai": false,
    "purpose": "Pulseboard monitoring dashboard on rk1",
-   "state": "degraded",
+   "state": "running",
    "schedule": "",
    "ports": [
     "30090/TCP"
@@ -14139,7 +14147,7 @@
    "k8s_kind": "Deployment",
    "cluster": "microk8s (rk1, rk2, rk3)",
    "replicas": 3,
-   "ready": 2,
+   "ready": 3,
    "baseline": false,
    "classified_by": "llm-cache"
   },
@@ -14147,8 +14155,7 @@
    "id": "k8s/microk8s-ab2639/pulseboard/Deployment/pulseboard-redis",
    "host": "192.168.1.75",
    "hosts": [
-    "192.168.1.75",
-    "192.168.1.77"
+    "192.168.1.75"
    ],
    "kind": "k8s",
    "name": "pulseboard-redis",
@@ -14187,8 +14194,8 @@
    "namespace": "ingress",
    "k8s_kind": "DaemonSet",
    "cluster": "microk8s (rk1, rk2, rk3)",
-   "replicas": 2,
-   "ready": 2,
+   "replicas": 3,
+   "ready": 3,
    "baseline": false,
    "classified_by": "llm-cache"
   },
@@ -14205,7 +14212,7 @@
    "category": "platform",
    "ai": false,
    "purpose": "",
-   "state": "degraded",
+   "state": "running",
    "schedule": "",
    "image": "docker.io/calico/node:v3.25.1",
    "detail": "DaemonSet in kube-system",
@@ -14213,7 +14220,7 @@
    "k8s_kind": "DaemonSet",
    "cluster": "microk8s (rk1, rk2, rk3)",
    "replicas": 3,
-   "ready": 2,
+   "ready": 3,
    "baseline": true,
    "classified_by": "rules"
   },
@@ -14231,6 +14238,20 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
+  "ext/192.168.1.77:10250": {
+   "id": "ext/192.168.1.77:10250",
+   "host": "",
+   "hosts": [],
+   "kind": "external",
+   "name": "192.168.1.77:10250 (reserved, not mapped)",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Reserved unmapped endpoint on rk3",
+   "state": "",
+   "detail": "192.168.1.77:10250",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
   "ext/192.168.1.221:9182": {
    "id": "ext/192.168.1.221:9182",
    "host": "",
@@ -14242,6 +14263,20 @@
    "purpose": "External endpoint for lab operations.",
    "state": "",
    "detail": "192.168.1.221:9182",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "ext/192.168.1.77:9100": {
+   "id": "ext/192.168.1.77:9100",
+   "host": "",
+   "hosts": [],
+   "kind": "external",
+   "name": "192.168.1.77:9100 (reserved, not mapped)",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Reserved spare Raspberry Pi endpoint, not mapped.",
+   "state": "",
+   "detail": "192.168.1.77:9100",
    "baseline": false,
    "classified_by": "llm-cache"
   },
