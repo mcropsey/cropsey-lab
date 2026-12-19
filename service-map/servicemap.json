@@ -1,39 +1,23 @@
 {
- "generated_at": "2026-12-18T05:40:26",
- "fingerprint": "efb3c42555e7bd18",
- "change_summary": "4 changed",
+ "generated_at": "2026-12-19T05:40:26",
+ "fingerprint": "f99927949d020d47",
+ "change_summary": "-1 (weekrollup); 1 changed",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [],
+  "removed": [
+   {
+    "id": "192.168.1.98/podman-root/root/weekrollup",
+    "name": "weekrollup",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
+    "category": "ops"
+   }
+  ],
   "changed": [
    {
-    "id": "192.168.1.98/unit/patchwatch.service",
-    "name": "patchwatch",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "failed",
-    "new": "inactive"
-   },
-   {
-    "id": "192.168.1.98/unit/labwatch.service",
-    "name": "labwatch",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "failed",
-    "new": "inactive"
-   },
-   {
-    "id": "192.168.1.98/unit/cvewatch.service",
-    "name": "cvewatch",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "failed",
-    "new": "inactive"
-   },
-   {
-    "id": "192.168.1.98/unit/secnews.service",
-    "name": "secnews",
+    "id": "192.168.1.98/unit/weekrollup.service",
+    "name": "weekrollup",
     "host": "192.168.1.98",
     "field": "state",
     "old": "failed",
@@ -290,7 +274,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-18 04:00:24",
+   "booted": "2026-12-19 04:00:27",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -326,7 +310,7 @@
      "component": "alloy"
     },
     {
-     "port": 41649,
+     "port": 37667,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -605,7 +589,7 @@
      "component": "alloy"
     }
    ],
-   "role": "Observability hub: Prometheus, Grafana, Loki, Alertmanager, VulnNotes, agents"
+   "role": ""
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -1064,6 +1048,16 @@
    ]
   },
   {
+   "src": "192.168.1.90/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.91/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki",
    "ports": [
@@ -1085,6 +1079,16 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
@@ -1095,9 +1099,19 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-kubelite.service",
    "ports": [
-    30808
+    10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "ports": [
+    10250
    ],
    "how": [
     "observed"
@@ -1125,9 +1139,29 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/unit/node_exporter.service",
    "ports": [
     9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/docker/root/cadvisor",
+   "ports": [
+    8081
    ],
    "how": [
     "observed"
@@ -1175,16 +1209,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-kubelite.service",
-   "ports": [
-    10250
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.102/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
@@ -1225,29 +1249,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/podman-root/root/litellm",
+   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
    "ports": [
-    4000
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
-   "ports": [
-    10250
+    30808
    ],
    "how": [
     "observed"
@@ -1274,10 +1278,10 @@
    ]
   },
   {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.98/docker/root/cadvisor",
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    8081
+    3100
    ],
    "how": [
     "observed"
@@ -1285,7 +1289,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/docker/root/cadvisor",
+   "dst": "192.168.1.98/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1305,7 +1309,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1318,16 +1322,6 @@
    "dst": "ext/192.168.1.77:9100",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -7328,25 +7322,6 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
-  "192.168.1.91/unit/fwupd.service": {
-   "id": "192.168.1.91/unit/fwupd.service",
-   "host": "192.168.1.91",
-   "hosts": [
-    "192.168.1.91"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
-   "classified_by": "rules"
-  },
   "192.168.1.91/unit/getty@tty1.service": {
    "id": "192.168.1.91/unit/getty@tty1.service",
    "host": "192.168.1.91",
@@ -8199,26 +8174,6 @@
    "baseline": true,
    "description": "cron (dir)",
    "classified_by": "rules"
-  },
-  "192.168.1.98/podman-root/root/weekrollup": {
-   "id": "192.168.1.98/podman-root/root/weekrollup",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "weekrollup",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Weekly lab rollup job",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
   },
   "192.168.1.98/podman-root/root/llmredteam": {
    "id": "192.168.1.98/podman-root/root/llmredteam",
@@ -9380,7 +9335,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Weekly lab digest and agent quality check.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "Fri *-*-* 06:55:00 America/Chicago",
    "detail": "/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports",
    "user": "root",
