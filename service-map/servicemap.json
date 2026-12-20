@@ -1,27 +1,43 @@
 {
- "generated_at": "2026-12-19T05:40:26",
- "fingerprint": "f99927949d020d47",
- "change_summary": "-1 (weekrollup); 1 changed",
+ "generated_at": "2026-12-20T05:40:26",
+ "fingerprint": "37e5a5714ffc7c83",
+ "change_summary": "4 changed",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [
-   {
-    "id": "192.168.1.98/podman-root/root/weekrollup",
-    "name": "weekrollup",
-    "host": "192.168.1.98",
-    "kind": "podman-root",
-    "category": "ops"
-   }
-  ],
+  "removed": [],
   "changed": [
    {
-    "id": "192.168.1.98/unit/weekrollup.service",
-    "name": "weekrollup",
+    "id": "192.168.1.98/unit/patchwatch.service",
+    "name": "patchwatch",
     "host": "192.168.1.98",
     "field": "state",
-    "old": "failed",
-    "new": "inactive"
+    "old": "inactive",
+    "new": "failed"
+   },
+   {
+    "id": "192.168.1.98/unit/cvewatch.service",
+    "name": "cvewatch",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "inactive",
+    "new": "failed"
+   },
+   {
+    "id": "192.168.1.98/unit/labwatch.service",
+    "name": "labwatch",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "inactive",
+    "new": "failed"
+   },
+   {
+    "id": "192.168.1.98/unit/secnews.service",
+    "name": "secnews",
+    "host": "192.168.1.98",
+    "field": "state",
+    "old": "inactive",
+    "new": "failed"
    }
   ],
   "hosts": []
@@ -274,7 +290,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-19 04:00:27",
+   "booted": "2026-12-20 04:00:23",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -310,7 +326,7 @@
      "component": "alloy"
     },
     {
-     "port": 37667,
+     "port": 42607,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1079,16 +1095,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/podman-root/root/litellm",
-   "ports": [
-    4000
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
@@ -1112,6 +1118,16 @@
    "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
    "ports": [
     10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.221:9182",
+   "ports": [
+    9182
    ],
    "how": [
     "observed"
@@ -1158,10 +1174,30 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
    ],
    "how": [
     "observed"
@@ -1199,9 +1235,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.221:9182",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
-    9182
+    9100
    ],
    "how": [
     "observed"
@@ -1278,16 +1314,6 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.98/docker/root/cadvisor",
    "ports": [
@@ -1302,16 +1328,6 @@
    "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
    ],
    "how": [
     "observed"
@@ -1585,16 +1601,6 @@
    ],
    "how": [
     "configured"
-   ]
-  },
-  {
-   "src": "192.168.1.99/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
    ]
   },
   {
@@ -6180,25 +6186,6 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
-  "192.168.1.90/unit/fwupd.service": {
-   "id": "192.168.1.90/unit/fwupd.service",
-   "host": "192.168.1.90",
-   "hosts": [
-    "192.168.1.90"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
-   "classified_by": "rules"
-  },
   "192.168.1.90/unit/getty@tty1.service": {
    "id": "192.168.1.90/unit/getty@tty1.service",
    "host": "192.168.1.90",
@@ -8575,7 +8562,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Matches CVEs to lab software.",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "*-*-* 06:30:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -8765,7 +8752,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Generates lab health briefings.",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "*-*-* 06:15:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -8936,7 +8923,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Daily AI patch and image drift planning",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "*-*-* 06:45:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
@@ -9031,7 +9018,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Creates daily cybersecurity news digest.",
-   "state": "inactive",
+   "state": "failed",
    "schedule": "*-*-* 06:00:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/secnews:latest",
    "user": "root",
@@ -14184,20 +14171,6 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "ext/192.168.1.77:10250": {
-   "id": "ext/192.168.1.77:10250",
-   "host": "",
-   "hosts": [],
-   "kind": "external",
-   "name": "192.168.1.77:10250 (reserved, not mapped)",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Reserved unmapped endpoint on rk3",
-   "state": "",
-   "detail": "192.168.1.77:10250",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
   "ext/192.168.1.221:9182": {
    "id": "ext/192.168.1.221:9182",
    "host": "",
@@ -14209,6 +14182,20 @@
    "purpose": "External endpoint for lab operations.",
    "state": "",
    "detail": "192.168.1.221:9182",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "ext/192.168.1.77:10250": {
+   "id": "ext/192.168.1.77:10250",
+   "host": "",
+   "hosts": [],
+   "kind": "external",
+   "name": "192.168.1.77:10250 (reserved, not mapped)",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Reserved unmapped endpoint on rk3",
+   "state": "",
+   "detail": "192.168.1.77:10250",
    "baseline": false,
    "classified_by": "llm-cache"
   },
