@@ -1,43 +1,27 @@
 {
- "generated_at": "2026-12-20T05:40:26",
- "fingerprint": "37e5a5714ffc7c83",
- "change_summary": "4 changed",
+ "generated_at": "2026-12-21T05:40:26",
+ "fingerprint": "6433fb33d4f948c7",
+ "change_summary": "-1 (llmredteam); 1 changed",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [],
+  "removed": [
+   {
+    "id": "192.168.1.98/podman-root/root/llmredteam",
+    "name": "llmredteam",
+    "host": "192.168.1.98",
+    "kind": "podman-root",
+    "category": "ai-agent"
+   }
+  ],
   "changed": [
    {
-    "id": "192.168.1.98/unit/patchwatch.service",
-    "name": "patchwatch",
+    "id": "192.168.1.98/unit/llmredteam.service",
+    "name": "llmredteam",
     "host": "192.168.1.98",
     "field": "state",
-    "old": "inactive",
-    "new": "failed"
-   },
-   {
-    "id": "192.168.1.98/unit/cvewatch.service",
-    "name": "cvewatch",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "inactive",
-    "new": "failed"
-   },
-   {
-    "id": "192.168.1.98/unit/labwatch.service",
-    "name": "labwatch",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "inactive",
-    "new": "failed"
-   },
-   {
-    "id": "192.168.1.98/unit/secnews.service",
-    "name": "secnews",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "inactive",
-    "new": "failed"
+    "old": "failed",
+    "new": "inactive"
    }
   ],
   "hosts": []
@@ -290,7 +274,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-20 04:00:23",
+   "booted": "2026-12-21 04:00:24",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -326,7 +310,7 @@
      "component": "alloy"
     },
     {
-     "port": 42607,
+     "port": 43337,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -605,7 +589,7 @@
      "component": "alloy"
     }
    ],
-   "role": ""
+   "role": "Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents"
   },
   "192.168.1.99": {
    "ip": "192.168.1.99",
@@ -1014,20 +998,20 @@
  ],
  "edges": [
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.75/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.75/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
+   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1174,30 +1158,10 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
     8081
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.100/podman-root/root/litellm",
-   "ports": [
-    4000
    ],
    "how": [
     "observed"
@@ -1235,16 +1199,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.102/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
@@ -1264,6 +1218,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/docker/root/cadvisor",
    "ports": [
@@ -1275,7 +1239,27 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.90/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1604,6 +1588,16 @@
    ]
   },
   {
+   "src": "192.168.1.100/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.100/unit/ai-sim-traffic.service",
    "dst": "192.168.1.102/unit/ai-sim.service",
    "ports": [
@@ -1612,16 +1606,6 @@
    ],
    "how": [
     "configured",
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.100/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki",
-   "ports": [
-    3100
-   ],
-   "how": [
     "observed"
    ]
   },
@@ -8162,26 +8146,6 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
-  "192.168.1.98/podman-root/root/llmredteam": {
-   "id": "192.168.1.98/podman-root/root/llmredteam",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "podman-root",
-   "name": "llmredteam",
-   "category": "ai-agent",
-   "ai": true,
-   "purpose": "LLM red-team agent for lab AI testing",
-   "state": "running",
-   "ports": [],
-   "image": "localhost/labagents:latest",
-   "detail": "localhost/labagents:latest",
-   "user": "root",
-   "group": "",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
   "192.168.1.98/docker/root/loki-proxy": {
    "id": "192.168.1.98/docker/root/loki-proxy",
    "host": "192.168.1.98",
@@ -8790,7 +8754,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Weekly LLM guardrail evaluation agent.",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "Sun *-*-* 06:50:00 America/Chicago",
    "detail": "/usr/bin/podman run localhost/labagents:latest",
    "user": "root",
