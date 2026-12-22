@@ -1,11 +1,19 @@
 # Lab service map
 
-Generated **2026-12-21 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-22 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➖ `llmredteam` (root podman on hv-rocky-linux-1)
-- `llmredteam` on hv-rocky-linux-1: state failed → inactive
+- `litellm` on hv-rocky-linux-3: image ghcr.io/berriai/litellm:v1.108.11 → ghcr.io/berriai/litellm:v1.114.2
+- `patchwatch` on hv-rocky-linux-1: state failed → inactive
+- `cvewatch` on hv-rocky-linux-1: state failed → inactive
+- `secnews` on hv-rocky-linux-1: state failed → inactive
+- `labwatch` on hv-rocky-linux-1: state failed → inactive
+- host hv-rocky-linux-1: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
+- host hv-rocky-linux-2: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
+- host hv-rocky-linux-3: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
+- host hv-rocky-linux-4: kernel 5.14.0-741.29.1.el9_9.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
+- host hv-rocky-linux-5: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
 
 ## AI agents & dependencies
 
@@ -18,7 +26,7 @@ flowchart LR
     n8dc796a2["cvewatch<br/><small>timer</small>"]
     nd6fb9104["labwatch<br/><small>timer</small>"]
     n8203cbf4["llmredteam<br/><small>timer</small>"]
-    n941b31c1["loki<br/><small>docker</small>"]
+    n9ae88b9a["loki-proxy<br/><small>docker</small>"]
     nce8753db["patchwatch<br/><small>timer</small>"]
     n02586a2d["prometheus<br/><small>docker</small>"]
     n6d57d599["secnews<br/><small>timer</small>"]
@@ -46,32 +54,32 @@ flowchart LR
     n3a63784e["vampi-mcp<br/><small>root podman</small>"]
   end
   subgraph n27d5482e["outside the map"]
-    nda547473["LM Studio (qwen3.8-27b, RTX 5090)<br/><small>external</small>"]
+    nda547473["LM Studio (qwen4-35b-a3b, RTX 5090)<br/><small>external</small>"]
   end
   n02586a2d -->|4000| nabdfa33b
   n8dc796a2 -.->|4000| nabdfa33b
-  n8dc796a2 -.->|3100| n941b31c1
+  n8dc796a2 -.->|3100| n9ae88b9a
   n8dc796a2 -.->|9090| n02586a2d
   n8dc796a2 -.->|9093| n8f651301
   nd6fb9104 -.->|4000| nabdfa33b
-  nd6fb9104 -.->|3100| n941b31c1
+  nd6fb9104 -.->|3100| n9ae88b9a
   nd6fb9104 -.->|9090| n02586a2d
   nd6fb9104 -.->|9093| n8f651301
   n8203cbf4 -.->|4000| nabdfa33b
-  n8203cbf4 -.->|3100| n941b31c1
+  n8203cbf4 -.->|3100| n9ae88b9a
   n8203cbf4 -.->|9090| n02586a2d
   n8203cbf4 -.->|9093| n8f651301
   nce8753db -.->|4000| nabdfa33b
-  nce8753db -.->|3100| n941b31c1
+  nce8753db -.->|3100| n9ae88b9a
   nce8753db -.->|9090| n02586a2d
   nce8753db -.->|9093| n8f651301
   n6d57d599 -.->|4000| nabdfa33b
   n6a5837e4 -.->|4000| nabdfa33b
-  n6a5837e4 -.->|3100| n941b31c1
+  n6a5837e4 -.->|3100| n9ae88b9a
   n6a5837e4 -.->|9090| n02586a2d
   n6a5837e4 -.->|9093| n8f651301
   n4542db86 -.->|4000| nabdfa33b
-  n4542db86 -.->|3100| n941b31c1
+  n4542db86 -.->|3100| n9ae88b9a
   n4542db86 -.->|9090| n02586a2d
   n4542db86 -.->|9093| n8f651301
   nd88ecde4 -->|8011,8012| nfaf72a42
@@ -109,19 +117,19 @@ flowchart LR
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
 | patchwatch | hv-rocky-linux-1 | timer | AI agents | Daily AI patch and image drift planning | *-*-* 06:45:00 America/Chicago |
-| secnews | hv-rocky-linux-1 | timer | AI agents | Creates daily cybersecurity news digest. | *-*-* 06:00:00 America/Chicago |
+| secnews | hv-rocky-linux-1 | timer | AI agents | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | *-*-* 06:00:00 America/Chicago |
 | servicemap | hv-rocky-linux-1 | timer | AI agents | Daily SSH inventory and LLM labeling for lab service map | *-*-* 05:40:00 America/Chicago |
 | weekrollup | hv-rocky-linux-1 | timer | AI agents | Weekly lab digest and agent quality check. | Fri *-*-* 06:55:00 America/Chicago |
 | ai-sim-traffic | hv-rocky-linux-3 | systemd | AI agents | AI traffic simulator client for .102 LLM server. |  |
 | mcp-heartbeat | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP heartbeat client to .102 crapi-mcp. |  |
 | mcp-sweep | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP read sweep client to .102 crapi-mcp. |  |
 | ai-sim | hv-rocky-linux-5 | systemd | AI agents | AI traffic simulator for sensor discovery |  |
-| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway for AI model routing | 4000->4000/tcp |
+| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway on infrastructure host proxying lab LLM requests | 4000->4000/tcp |
 | searxng | hv-rocky-linux-3 | root podman | AI platform | Web search backend for AI agents | 8088->8080/tcp |
 | chromadb | hv-rocky-linux-4 | docker | AI platform | Chroma vector database for AI |  |
 | crapi-mcp | hv-rocky-linux-5 | systemd | AI platform | crAPI MCP server exposing lab API tools |  |
 | vampi-mcp | hv-rocky-linux-5 | root podman | AI platform | VAmPI MCP server for AI tool access | 5000->5000/tcp |
-| LM Studio (qwen3.8-27b, RTX 5090) |  | external | AI platform | Local LLM model server for lab AI work |  |
+| LM Studio (qwen4-35b-a3b, RTX 5090) |  | external | AI platform | Local model server on RTX 5090 GPU box serving qwen4-35b-a3b |  |
 | servicemap-web | hv-rocky-linux-1 | systemd | Observability | Web server for LLM-labeled lab service map reports |  |
 | litellm-backup | hv-rocky-linux-3 | timer | Ops & CI | Nightly backup of LiteLLM database and config | *-*-* 02:30:00 |
 | litellm-db | hv-rocky-linux-3 | root podman | Platform & data | PostgreSQL database for LiteLLM gateway |  |
@@ -218,11 +226,11 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | failed | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
-| labwatch | timer | AI agents (AI) | Generates lab health briefings. | failed | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
+| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | inactive | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
+| labwatch | timer | AI agents (AI) | Generates lab health briefings. | inactive | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | inactive | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
-| patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | failed | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
-| secnews | timer | AI agents (AI) | Creates daily cybersecurity news digest. | failed | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
+| patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
+| secnews | timer | AI agents (AI) | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
 | servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
 | weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | inactive | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
@@ -264,7 +272,7 @@ flowchart LR
 | ai-sim-traffic | systemd | AI agents (AI) | AI traffic simulator client for .102 LLM server. | running |  | `/usr/bin/python3 generate_traffic.py` |
 | mcp-heartbeat | systemd | AI agents (AI) | Long-lived MCP heartbeat client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/mcp_heartbeat.py` |
 | mcp-sweep | systemd | AI agents (AI) | Long-lived MCP read sweep client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/crapi_sweep.py` |
-| litellm | root podman | AI platform (AI) | LiteLLM gateway for AI model routing | running | 4000->4000/tcp | `ghcr.io/berriai/litellm:v1.108.11` |
+| litellm | root podman | AI platform (AI) | LiteLLM gateway on infrastructure host proxying lab LLM requests | running | 4000->4000/tcp | `ghcr.io/berriai/litellm:v1.114.2` |
 | searxng | root podman | AI platform (AI) | Web search backend for AI agents | running | 8088->8080/tcp | `docker.io/searxng/searxng:latest` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
@@ -329,4 +337,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 6433fb33d4f948c7 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 5dae847ec8060e0b · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
