@@ -1,19 +1,14 @@
 # Lab service map
 
-Generated **2026-12-22 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-22 14:34** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- `litellm` on hv-rocky-linux-3: image ghcr.io/berriai/litellm:v1.108.11 → ghcr.io/berriai/litellm:v1.114.2
-- `patchwatch` on hv-rocky-linux-1: state failed → inactive
-- `cvewatch` on hv-rocky-linux-1: state failed → inactive
-- `secnews` on hv-rocky-linux-1: state failed → inactive
-- `labwatch` on hv-rocky-linux-1: state failed → inactive
-- host hv-rocky-linux-1: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
-- host hv-rocky-linux-2: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
-- host hv-rocky-linux-3: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
-- host hv-rocky-linux-4: kernel 5.14.0-741.29.1.el9_9.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
-- host hv-rocky-linux-5: kernel 5.14.0-687.66.1.el9_8.x86_64 → 5.14.0-741.37.1.el9_9.x86_64
+- ➕ `kong-5.0.1-old` (root podman on hv-rocky-linux-3)
+- ➕ `kong-dbmode` (root podman on hv-rocky-linux-3)
+- ➕ `run_learning_burst.sh` (process on hv-rocky-linux-1)
+- `kong` on hv-rocky-linux-3: image localhost/kong-noname:3.9.4-5.0.1-src5 → localhost/kong-noname:3.9.4-5.0.3-src1
+- `cvewatch` on hv-rocky-linux-1: state inactive → failed
 
 ## AI agents & dependencies
 
@@ -29,6 +24,7 @@ flowchart LR
     n9ae88b9a["loki-proxy<br/><small>docker</small>"]
     nce8753db["patchwatch<br/><small>timer</small>"]
     n02586a2d["prometheus<br/><small>docker</small>"]
+    nb1844e45["run_learning_burst.sh<br/><small>process</small>"]
     n6d57d599["secnews<br/><small>timer</small>"]
     n6a5837e4["servicemap<br/><small>timer</small>"]
     na22c2867["servicemap-web<br/><small>systemd</small>"]
@@ -100,9 +96,9 @@ flowchart LR
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
 | ubuntu-3 `192.168.1.93` | unreachable | | | | | |
-| **hv-rocky-linux-1** `192.168.1.98` | Observability hub with Prometheus, Grafana, Loki, VulnNotes, agents | 6 | 8 | 8 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, containerd, docker |
+| **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, lab AI agents | 6 | 8 | 8 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 run_learning_burst.sh ×3, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and Postgres | 4 | 0 | 3 | 0 | alloy, cadvisor, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
-| **hv-rocky-linux-3** `192.168.1.100` | Kong gateway and Jenkins CI; LiteLLM, SearXNG, cloudflared | 10 | 1 | 11 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, kong-pre-adminlock, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
+| **hv-rocky-linux-3** `192.168.1.100` | Infrastructure gateway: cloudflared, Kong, Jenkins, LiteLLM, searxng, AI traffic generator | 10 | 1 | 13 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, kong-5.0.1-old, kong-dbmode, kong-pre-adminlock, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
 | **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
 | **hv-rocky-linux-5** `192.168.1.102` | Noname sensor, MCP servers, AI simulator | 6 | 1 | 1 | 0 | 🤖 ai-sim, 🤖 crapi-mcp, 🤖 vampi-mcp, alloy, node_exporter, prometheus-podman-exporter, noname-sensor, sensor_updater.sh |
 | hv-rocky-linux-6 `192.168.1.103` | unreachable | | | | | |
@@ -117,6 +113,7 @@ flowchart LR
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
 | patchwatch | hv-rocky-linux-1 | timer | AI agents | Daily AI patch and image drift planning | *-*-* 06:45:00 America/Chicago |
+| run_learning_burst.sh | hv-rocky-linux-1 | process | AI agents | Long-running script generating crAPI traffic bursts for AI learning simulation |  |
 | secnews | hv-rocky-linux-1 | timer | AI agents | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | *-*-* 06:00:00 America/Chicago |
 | servicemap | hv-rocky-linux-1 | timer | AI agents | Daily SSH inventory and LLM labeling for lab service map | *-*-* 05:40:00 America/Chicago |
 | weekrollup | hv-rocky-linux-1 | timer | AI agents | Weekly lab digest and agent quality check. | Fri *-*-* 06:55:00 America/Chicago |
@@ -222,11 +219,12 @@ flowchart LR
 
 </details>
 
-<details><summary><b>hv-rocky-linux-1</b> (192.168.1.98): 22 components</summary>
+<details><summary><b>hv-rocky-linux-1</b> (192.168.1.98): 23 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | inactive | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
+| run_learning_burst.sh | process | AI agents (AI) | Long-running script generating crAPI traffic bursts for AI learning simulation | running |  | `~/crapi-traffic/run_learning_burst.sh` |
+| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | failed | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | labwatch | timer | AI agents (AI) | Generates lab health briefings. | inactive | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | inactive | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
@@ -265,7 +263,7 @@ flowchart LR
 
 </details>
 
-<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 22 components</summary>
+<details><summary><b>hv-rocky-linux-3</b> (192.168.1.100): 24 components</summary>
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
@@ -278,7 +276,9 @@ flowchart LR
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | prometheus-podman-exporter | systemd | Observability | Exports Podman container metrics for Prometheus | running |  | `/usr/bin/prometheus-podman-exporter $PODMAN_EXPORTER_OPTS` |
-| kong | root podman | Network & ingress | Current Kong API gateway instance | running | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong | root podman | Network & ingress | Main Kong API gateway with Noname plugin, port 80 | running | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
+| kong-5.0.1-old | root podman | Network & ingress | Older Kong 5.0.1 build with Noname plugin, gateway on port 80 | exited | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong-dbmode | root podman | Network & ingress | Kong gateway in DB-backed mode, Noname plugin, port 80 | exited | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
 | kong-pre-adminlock | root podman | Network & ingress | Kong gateway with Noname plugin, serving proxy and admin API traffic | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | kong-pre-realip | root podman | Network & ingress | Kong API gateway for Noname sensor traffic | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | cloudflared | systemd | Network & ingress | Exposes lab services through Cloudflare tunnel | running |  | `/usr/bin/cloudflared tunnel` |
@@ -337,4 +337,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 5dae847ec8060e0b · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 1eb856c8b748e39d · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
