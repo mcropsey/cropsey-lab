@@ -1,14 +1,12 @@
 # Lab service map
 
-Generated **2026-12-22 14:34** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-23 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `kong-5.0.1-old` (root podman on hv-rocky-linux-3)
-- ➕ `kong-dbmode` (root podman on hv-rocky-linux-3)
-- ➕ `run_learning_burst.sh` (process on hv-rocky-linux-1)
-- `kong` on hv-rocky-linux-3: image localhost/kong-noname:3.9.4-5.0.1-src5 → localhost/kong-noname:3.9.4-5.0.3-src1
-- `cvewatch` on hv-rocky-linux-1: state inactive → failed
+- ➕ `monthly-full-update` (timer on hv-rocky-linux-1)
+- ➖ `run_learning_burst.sh` (process on hv-rocky-linux-1)
+- `cvewatch` on hv-rocky-linux-1: state failed → inactive
 
 ## AI agents & dependencies
 
@@ -21,10 +19,9 @@ flowchart LR
     n8dc796a2["cvewatch<br/><small>timer</small>"]
     nd6fb9104["labwatch<br/><small>timer</small>"]
     n8203cbf4["llmredteam<br/><small>timer</small>"]
-    n9ae88b9a["loki-proxy<br/><small>docker</small>"]
+    n941b31c1["loki<br/><small>docker</small>"]
     nce8753db["patchwatch<br/><small>timer</small>"]
     n02586a2d["prometheus<br/><small>docker</small>"]
-    nb1844e45["run_learning_burst.sh<br/><small>process</small>"]
     n6d57d599["secnews<br/><small>timer</small>"]
     n6a5837e4["servicemap<br/><small>timer</small>"]
     na22c2867["servicemap-web<br/><small>systemd</small>"]
@@ -54,28 +51,28 @@ flowchart LR
   end
   n02586a2d -->|4000| nabdfa33b
   n8dc796a2 -.->|4000| nabdfa33b
-  n8dc796a2 -.->|3100| n9ae88b9a
+  n8dc796a2 -.->|3100| n941b31c1
   n8dc796a2 -.->|9090| n02586a2d
   n8dc796a2 -.->|9093| n8f651301
   nd6fb9104 -.->|4000| nabdfa33b
-  nd6fb9104 -.->|3100| n9ae88b9a
+  nd6fb9104 -.->|3100| n941b31c1
   nd6fb9104 -.->|9090| n02586a2d
   nd6fb9104 -.->|9093| n8f651301
   n8203cbf4 -.->|4000| nabdfa33b
-  n8203cbf4 -.->|3100| n9ae88b9a
+  n8203cbf4 -.->|3100| n941b31c1
   n8203cbf4 -.->|9090| n02586a2d
   n8203cbf4 -.->|9093| n8f651301
   nce8753db -.->|4000| nabdfa33b
-  nce8753db -.->|3100| n9ae88b9a
+  nce8753db -.->|3100| n941b31c1
   nce8753db -.->|9090| n02586a2d
   nce8753db -.->|9093| n8f651301
   n6d57d599 -.->|4000| nabdfa33b
   n6a5837e4 -.->|4000| nabdfa33b
-  n6a5837e4 -.->|3100| n9ae88b9a
+  n6a5837e4 -.->|3100| n941b31c1
   n6a5837e4 -.->|9090| n02586a2d
   n6a5837e4 -.->|9093| n8f651301
   n4542db86 -.->|4000| nabdfa33b
-  n4542db86 -.->|3100| n9ae88b9a
+  n4542db86 -.->|3100| n941b31c1
   n4542db86 -.->|9090| n02586a2d
   n4542db86 -.->|9093| n8f651301
   nd88ecde4 -->|8011,8012| nfaf72a42
@@ -96,7 +93,7 @@ flowchart LR
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
 | ubuntu-3 `192.168.1.93` | unreachable | | | | | |
-| **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, lab AI agents | 6 | 8 | 8 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 run_learning_burst.sh ×3, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, containerd, docker |
+| **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, AI agents | 6 | 9 | 8 | 0 | 🤖 cvewatch, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, monthly-full-update, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and Postgres | 4 | 0 | 3 | 0 | alloy, cadvisor, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
 | **hv-rocky-linux-3** `192.168.1.100` | Infrastructure gateway: cloudflared, Kong, Jenkins, LiteLLM, searxng, AI traffic generator | 10 | 1 | 13 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, cloudflared, kong, kong-5.0.1-old, kong-dbmode, kong-pre-adminlock, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
 | **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
@@ -113,7 +110,6 @@ flowchart LR
 | labwatch | hv-rocky-linux-1 | timer | AI agents | Generates lab health briefings. | *-*-* 06:15:00 America/Chicago |
 | llmredteam | hv-rocky-linux-1 | timer | AI agents | Weekly LLM guardrail evaluation agent. | Sun *-*-* 06:50:00 America/Chicago |
 | patchwatch | hv-rocky-linux-1 | timer | AI agents | Daily AI patch and image drift planning | *-*-* 06:45:00 America/Chicago |
-| run_learning_burst.sh | hv-rocky-linux-1 | process | AI agents | Long-running script generating crAPI traffic bursts for AI learning simulation |  |
 | secnews | hv-rocky-linux-1 | timer | AI agents | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | *-*-* 06:00:00 America/Chicago |
 | servicemap | hv-rocky-linux-1 | timer | AI agents | Daily SSH inventory and LLM labeling for lab service map | *-*-* 05:40:00 America/Chicago |
 | weekrollup | hv-rocky-linux-1 | timer | AI agents | Weekly lab digest and agent quality check. | Fri *-*-* 06:55:00 America/Chicago |
@@ -223,8 +219,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| run_learning_burst.sh | process | AI agents (AI) | Long-running script generating crAPI traffic bursts for AI learning simulation | running |  | `~/crapi-traffic/run_learning_burst.sh` |
-| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | failed | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
+| cvewatch | timer | AI agents (AI) | Matches CVEs to lab software. | inactive | *-*-* 06:30:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | labwatch | timer | AI agents (AI) | Generates lab health briefings. | inactive | *-*-* 06:15:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | inactive | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
@@ -244,6 +239,7 @@ flowchart LR
 | vnotes | docker | API security | Vulnerability notes web interface. | exited |  | `vnotes:latest` |
 | vulnnotes | docker | API security | Vulnerability notes API. | exited |  | `vulnnotes:latest` |
 | labinventory | timer | Ops & CI | Collects lab software inventory over SSH. | inactive | *-*-* 05:30:00 America/Chicago | `/usr/bin/python3 /opt/labagents/app/labinventory.py` |
+| monthly-full-update | timer | Ops & CI | Monthly timer running full dnf update and reboot on Rocky hosts | inactive | Sat *-*-01..07 02:00:00 | `/usr/local/sbin/monthly-full-update` |
 | containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
 | docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 
@@ -337,4 +333,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 1eb856c8b748e39d · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 33aea3fdcef81d3d · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
