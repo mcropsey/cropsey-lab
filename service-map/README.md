@@ -1,14 +1,10 @@
 # Lab service map
 
-Generated **2026-12-24 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-24 17:14** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- host hv-rocky-linux-1: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
-- host hv-rocky-linux-2: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
-- host hv-rocky-linux-3: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
-- host hv-rocky-linux-4: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
-- host hv-rocky-linux-5: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
+No changes.
 
 ## AI agents & dependencies
 
@@ -77,9 +73,9 @@ flowchart LR
   n4542db86 -.->|3100| n9ae88b9a
   n4542db86 -.->|9090| n02586a2d
   n4542db86 -.->|9093| n8f651301
+  n0fbefd3e -->|8009| n0286a0d8
   nd88ecde4 -->|8011,8012| nfaf72a42
   nabdfa33b -.->|1234| nda547473
-  n0fbefd3e -.->|8009| n0286a0d8
   nd00a940a -.->|8009| n0286a0d8
   n0286a0d8 -.->|8888| na7b42971
 ```
@@ -119,11 +115,11 @@ flowchart LR
 | mcp-heartbeat | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP heartbeat client to .102 crapi-mcp. |  |
 | mcp-sweep | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP read sweep client to .102 crapi-mcp. |  |
 | ai-sim | hv-rocky-linux-5 | systemd | AI agents | AI traffic simulator for sensor discovery |  |
-| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway on infrastructure host proxying lab LLM requests | 4000->4000/tcp |
-| searxng | hv-rocky-linux-3 | root podman | AI platform | Web search backend for AI agents | 8088->8080/tcp |
+| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway on infrastructure host proxying lab LLM requests | 0.0.0.0:4000->4000/tcp |
+| searxng | hv-rocky-linux-3 | root podman | AI platform | Web search backend for AI agents | 0.0.0.0:8088->8080/tcp |
 | chromadb | hv-rocky-linux-4 | docker | AI platform | Chroma vector database for AI |  |
 | crapi-mcp | hv-rocky-linux-5 | systemd | AI platform | crAPI MCP server exposing lab API tools |  |
-| vampi-mcp | hv-rocky-linux-5 | root podman | AI platform | VAmPI MCP server for AI tool access | 5000->5000/tcp |
+| vampi-mcp | hv-rocky-linux-5 | root podman | AI platform | VAmPI MCP server for AI tool access | 0.0.0.0:5000->5000/tcp |
 | LM Studio (qwen4-35b-a3b, RTX 5090) |  | external | AI platform | Local model server on RTX 5090 GPU box serving qwen4-35b-a3b |  |
 | servicemap-web | hv-rocky-linux-1 | systemd | Observability | Web server for LLM-labeled lab service map reports |  |
 | litellm-backup | hv-rocky-linux-3 | timer | Ops & CI | Nightly backup of LiteLLM database and config | *-*-* 02:30:00 |
@@ -226,11 +222,11 @@ flowchart LR
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | inactive | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | secnews | timer | AI agents (AI) | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
-| servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
+| servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | inactive | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
 | weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | inactive | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
-| grafana | docker | Observability | Dashboards for lab metrics and logs. | running |  | `grafana/grafana:13.2.2` |
+| grafana | docker | Observability | Grafana dashboards for the lab's Prometheus/Loki monitoring stack | running |  | `grafana/grafana:13.2.9` |
 | loki | docker | Observability | Collects and stores lab logs. | running |  | `grafana/loki:3.7.8` |
 | loki-proxy | docker | Observability | Nginx reverse proxy for Loki logs on observability hub. | running |  | `nginx:1.28.0-alpine` |
 | prometheus | docker | Observability | Collects and stores lab metrics. | running |  | `prom/prometheus:v3.14.0` |
@@ -268,17 +264,17 @@ flowchart LR
 | ai-sim-traffic | systemd | AI agents (AI) | AI traffic simulator client for .102 LLM server. | running |  | `/usr/bin/python3 generate_traffic.py` |
 | mcp-heartbeat | systemd | AI agents (AI) | Long-lived MCP heartbeat client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/mcp_heartbeat.py` |
 | mcp-sweep | systemd | AI agents (AI) | Long-lived MCP read sweep client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/crapi_sweep.py` |
-| litellm | root podman | AI platform (AI) | LiteLLM gateway on infrastructure host proxying lab LLM requests | running | 4000->4000/tcp | `ghcr.io/berriai/litellm:v1.114.2` |
-| searxng | root podman | AI platform (AI) | Web search backend for AI agents | running | 8088->8080/tcp | `docker.io/searxng/searxng:latest` |
+| litellm | root podman | AI platform (AI) | LiteLLM gateway on infrastructure host proxying lab LLM requests | running | 0.0.0.0:4000->4000/tcp | `ghcr.io/berriai/litellm:v1.114.2` |
+| searxng | root podman | AI platform (AI) | Web search backend for AI agents | running | 0.0.0.0:8088->8080/tcp | `docker.io/searxng/searxng:latest` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | prometheus-podman-exporter | systemd | Observability | Exports Podman container metrics for Prometheus | running |  | `/usr/bin/prometheus-podman-exporter $PODMAN_EXPORTER_OPTS` |
-| kong | root podman | Network & ingress | Main Kong API gateway with Noname plugin, port 80 | running | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
-| kong-5.0.1-old | root podman | Network & ingress | Older Kong 5.0.1 build with Noname plugin, gateway on port 80 | exited | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
-| kong-dbmode | root podman | Network & ingress | Kong gateway in DB-backed mode, Noname plugin, port 80 | exited | 80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
-| kong-pre-adminlock | root podman | Network & ingress | Kong gateway with Noname plugin, serving proxy and admin API traffic | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
-| kong-pre-realip | root podman | Network & ingress | Kong API gateway for Noname sensor traffic | exited | 80->8000/tcp, 8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong | root podman | Network & ingress | Main Kong API gateway with Noname plugin, port 80 | running | 0.0.0.0:80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
+| kong-5.0.1-old | root podman | Network & ingress | Older Kong 5.0.1 build with Noname plugin, gateway on port 80 | exited | 0.0.0.0:80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong-dbmode | root podman | Network & ingress | Kong gateway in DB-backed mode, Noname plugin, port 80 | exited | 0.0.0.0:80->8000/tcp | `localhost/kong-noname:3.9.4-5.0.3-src1` |
+| kong-pre-adminlock | root podman | Network & ingress | Kong gateway with Noname plugin, serving proxy and admin API traffic | exited | 0.0.0.0:80->8000/tcp, 0.0.0.0:8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
+| kong-pre-realip | root podman | Network & ingress | Kong API gateway for Noname sensor traffic | exited | 0.0.0.0:80->8000/tcp, 0.0.0.0:8001->8001/tcp | `localhost/kong-noname:3.9.4-5.0.1-src5` |
 | cloudflared | systemd | Network & ingress | Exposes lab services through Cloudflare tunnel | running |  | `/usr/bin/cloudflared tunnel` |
 | jenkins | docker | Ops & CI | Jenkins CI server for lab builds | running | 0.0.0.0:50000->50000/tcp, 0.0.0.0:8080->8080/tcp, [::]:50000->50000/tcp | `myjenkins-noname:2.580.3-jdk21` |
 | jenkins-2.568.3-old | docker | Ops & CI | Old Jenkins CI image for rollback | exited |  | `myjenkins-noname:2.568.3-jdk21` |
@@ -324,7 +320,7 @@ flowchart LR
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
 | ai-sim | systemd | AI agents (AI) | AI traffic simulator for sensor discovery | running |  | `/opt/ai-sim/.venv/bin/python /opt/ai-sim/ai_sim_server.py` |
-| vampi-mcp | root podman | AI platform (AI) | VAmPI MCP server for AI tool access | exited | 5000->5000/tcp | `localhost/vampi-mcp:latest` |
+| vampi-mcp | root podman | AI platform (AI) | VAmPI MCP server for AI tool access | exited | 0.0.0.0:5000->5000/tcp | `localhost/vampi-mcp:latest` |
 | crapi-mcp | systemd | AI platform (AI) | crAPI MCP server exposing lab API tools | running |  | `/opt/crapi-mcp/.venv/bin/python /opt/crapi-mcp/server.py` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
@@ -335,4 +331,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint e47fb56483453f16 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint f2c4bceb952af19e · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>

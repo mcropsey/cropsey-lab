@@ -1,54 +1,13 @@
 {
- "generated_at": "2026-12-24T05:40:12",
- "fingerprint": "e47fb56483453f16",
- "change_summary": "5 host changes",
+ "generated_at": "2026-12-24T17:14:33",
+ "fingerprint": "f2c4bceb952af19e",
+ "change_summary": "no component changes",
  "changes": {
   "first_run": false,
   "added": [],
   "removed": [],
   "changed": [],
-  "hosts": [
-   {
-    "ip": "192.168.1.98",
-    "name": "hv-rocky-linux-1",
-    "kernel": [
-     "5.14.0-741.37.1.el9_9.x86_64",
-     "5.14.0-741.38.1.el9_9.x86_64"
-    ]
-   },
-   {
-    "ip": "192.168.1.99",
-    "name": "hv-rocky-linux-2",
-    "kernel": [
-     "5.14.0-741.37.1.el9_9.x86_64",
-     "5.14.0-741.38.1.el9_9.x86_64"
-    ]
-   },
-   {
-    "ip": "192.168.1.100",
-    "name": "hv-rocky-linux-3",
-    "kernel": [
-     "5.14.0-741.37.1.el9_9.x86_64",
-     "5.14.0-741.38.1.el9_9.x86_64"
-    ]
-   },
-   {
-    "ip": "192.168.1.101",
-    "name": "hv-rocky-linux-4",
-    "kernel": [
-     "5.14.0-741.37.1.el9_9.x86_64",
-     "5.14.0-741.38.1.el9_9.x86_64"
-    ]
-   },
-   {
-    "ip": "192.168.1.102",
-    "name": "hv-rocky-linux-5",
-    "kernel": [
-     "5.14.0-741.37.1.el9_9.x86_64",
-     "5.14.0-741.38.1.el9_9.x86_64"
-    ]
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -56,7 +15,7 @@
    "name": "rk1",
    "os": "Ubuntu 24.04.4 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-16 13:33:51",
+   "booted": "2026-12-24 06:48:31",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -69,7 +28,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.53%lo",
+     "addr": "127.0.0.54",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -164,13 +123,13 @@
      "component": "snap.microk8s.daemon-cluster-agent"
     },
     {
-     "port": 33967,
+     "port": 40369,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "snap.microk8s.daemon-containerd"
     },
     {
-     "port": 41971,
+     "port": 40489,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -183,7 +142,7 @@
    "name": "rk2",
    "os": "Ubuntu 24.04.4 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-21 09:33:45",
+   "booted": "2026-12-24 06:50:24",
    "cpus": 4,
    "mem_gb": 7.8,
    "error": "",
@@ -196,7 +155,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.54",
+     "addr": "127.0.0.53%lo",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -285,7 +244,7 @@
      "component": "snap.microk8s.daemon-cluster-agent"
     },
     {
-     "port": 35539,
+     "port": 41331,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "snap.microk8s.daemon-containerd"
@@ -396,7 +355,7 @@
    "name": "ubuntu-1",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-155-generic",
-   "booted": "2026-12-12 00:32:25",
+   "booted": "2026-12-24 06:46:46",
    "cpus": 2,
    "mem_gb": 3.8,
    "error": "",
@@ -492,7 +451,7 @@
      "component": "alloy"
     },
     {
-     "port": 39101,
+     "port": 36419,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1032,16 +991,6 @@
    ]
   },
   {
-   "src": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "ports": [
-    19001
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
@@ -1102,16 +1051,6 @@
    ]
   },
   {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
-   "ports": [
-    3100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/podman-root/root/litellm",
    "ports": [
@@ -1133,17 +1072,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
-   "ports": [
-    9882
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "dst": "192.168.1.76/unit/snap.microk8s.daemon-kubelite.service",
    "ports": [
     10250
    ],
@@ -1153,9 +1082,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
+   "dst": "192.168.1.101/unit/prometheus-podman-exporter.service",
    "ports": [
-    9100
+    9882
    ],
    "how": [
     "observed"
@@ -1173,17 +1102,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.77:9100",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.91/docker/root/cadvisor",
+   "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1213,9 +1132,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.91/unit/node_exporter.service",
+   "dst": "192.168.1.98/docker/root/cadvisor",
    "ports": [
-    9100
+    8081
    ],
    "how": [
     "observed"
@@ -1223,9 +1142,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.98/docker/root/cadvisor",
+   "dst": "ext/192.168.1.77:9100",
    "ports": [
-    8081
+    9100
    ],
    "how": [
     "observed"
@@ -1253,16 +1172,6 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.76/unit/snap.microk8s.daemon-kubelite.service",
-   "ports": [
-    10250
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.98/unit/node_exporter.service",
    "ports": [
     9100
@@ -1283,7 +1192,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.76/unit/node_exporter.service",
+   "dst": "192.168.1.91/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1294,6 +1203,26 @@
   {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.99/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1323,9 +1252,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "ext/192.168.1.221:9182",
+   "dst": "192.168.1.91/docker/root/cadvisor",
    "ports": [
-    9182
+    8081
    ],
    "how": [
     "observed"
@@ -1333,9 +1262,29 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/docker/root/cadvisor",
+   "dst": "192.168.1.76/unit/node_exporter.service",
    "ports": [
-    8081
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "ports": [
+    10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "ext/192.168.1.221:9182",
+   "ports": [
+    9182
    ],
    "how": [
     "observed"
@@ -1602,6 +1551,17 @@
    ]
   },
   {
+   "src": "192.168.1.100/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured",
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.100/unit/ai-sim-traffic.service",
    "dst": "192.168.1.102/unit/ai-sim.service",
    "ports": [
@@ -1628,16 +1588,6 @@
    "dst": "ext/192.168.1.194:1234",
    "ports": [
     1234
-   ],
-   "how": [
-    "configured"
-   ]
-  },
-  {
-   "src": "192.168.1.100/unit/mcp-heartbeat.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
    ],
    "how": [
     "configured"
@@ -3167,6 +3117,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.76/unit/fwupd.service": {
+   "id": "192.168.1.76/unit/fwupd.service",
+   "host": "192.168.1.76",
+   "hosts": [
+    "192.168.1.76"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.76/unit/getty@tty1.service": {
@@ -7326,6 +7295,25 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
+  "192.168.1.91/unit/fwupd.service": {
+   "id": "192.168.1.91/unit/fwupd.service",
+   "host": "192.168.1.91",
+   "hosts": [
+    "192.168.1.91"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
   "192.168.1.91/unit/getty@tty1.service": {
    "id": "192.168.1.91/unit/getty@tty1.service",
    "host": "192.168.1.91",
@@ -8179,6 +8167,26 @@
    "description": "cron (dir)",
    "classified_by": "rules"
   },
+  "192.168.1.98/docker/root/grafana": {
+   "id": "192.168.1.98/docker/root/grafana",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "docker",
+   "name": "grafana",
+   "category": "observability",
+   "ai": false,
+   "purpose": "Grafana dashboards for the lab's Prometheus/Loki monitoring stack",
+   "state": "running",
+   "ports": [],
+   "image": "grafana/grafana:13.2.9",
+   "detail": "grafana/grafana:13.2.9",
+   "user": "root",
+   "group": "monitoring",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
   "192.168.1.98/docker/root/loki-proxy": {
    "id": "192.168.1.98/docker/root/loki-proxy",
    "host": "192.168.1.98",
@@ -8234,26 +8242,6 @@
    "ports": [],
    "image": "prom/prometheus:v3.14.0",
    "detail": "prom/prometheus:v3.14.0",
-   "user": "root",
-   "group": "monitoring",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
-  "192.168.1.98/docker/root/grafana": {
-   "id": "192.168.1.98/docker/root/grafana",
-   "host": "192.168.1.98",
-   "hosts": [
-    "192.168.1.98"
-   ],
-   "kind": "docker",
-   "name": "grafana",
-   "category": "observability",
-   "ai": false,
-   "purpose": "Dashboards for lab metrics and logs.",
-   "state": "running",
-   "ports": [],
-   "image": "grafana/grafana:13.2.2",
-   "detail": "grafana/grafana:13.2.2",
    "user": "root",
    "group": "monitoring",
    "baseline": false,
@@ -9053,7 +9041,7 @@
    "category": "ai-agent",
    "ai": true,
    "purpose": "Daily SSH inventory and LLM labeling for lab service map",
-   "state": "activating",
+   "state": "inactive",
    "schedule": "*-*-* 05:40:00 America/Chicago",
    "detail": "/usr/sbin/runuser mcropsey",
    "user": "root",
@@ -10387,8 +10375,8 @@
    "purpose": "Kong API gateway for Noname sensor traffic",
    "state": "exited",
    "ports": [
-    "80->8000/tcp",
-    "8001->8001/tcp"
+    "0.0.0.0:80->8000/tcp",
+    "0.0.0.0:8001->8001/tcp"
    ],
    "image": "localhost/kong-noname:3.9.4-5.0.1-src5",
    "detail": "localhost/kong-noname:3.9.4-5.0.1-src5",
@@ -10410,8 +10398,8 @@
    "purpose": "Kong gateway with Noname plugin, serving proxy and admin API traffic",
    "state": "exited",
    "ports": [
-    "80->8000/tcp",
-    "8001->8001/tcp"
+    "0.0.0.0:80->8000/tcp",
+    "0.0.0.0:8001->8001/tcp"
    ],
    "image": "localhost/kong-noname:3.9.4-5.0.1-src5",
    "detail": "localhost/kong-noname:3.9.4-5.0.1-src5",
@@ -10433,7 +10421,7 @@
    "purpose": "Older Kong 5.0.1 build with Noname plugin, gateway on port 80",
    "state": "exited",
    "ports": [
-    "80->8000/tcp"
+    "0.0.0.0:80->8000/tcp"
    ],
    "image": "localhost/kong-noname:3.9.4-5.0.1-src5",
    "detail": "localhost/kong-noname:3.9.4-5.0.1-src5",
@@ -10455,7 +10443,7 @@
    "purpose": "Kong gateway in DB-backed mode, Noname plugin, port 80",
    "state": "exited",
    "ports": [
-    "80->8000/tcp"
+    "0.0.0.0:80->8000/tcp"
    ],
    "image": "localhost/kong-noname:3.9.4-5.0.3-src1",
    "detail": "localhost/kong-noname:3.9.4-5.0.3-src1",
@@ -10477,7 +10465,7 @@
    "purpose": "Main Kong API gateway with Noname plugin, port 80",
    "state": "running",
    "ports": [
-    "80->8000/tcp"
+    "0.0.0.0:80->8000/tcp"
    ],
    "image": "localhost/kong-noname:3.9.4-5.0.3-src1",
    "detail": "localhost/kong-noname:3.9.4-5.0.3-src1",
@@ -10499,7 +10487,7 @@
    "purpose": "Web search backend for AI agents",
    "state": "running",
    "ports": [
-    "8088->8080/tcp"
+    "0.0.0.0:8088->8080/tcp"
    ],
    "image": "docker.io/searxng/searxng:latest",
    "detail": "docker.io/searxng/searxng:latest",
@@ -10541,7 +10529,7 @@
    "purpose": "LiteLLM gateway on infrastructure host proxying lab LLM requests",
    "state": "running",
    "ports": [
-    "4000->4000/tcp"
+    "0.0.0.0:4000->4000/tcp"
    ],
    "image": "ghcr.io/berriai/litellm:v1.114.2",
    "detail": "ghcr.io/berriai/litellm:v1.114.2",
@@ -12758,25 +12746,6 @@
    "description": "Daemon for power management",
    "classified_by": "rules"
   },
-  "192.168.1.101/unit/user@0.service": {
-   "id": "192.168.1.101/unit/user@0.service",
-   "host": "192.168.1.101",
-   "hosts": [
-    "192.168.1.101"
-   ],
-   "kind": "systemd",
-   "name": "user@0",
-   "category": "ops",
-   "ai": false,
-   "purpose": "User Manager for UID 0",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/lib/systemd/systemd",
-   "user": "0",
-   "baseline": true,
-   "description": "User Manager for UID 0",
-   "classified_by": "rules"
-  },
   "192.168.1.101/unit/user@1000.service": {
    "id": "192.168.1.101/unit/user@1000.service",
    "host": "192.168.1.101",
@@ -12919,7 +12888,7 @@
    "purpose": "VAmPI MCP server for AI tool access",
    "state": "exited",
    "ports": [
-    "5000->5000/tcp"
+    "0.0.0.0:5000->5000/tcp"
    ],
    "image": "localhost/vampi-mcp:latest",
    "detail": "localhost/vampi-mcp:latest",
@@ -14114,20 +14083,6 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "ext/192.168.1.77:9100": {
-   "id": "ext/192.168.1.77:9100",
-   "host": "",
-   "hosts": [],
-   "kind": "external",
-   "name": "192.168.1.77:9100 (reserved, not mapped)",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Reserved spare Raspberry Pi endpoint, not mapped.",
-   "state": "",
-   "detail": "192.168.1.77:9100",
-   "baseline": false,
-   "classified_by": "llm-cache"
-  },
   "ext/192.168.1.77:10250": {
    "id": "ext/192.168.1.77:10250",
    "host": "",
@@ -14139,6 +14094,20 @@
    "purpose": "Reserved unmapped endpoint on rk3",
    "state": "",
    "detail": "192.168.1.77:10250",
+   "baseline": false,
+   "classified_by": "llm-cache"
+  },
+  "ext/192.168.1.77:9100": {
+   "id": "ext/192.168.1.77:9100",
+   "host": "",
+   "hosts": [],
+   "kind": "external",
+   "name": "192.168.1.77:9100 (reserved, not mapped)",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Reserved spare Raspberry Pi endpoint, not mapped.",
+   "state": "",
+   "detail": "192.168.1.77:9100",
    "baseline": false,
    "classified_by": "llm-cache"
   },
