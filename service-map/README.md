@@ -1,12 +1,14 @@
 # Lab service map
 
-Generated **2026-12-23 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-24 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➕ `monthly-full-update` (timer on hv-rocky-linux-1)
-- ➖ `run_learning_burst.sh` (process on hv-rocky-linux-1)
-- `cvewatch` on hv-rocky-linux-1: state failed → inactive
+- host hv-rocky-linux-1: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
+- host hv-rocky-linux-2: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
+- host hv-rocky-linux-3: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
+- host hv-rocky-linux-4: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
+- host hv-rocky-linux-5: kernel 5.14.0-741.37.1.el9_9.x86_64 → 5.14.0-741.38.1.el9_9.x86_64
 
 ## AI agents & dependencies
 
@@ -19,7 +21,7 @@ flowchart LR
     n8dc796a2["cvewatch<br/><small>timer</small>"]
     nd6fb9104["labwatch<br/><small>timer</small>"]
     n8203cbf4["llmredteam<br/><small>timer</small>"]
-    n941b31c1["loki<br/><small>docker</small>"]
+    n9ae88b9a["loki-proxy<br/><small>docker</small>"]
     nce8753db["patchwatch<br/><small>timer</small>"]
     n02586a2d["prometheus<br/><small>docker</small>"]
     n6d57d599["secnews<br/><small>timer</small>"]
@@ -51,28 +53,28 @@ flowchart LR
   end
   n02586a2d -->|4000| nabdfa33b
   n8dc796a2 -.->|4000| nabdfa33b
-  n8dc796a2 -.->|3100| n941b31c1
+  n8dc796a2 -.->|3100| n9ae88b9a
   n8dc796a2 -.->|9090| n02586a2d
   n8dc796a2 -.->|9093| n8f651301
   nd6fb9104 -.->|4000| nabdfa33b
-  nd6fb9104 -.->|3100| n941b31c1
+  nd6fb9104 -.->|3100| n9ae88b9a
   nd6fb9104 -.->|9090| n02586a2d
   nd6fb9104 -.->|9093| n8f651301
   n8203cbf4 -.->|4000| nabdfa33b
-  n8203cbf4 -.->|3100| n941b31c1
+  n8203cbf4 -.->|3100| n9ae88b9a
   n8203cbf4 -.->|9090| n02586a2d
   n8203cbf4 -.->|9093| n8f651301
   nce8753db -.->|4000| nabdfa33b
-  nce8753db -.->|3100| n941b31c1
+  nce8753db -.->|3100| n9ae88b9a
   nce8753db -.->|9090| n02586a2d
   nce8753db -.->|9093| n8f651301
   n6d57d599 -.->|4000| nabdfa33b
   n6a5837e4 -.->|4000| nabdfa33b
-  n6a5837e4 -.->|3100| n941b31c1
+  n6a5837e4 -.->|3100| n9ae88b9a
   n6a5837e4 -.->|9090| n02586a2d
   n6a5837e4 -.->|9093| n8f651301
   n4542db86 -.->|4000| nabdfa33b
-  n4542db86 -.->|3100| n941b31c1
+  n4542db86 -.->|3100| n9ae88b9a
   n4542db86 -.->|9090| n02586a2d
   n4542db86 -.->|9093| n8f651301
   nd88ecde4 -->|8011,8012| nfaf72a42
@@ -333,4 +335,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 33aea3fdcef81d3d · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint e47fb56483453f16 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
