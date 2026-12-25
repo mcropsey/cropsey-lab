@@ -30,6 +30,7 @@ Solid arrows are live connections seen at collection time; dashed arrows are end
 |---|---|
 | [`service-map/`](service-map/) | The daily map: [`README.md`](service-map/README.md) (changes, mermaid diagram, per-host tables), `index.html` (interactive version, open locally), `servicemap.json` (data), SVG images. Generated; don't edit by hand. |
 | [`lab-inventory.md`](lab-inventory.md) | Hand-maintained inventory: every host, service, port, runbook note and the change log. |
+| [`runbooks/`](runbooks/) | How-tos for lab changes, e.g. [blocking a Docker container from the LAN while keeping internet](runbooks/docker-container-egress-block-howto.md) (ARTEX on .99). |
 | [`archive/`](archive/) | Earlier diagrams. |
 
 ## Related
