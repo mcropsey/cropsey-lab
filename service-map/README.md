@@ -1,10 +1,11 @@
 # Lab service map
 
-Generated **2026-12-24 17:14** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-25 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-No changes.
+- `servicemap` on hv-rocky-linux-1: state inactive → activating
+- `litellm` on hv-rocky-linux-3: image ghcr.io/berriai/litellm:v1.114.2 → ghcr.io/berriai/litellm:v1.115.0
 
 ## AI agents & dependencies
 
@@ -73,10 +74,10 @@ flowchart LR
   n4542db86 -.->|3100| n9ae88b9a
   n4542db86 -.->|9090| n02586a2d
   n4542db86 -.->|9093| n8f651301
-  n0fbefd3e -->|8009| n0286a0d8
   nd88ecde4 -->|8011,8012| nfaf72a42
+  nd00a940a -->|8009| n0286a0d8
   nabdfa33b -.->|1234| nda547473
-  nd00a940a -.->|8009| n0286a0d8
+  n0fbefd3e -.->|8009| n0286a0d8
   n0286a0d8 -.->|8888| na7b42971
 ```
 
@@ -115,7 +116,7 @@ flowchart LR
 | mcp-heartbeat | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP heartbeat client to .102 crapi-mcp. |  |
 | mcp-sweep | hv-rocky-linux-3 | systemd | AI agents | Long-lived MCP read sweep client to .102 crapi-mcp. |  |
 | ai-sim | hv-rocky-linux-5 | systemd | AI agents | AI traffic simulator for sensor discovery |  |
-| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway on infrastructure host proxying lab LLM requests | 0.0.0.0:4000->4000/tcp |
+| litellm | hv-rocky-linux-3 | root podman | AI platform | LiteLLM gateway proxying LLM chat completions on port 4000 | 0.0.0.0:4000->4000/tcp |
 | searxng | hv-rocky-linux-3 | root podman | AI platform | Web search backend for AI agents | 0.0.0.0:8088->8080/tcp |
 | chromadb | hv-rocky-linux-4 | docker | AI platform | Chroma vector database for AI |  |
 | crapi-mcp | hv-rocky-linux-5 | systemd | AI platform | crAPI MCP server exposing lab API tools |  |
@@ -222,7 +223,7 @@ flowchart LR
 | llmredteam | timer | AI agents (AI) | Weekly LLM guardrail evaluation agent. | inactive | Sun *-*-* 06:50:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | patchwatch | timer | AI agents (AI) | Daily AI patch and image drift planning | inactive | *-*-* 06:45:00 America/Chicago | `/usr/bin/podman run localhost/labagents:latest` |
 | secnews | timer | AI agents (AI) | Daily cybersecurity news digest via podman, LLM through LiteLLM on .100 | inactive | *-*-* 06:00:00 America/Chicago | `/usr/bin/podman run localhost/secnews:latest` |
-| servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | inactive | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
+| servicemap | timer | AI agents (AI) | Daily SSH inventory and LLM labeling for lab service map | activating | *-*-* 05:40:00 America/Chicago | `/usr/sbin/runuser mcropsey` |
 | weekrollup | timer | AI agents (AI) | Weekly lab digest and agent quality check. | inactive | Fri *-*-* 06:55:00 America/Chicago | `/usr/bin/podman run SECNEWS_REPORTS=/secnews-reports` |
 | alertmanager | docker | Observability | Routes lab monitoring alerts. | running |  | `prom/alertmanager:v0.34.1` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
@@ -264,7 +265,7 @@ flowchart LR
 | ai-sim-traffic | systemd | AI agents (AI) | AI traffic simulator client for .102 LLM server. | running |  | `/usr/bin/python3 generate_traffic.py` |
 | mcp-heartbeat | systemd | AI agents (AI) | Long-lived MCP heartbeat client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/mcp_heartbeat.py` |
 | mcp-sweep | systemd | AI agents (AI) | Long-lived MCP read sweep client to .102 crapi-mcp. | running |  | `/usr/bin/python3 /home/mcropsey/mcp-heartbeat/crapi_sweep.py` |
-| litellm | root podman | AI platform (AI) | LiteLLM gateway on infrastructure host proxying lab LLM requests | running | 0.0.0.0:4000->4000/tcp | `ghcr.io/berriai/litellm:v1.114.2` |
+| litellm | root podman | AI platform (AI) | LiteLLM gateway proxying LLM chat completions on port 4000 | running | 0.0.0.0:4000->4000/tcp | `ghcr.io/berriai/litellm:v1.115.0` |
 | searxng | root podman | AI platform (AI) | Web search backend for AI agents | running | 0.0.0.0:8088->8080/tcp | `docker.io/searxng/searxng:latest` |
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running |  | `ghcr.io/google/cadvisor:v0.60.6` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
@@ -331,4 +332,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint f2c4bceb952af19e · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 9bf18fdddcbcf93c · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
