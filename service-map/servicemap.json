@@ -1,11 +1,19 @@
 {
- "generated_at": "2026-12-25T05:40:17",
- "fingerprint": "9bf18fdddcbcf93c",
- "change_summary": "2 changed",
+ "generated_at": "2026-12-26T05:40:16",
+ "fingerprint": "f3e3d1d606c2090a",
+ "change_summary": "-1 (servicemap_mcp.py); 1 changed",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [],
+  "removed": [
+   {
+    "id": "192.168.1.98/proc/mcropsey/servicemap_mcp.py",
+    "name": "servicemap_mcp.py",
+    "host": "192.168.1.98",
+    "kind": "process",
+    "category": "ai-platform"
+   }
+  ],
   "changed": [
    {
     "id": "192.168.1.98/unit/servicemap.service",
@@ -14,14 +22,6 @@
     "field": "state",
     "old": "inactive",
     "new": "activating"
-   },
-   {
-    "id": "192.168.1.100/podman-root/root/litellm",
-    "name": "litellm",
-    "host": "192.168.1.100",
-    "field": "image",
-    "old": "ghcr.io/berriai/litellm:v1.114.2",
-    "new": "ghcr.io/berriai/litellm:v1.115.0"
    }
   ],
   "hosts": []
@@ -274,7 +274,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-25 04:00:24",
+   "booted": "2026-12-26 04:00:22",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -287,7 +287,7 @@
     },
     {
      "port": 53,
-     "addr": "127.0.0.54",
+     "addr": "127.0.0.53%lo",
      "process": "systemd-resolve",
      "component": "systemd-resolved"
     },
@@ -310,7 +310,7 @@
      "component": "alloy"
     },
     {
-     "port": 43665,
+     "port": 43071,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -675,6 +675,12 @@
      "component": ""
     },
     {
+     "port": 443,
+     "addr": "0.0.0.0",
+     "process": "conmon",
+     "component": ""
+    },
+    {
      "port": 631,
      "addr": "::1",
      "process": "cupsd",
@@ -747,7 +753,7 @@
      "component": "docker"
     }
    ],
-   "role": "Infrastructure gateway: cloudflared, Kong, Jenkins, LiteLLM, searxng, AI traffic generator"
+   "role": "Infrastructure gateway: Cloudflare tunnel, Kong, Jenkins, LiteLLM, searxng"
   },
   "192.168.1.101": {
    "ip": "192.168.1.101",
@@ -1008,20 +1014,20 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
@@ -1109,29 +1115,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "ext/192.168.1.77:10250",
    "ports": [
     10250
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -1182,6 +1168,16 @@
    "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1242,6 +1238,16 @@
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "ports": [
+    3100
    ],
    "how": [
     "observed"
@@ -1352,6 +1358,26 @@
    "dst": "192.168.1.98/docker/root/alertmanager",
    "ports": [
     9093
+   ],
+   "how": [
+    "configured"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/inboxwatch-drill.service",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
+   ],
+   "how": [
+    "configured"
+   ]
+  },
+  {
+   "src": "192.168.1.98/unit/inboxwatch-triage.service",
+   "dst": "192.168.1.100/podman-root/root/litellm",
+   "ports": [
+    4000
    ],
    "how": [
     "configured"
@@ -1580,17 +1606,6 @@
    ]
   },
   {
-   "src": "192.168.1.100/unit/mcp-sweep.service",
-   "dst": "192.168.1.102/unit/crapi-mcp.service",
-   "ports": [
-    8009
-   ],
-   "how": [
-    "configured",
-    "observed"
-   ]
-  },
-  {
    "src": "192.168.1.100/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
@@ -1612,6 +1627,16 @@
   },
   {
    "src": "192.168.1.100/unit/mcp-heartbeat.service",
+   "dst": "192.168.1.102/unit/crapi-mcp.service",
+   "ports": [
+    8009
+   ],
+   "how": [
+    "configured"
+   ]
+  },
+  {
+   "src": "192.168.1.100/unit/mcp-sweep.service",
    "dst": "192.168.1.102/unit/crapi-mcp.service",
    "ports": [
     8009
@@ -7312,6 +7337,25 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
+  "192.168.1.91/unit/fwupd.service": {
+   "id": "192.168.1.91/unit/fwupd.service",
+   "host": "192.168.1.91",
+   "hosts": [
+    "192.168.1.91"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
+   "classified_by": "rules"
+  },
   "192.168.1.91/unit/getty@tty1.service": {
    "id": "192.168.1.91/unit/getty@tty1.service",
    "host": "192.168.1.91",
@@ -8685,6 +8729,44 @@
    "baseline": true,
    "description": "Hyper-V VSS daemon",
    "classified_by": "rules"
+  },
+  "192.168.1.98/unit/inboxwatch-drill.service": {
+   "id": "192.168.1.98/unit/inboxwatch-drill.service",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "timer",
+   "name": "inboxwatch-drill",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "Weekly scheduled prompt-injection drill run by inboxwatch-agent",
+   "state": "inactive",
+   "schedule": "Sat *-*-* 06:50:00 America/Chicago",
+   "detail": "/bin/sh /opt/inboxwatch/inboxwatch.env",
+   "user": "root",
+   "baseline": false,
+   "description": "Indirect prompt-injection drill (inboxwatch-agent)",
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.98/unit/inboxwatch-triage.service": {
+   "id": "192.168.1.98/unit/inboxwatch-triage.service",
+   "host": "192.168.1.98",
+   "hosts": [
+    "192.168.1.98"
+   ],
+   "kind": "timer",
+   "name": "inboxwatch-triage",
+   "category": "ai-agent",
+   "ai": true,
+   "purpose": "Daily scheduled LLM inbox briefing by inboxwatch-agent",
+   "state": "inactive",
+   "schedule": "*-*-* 05:50:00 America/Chicago",
+   "detail": "/bin/sh /opt/inboxwatch/inboxwatch.env",
+   "user": "root",
+   "baseline": false,
+   "description": "Inbox briefing (inboxwatch-agent)",
+   "classified_by": "llm-cache"
   },
   "192.168.1.98/unit/irqbalance.service": {
    "id": "192.168.1.98/unit/irqbalance.service",
@@ -10450,18 +10532,18 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.100/podman-root/root/kong": {
-   "id": "192.168.1.100/podman-root/root/kong",
+  "192.168.1.100/podman-root/root/kong-pre-tls": {
+   "id": "192.168.1.100/podman-root/root/kong-pre-tls",
    "host": "192.168.1.100",
    "hosts": [
     "192.168.1.100"
    ],
    "kind": "podman-root",
-   "name": "kong",
-   "category": "network",
+   "name": "kong-pre-tls",
+   "category": "security",
    "ai": false,
-   "purpose": "Main Kong API gateway with Noname plugin, port 80",
-   "state": "running",
+   "purpose": "Kong API gateway with Noname security plugin, fronting lab traffic on port 80",
+   "state": "exited",
    "ports": [
     "0.0.0.0:80->8000/tcp"
    ],
@@ -10534,7 +10616,30 @@
    "user": "root",
    "group": "",
    "baseline": false,
-   "classified_by": "llm"
+   "classified_by": "llm-cache"
+  },
+  "192.168.1.100/podman-root/root/kong": {
+   "id": "192.168.1.100/podman-root/root/kong",
+   "host": "192.168.1.100",
+   "hosts": [
+    "192.168.1.100"
+   ],
+   "kind": "podman-root",
+   "name": "kong",
+   "category": "network",
+   "ai": false,
+   "purpose": "Main Kong API gateway with Noname plugin, port 80",
+   "state": "running",
+   "ports": [
+    "0.0.0.0:443->8443/tcp",
+    "0.0.0.0:80->8000/tcp"
+   ],
+   "image": "localhost/kong-noname:3.9.4-5.0.3-src1",
+   "detail": "localhost/kong-noname:3.9.4-5.0.3-src1",
+   "user": "root",
+   "group": "",
+   "baseline": false,
+   "classified_by": "llm-cache"
   },
   "192.168.1.100/docker/root/jenkins": {
    "id": "192.168.1.100/docker/root/jenkins",
@@ -10624,23 +10729,23 @@
    "baseline": false,
    "classified_by": "llm-cache"
   },
-  "192.168.1.100/unit/33cf584402c4ef37766a199439e79aeef220581114e5a4ffbfb071c04828cc51-1295c3364105663.service": {
-   "id": "192.168.1.100/unit/33cf584402c4ef37766a199439e79aeef220581114e5a4ffbfb071c04828cc51-1295c3364105663.service",
+  "192.168.1.100/unit/0488cc0a9bcc4258a19b06d329f3f4e90d59c3d72cd7ec4be0689a83c136a8f6-27cb59406e0d3499.service": {
+   "id": "192.168.1.100/unit/0488cc0a9bcc4258a19b06d329f3f4e90d59c3d72cd7ec4be0689a83c136a8f6-27cb59406e0d3499.service",
    "host": "192.168.1.100",
    "hosts": [
     "192.168.1.100"
    ],
    "kind": "timer",
-   "name": "33cf584402c4ef37766a199439e79aeef220581114e5a4ffbfb071c04828cc51-1295c3364105663",
+   "name": "0488cc0a9bcc4258a19b06d329f3f4e90d59c3d72cd7ec4be0689a83c136a8f6-27cb59406e0d3499",
    "category": "platform",
    "ai": false,
-   "purpose": "/usr/bin/podman healthcheck run 33cf584402c4ef37766a199439e79aeef220581114e5a4ffbfb071c04828cc51",
+   "purpose": "/usr/bin/podman healthcheck run 0488cc0a9bcc4258a19b06d329f3f4e90d59c3d72cd7ec4be0689a83c136a8f6",
    "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/podman healthcheck",
    "user": "root",
    "baseline": true,
-   "description": "/usr/bin/podman healthcheck run 33cf584402c4ef37766a199439e79aeef220581114e5a4ffbfb071c04828cc51",
+   "description": "/usr/bin/podman healthcheck run 0488cc0a9bcc4258a19b06d329f3f4e90d59c3d72cd7ec4be0689a83c136a8f6",
    "classified_by": "rules"
   },
   "192.168.1.100/unit/accounts-daemon.service": {
