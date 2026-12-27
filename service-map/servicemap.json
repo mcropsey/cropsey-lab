@@ -1,29 +1,12 @@
 {
- "generated_at": "2026-12-26T05:40:16",
- "fingerprint": "f3e3d1d606c2090a",
- "change_summary": "-1 (servicemap_mcp.py); 1 changed",
+ "generated_at": "2026-12-27T05:40:17",
+ "fingerprint": "8e390917b5d0d7d8",
+ "change_summary": "no component changes",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [
-   {
-    "id": "192.168.1.98/proc/mcropsey/servicemap_mcp.py",
-    "name": "servicemap_mcp.py",
-    "host": "192.168.1.98",
-    "kind": "process",
-    "category": "ai-platform"
-   }
-  ],
-  "changed": [
-   {
-    "id": "192.168.1.98/unit/servicemap.service",
-    "name": "servicemap",
-    "host": "192.168.1.98",
-    "field": "state",
-    "old": "inactive",
-    "new": "activating"
-   }
-  ],
+  "removed": [],
+  "changed": [],
   "hosts": []
  },
  "hosts": {
@@ -274,7 +257,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-26 04:00:22",
+   "booted": "2026-12-27 04:00:35",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -310,7 +293,7 @@
      "component": "alloy"
     },
     {
-     "port": 43071,
+     "port": 34985,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -1054,6 +1037,16 @@
    ]
   },
   {
+   "src": "192.168.1.98/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "ports": [
+    3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
    "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/unit/node_exporter.service",
    "ports": [
@@ -1238,16 +1231,6 @@
    "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
     8081
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
-   "ports": [
-    3100
    ],
    "how": [
     "observed"
@@ -1594,14 +1577,12 @@
    ]
   },
   {
-   "src": "192.168.1.100/unit/ai-sim-traffic.service",
-   "dst": "192.168.1.102/unit/ai-sim.service",
+   "src": "192.168.1.99/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
-    8011,
-    8012
+    3100
    ],
    "how": [
-    "configured",
     "observed"
    ]
   },
@@ -1612,6 +1593,18 @@
     3100
    ],
    "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.100/unit/ai-sim-traffic.service",
+   "dst": "192.168.1.102/unit/ai-sim.service",
+   "ports": [
+    8011,
+    8012
+   ],
+   "how": [
+    "configured",
     "observed"
    ]
   },
@@ -6212,6 +6205,25 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
+   "classified_by": "rules"
+  },
+  "192.168.1.90/unit/fwupd.service": {
+   "id": "192.168.1.90/unit/fwupd.service",
+   "host": "192.168.1.90",
+   "hosts": [
+    "192.168.1.90"
+   ],
+   "kind": "systemd",
+   "name": "fwupd",
+   "category": "ops",
+   "ai": false,
+   "purpose": "Firmware update daemon",
+   "state": "running",
+   "schedule": "",
+   "detail": "/usr/libexec/fwupd/fwupd",
+   "user": "root",
+   "baseline": true,
+   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.90/unit/getty@tty1.service": {

@@ -1,11 +1,10 @@
 # Lab service map
 
-Generated **2026-12-26 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-27 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➖ `servicemap_mcp.py` (process on hv-rocky-linux-1)
-- `servicemap` on hv-rocky-linux-1: state inactive → activating
+No changes.
 
 ## AI agents & dependencies
 
@@ -341,4 +340,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint f3e3d1d606c2090a · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 8e390917b5d0d7d8 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
