@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T05:40:17",
- "fingerprint": "8e390917b5d0d7d8",
+ "generated_at": "2026-12-28T05:40:16",
+ "fingerprint": "dfb67e059a7d886b",
  "change_summary": "no component changes",
  "changes": {
   "first_run": false,
@@ -257,7 +257,7 @@
    "name": "rasp5",
    "os": "Ubuntu 24.04.5 LTS",
    "kernel": "6.8.0-1068-raspi",
-   "booted": "2026-12-27 04:00:35",
+   "booted": "2026-12-28 04:00:24",
    "cpus": 4,
    "mem_gb": 7.7,
    "error": "",
@@ -293,7 +293,7 @@
      "component": "alloy"
     },
     {
-     "port": 34985,
+     "port": 34071,
      "addr": "127.0.0.1",
      "process": "containerd",
      "component": "containerd"
@@ -997,20 +997,20 @@
    ]
   },
   {
-   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "src": "192.168.1.76/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
-    19001
+    3100
    ],
    "how": [
     "observed"
    ]
   },
   {
-   "src": "192.168.1.76/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "src": "192.168.1.76/unit/snap.microk8s.daemon-k8s-dqlite.service",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-k8s-dqlite.service",
    "ports": [
-    3100
+    19001
    ],
    "how": [
     "observed"
@@ -1031,6 +1031,16 @@
    "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
     3100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.85/unit/node_exporter.service",
+   "ports": [
+    9100
    ],
    "how": [
     "observed"
@@ -1161,16 +1171,6 @@
    "dst": "192.168.1.100/unit/prometheus-podman-exporter.service",
    "ports": [
     9882
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.85/unit/node_exporter.service",
-   "ports": [
-    9100
    ],
    "how": [
     "observed"
@@ -1577,12 +1577,14 @@
    ]
   },
   {
-   "src": "192.168.1.99/unit/alloy.service",
-   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "src": "192.168.1.100/unit/ai-sim-traffic.service",
+   "dst": "192.168.1.102/unit/ai-sim.service",
    "ports": [
-    3100
+    8011,
+    8012
    ],
    "how": [
+    "configured",
     "observed"
    ]
   },
@@ -1593,18 +1595,6 @@
     3100
    ],
    "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.100/unit/ai-sim-traffic.service",
-   "dst": "192.168.1.102/unit/ai-sim.service",
-   "ports": [
-    8011,
-    8012
-   ],
-   "how": [
-    "configured",
     "observed"
    ]
   },
@@ -6207,25 +6197,6 @@
    "description": "Refresh fwupd metadata and update motd",
    "classified_by": "rules"
   },
-  "192.168.1.90/unit/fwupd.service": {
-   "id": "192.168.1.90/unit/fwupd.service",
-   "host": "192.168.1.90",
-   "hosts": [
-    "192.168.1.90"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
-   "classified_by": "rules"
-  },
   "192.168.1.90/unit/getty@tty1.service": {
    "id": "192.168.1.90/unit/getty@tty1.service",
    "host": "192.168.1.90",
@@ -7347,25 +7318,6 @@
    "user": "fwupd-refresh",
    "baseline": true,
    "description": "Refresh fwupd metadata and update motd",
-   "classified_by": "rules"
-  },
-  "192.168.1.91/unit/fwupd.service": {
-   "id": "192.168.1.91/unit/fwupd.service",
-   "host": "192.168.1.91",
-   "hosts": [
-    "192.168.1.91"
-   ],
-   "kind": "systemd",
-   "name": "fwupd",
-   "category": "ops",
-   "ai": false,
-   "purpose": "Firmware update daemon",
-   "state": "running",
-   "schedule": "",
-   "detail": "/usr/libexec/fwupd/fwupd",
-   "user": "root",
-   "baseline": true,
-   "description": "Firmware update daemon",
    "classified_by": "rules"
   },
   "192.168.1.91/unit/getty@tty1.service": {

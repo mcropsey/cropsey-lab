@@ -1,6 +1,6 @@
 # Lab service map
 
-Generated **2026-12-27 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-28 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
@@ -340,4 +340,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 8e390917b5d0d7d8 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint dfb67e059a7d886b · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
