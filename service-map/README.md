@@ -1,10 +1,21 @@
 # Lab service map
 
-Generated **2026-12-28 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-29 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-No changes.
+- ➖ `alloy` (systemd on rasp5)
+- ➖ `containerd` (systemd on rasp5)
+- ➖ `docker` (systemd on rasp5)
+- ➖ `glances` (systemd on rasp5)
+- ➖ `node_exporter` (systemd on rasp5)
+- ➖ `scheduled-reboot` (timer on rasp5)
+- ➖ `grafana-kiosk` (user unit on rasp5)
+- ➖ `192.168.1.77:10250 (reserved, not mapped)` (external on )
+- ➖ `192.168.1.77:9100 (reserved, not mapped)` (external on )
+- `pulseboard` on rk1: state running → degraded
+- host rasp5: RuntimeError: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 192.168.1.85 port 22
 
 ## AI agents & dependencies
 
@@ -90,7 +101,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | **rk1** `192.168.1.75` | microk8s node: kubelite, nginx ingress, registry, pulseboard | 9 | 1 | 1 | 5 | alloy, cadvisor, kube-state-metrics, node_exporter, pulseboard, nginx-ingress-microk8s-controller, registry, scheduled-reboot, containerd, docker, microk8s (snap) ×5, pulseboard-redis |
 | **rk2** `192.168.1.76` | Raspberry Pi 5 microk8s node with ingress | 7 | 1 | 0 | 2 | alloy, node_exporter, pulseboard, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5 |
-| **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Grafana | 6 | 1 | 0 | 0 | alloy, glances, grafana-kiosk, node_exporter, scheduled-reboot, containerd, docker |
+| rasp5 `192.168.1.85` | unreachable | | | | | |
 | **jellyfin** `192.168.1.90` | Jellyfin media server, home movie sync | 6 | 1 | 0 | 0 | alloy, node_exporter, homemovies-sync, hv-kvp-daemon, hv-vss-daemon, jellyfin, multipathd |
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
@@ -140,7 +151,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running | 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp | `ghcr.io/google/cadvisor:v0.60.6` |
 | kube-state-metrics | k8s | Observability | Exposes Kubernetes object metrics for monitoring | running | 30808/TCP | `registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0` |
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
@@ -161,7 +172,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
@@ -171,20 +182,6 @@ flowchart LR
 | snap.microk8s.daemon-containerd | systemd | Platform & data | Runs containers for microk8s on rk2 | running |  | `/usr/bin/snap run` |
 | snap.microk8s.daemon-k8s-dqlite | systemd | Platform & data | Stores microk8s cluster state on rk2 | running |  | `/usr/bin/snap run` |
 | snap.microk8s.daemon-kubelite | systemd | Platform & data | Manages microk8s node workload on rk2 | running |  | `/usr/bin/snap run` |
-
-</details>
-
-<details><summary><b>rasp5</b> (192.168.1.85): 7 components</summary>
-
-| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
-|---|---|---|---|---|---|---|
-| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
-| glances | systemd | Observability | Glances system monitoring on control node | running |  | `/usr/bin/glances 127.0.0.1` |
-| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
-| grafana-kiosk | user unit | Observability | Displays Grafana fleet overview dashboard on Raspberry Pi screen | running |  |  |
-| scheduled-reboot | timer | Ops & CI | Guarded daily reboot maintenance job | inactive | *-*-* 04:00:00 | `/usr/local/sbin/safe-reboot.sh` |
-| containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
-| docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 
 </details>
 
@@ -340,4 +337,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint dfb67e059a7d886b · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 7154893bc4fa9ea0 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
