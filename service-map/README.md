@@ -1,21 +1,21 @@
 # Lab service map
 
-Generated **2026-12-29 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2026-12-30 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➖ `alloy` (systemd on rasp5)
-- ➖ `containerd` (systemd on rasp5)
-- ➖ `docker` (systemd on rasp5)
-- ➖ `glances` (systemd on rasp5)
-- ➖ `node_exporter` (systemd on rasp5)
-- ➖ `scheduled-reboot` (timer on rasp5)
-- ➖ `grafana-kiosk` (user unit on rasp5)
-- ➖ `192.168.1.77:10250 (reserved, not mapped)` (external on )
-- ➖ `192.168.1.77:9100 (reserved, not mapped)` (external on )
-- `pulseboard` on rk1: state running → degraded
-- host rasp5: RuntimeError: kex_exchange_identification: read: Connection reset by peer
-Connection reset by 192.168.1.85 port 22
+- ➕ `alloy` (systemd on rasp5)
+- ➕ `containerd` (systemd on rasp5)
+- ➕ `docker` (systemd on rasp5)
+- ➕ `glances` (systemd on rasp5)
+- ➕ `node_exporter` (systemd on rasp5)
+- ➕ `scheduled-reboot` (timer on rasp5)
+- ➕ `grafana-kiosk` (user unit on rasp5)
+- ➕ `192.168.1.77:10250 (reserved, not mapped)` (external on )
+- ➕ `192.168.1.77:9100 (reserved, not mapped)` (external on )
+- `pulseboard` on rk1: state degraded → running
+- `vnotes` on hv-rocky-linux-4: image vnotes:latest → sha256:069294b197647221f28b19df6169ff801d4ec433f2e40aa3729989d3f612aa9e
+- host rasp5: kernel  → 6.8.0-1068-raspi
 
 ## AI agents & dependencies
 
@@ -101,7 +101,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | **rk1** `192.168.1.75` | microk8s node: kubelite, nginx ingress, registry, pulseboard | 9 | 1 | 1 | 5 | alloy, cadvisor, kube-state-metrics, node_exporter, pulseboard, nginx-ingress-microk8s-controller, registry, scheduled-reboot, containerd, docker, microk8s (snap) ×5, pulseboard-redis |
 | **rk2** `192.168.1.76` | Raspberry Pi 5 microk8s node with ingress | 7 | 1 | 0 | 2 | alloy, node_exporter, pulseboard, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5 |
-| rasp5 `192.168.1.85` | unreachable | | | | | |
+| **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Grafana | 6 | 1 | 0 | 0 | alloy, glances, grafana-kiosk, node_exporter, scheduled-reboot, containerd, docker |
 | **jellyfin** `192.168.1.90` | Jellyfin media server, home movie sync | 6 | 1 | 0 | 0 | alloy, node_exporter, homemovies-sync, hv-kvp-daemon, hv-vss-daemon, jellyfin, multipathd |
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
@@ -109,7 +109,7 @@ flowchart LR
 | **hv-rocky-linux-1** `192.168.1.98` | Observability hub: Prometheus, Grafana, Loki, Alertmanager, AI agents | 6 | 11 | 8 | 0 | 🤖 cvewatch, 🤖 inboxwatch-drill, 🤖 inboxwatch-triage, 🤖 labwatch, 🤖 llmredteam, 🤖 patchwatch, 🤖 secnews, 🤖 servicemap, 🤖 weekrollup, agenthub, alloy, monitoring stack ×6, node_exporter, 🤖 servicemap-web, vnotes, vulnnotes, labinventory, monthly-full-update, containerd, docker |
 | **hv-rocky-linux-2** `192.168.1.99` | Rocky host running Artex and Postgres | 4 | 0 | 3 | 0 | alloy, cadvisor, node_exporter, artex-artex-1, artex-postgres-1, containerd, docker |
 | **hv-rocky-linux-3** `192.168.1.100` | Infrastructure gateway: Cloudflare tunnel, Kong, Jenkins, LiteLLM, searxng | 10 | 1 | 14 | 0 | 🤖 ai-sim-traffic, 🤖 mcp-heartbeat, 🤖 mcp-sweep, 🤖 litellm, 🤖 searxng, alloy, cadvisor, node_exporter, prometheus-podman-exporter, kong-pre-tls, cloudflared, kong, kong-5.0.1-old, kong-dbmode, kong-pre-adminlock, kong-pre-realip, httpd, jenkins, jenkins-2.568.3-old, jenkins-docker, 🤖 litellm-backup, containerd, docker, kong-db, 🤖 litellm-db |
-| **hv-rocky-linux-4** `192.168.1.101` | Rocky host running crAPI, Juice Shop, Vampi | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, vnotes, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4 |
+| **hv-rocky-linux-4** `192.168.1.101` | Vulnerable test API apps on Docker: crAPI, DVGA, VAmPI, VNotes | 5 | 0 | 15 | 0 | alloy, node_exporter, prometheus-podman-exporter, containerd, docker, 🤖 crapi stack ×10, labapps stack ×4, vnotes |
 | **hv-rocky-linux-5** `192.168.1.102` | Noname sensor, MCP servers, AI simulator | 6 | 1 | 1 | 0 | 🤖 ai-sim, 🤖 crapi-mcp, 🤖 vampi-mcp, alloy, node_exporter, prometheus-podman-exporter, noname-sensor, sensor_updater.sh |
 | hv-rocky-linux-6 `192.168.1.103` | unreachable | | | | | |
 | hv-rocky-linux-7 `192.168.1.104` | unreachable | | | | | |
@@ -151,7 +151,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | cadvisor | docker | Observability | Container metrics exporter for Prometheus | running | 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp | `ghcr.io/google/cadvisor:v0.60.6` |
 | kube-state-metrics | k8s | Observability | Exposes Kubernetes object metrics for monitoring | running | 30808/TCP | `registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0` |
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
@@ -172,7 +172,7 @@ flowchart LR
 
 | Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
 |---|---|---|---|---|---|---|
-| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | degraded | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
+| pulseboard | k8s | Observability | Pulseboard monitoring dashboard on rk1 | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209` |
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | nginx-ingress-microk8s-controller | k8s | Network & ingress | Ingress controller for MicroK8s traffic | running |  | `registry.k8s.io/ingress-nginx/controller:v1.11.5` |
@@ -182,6 +182,20 @@ flowchart LR
 | snap.microk8s.daemon-containerd | systemd | Platform & data | Runs containers for microk8s on rk2 | running |  | `/usr/bin/snap run` |
 | snap.microk8s.daemon-k8s-dqlite | systemd | Platform & data | Stores microk8s cluster state on rk2 | running |  | `/usr/bin/snap run` |
 | snap.microk8s.daemon-kubelite | systemd | Platform & data | Manages microk8s node workload on rk2 | running |  | `/usr/bin/snap run` |
+
+</details>
+
+<details><summary><b>rasp5</b> (192.168.1.85): 7 components</summary>
+
+| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
+|---|---|---|---|---|---|---|
+| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
+| glances | systemd | Observability | Glances system monitoring on control node | running |  | `/usr/bin/glances 127.0.0.1` |
+| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
+| grafana-kiosk | user unit | Observability | Displays Grafana fleet overview dashboard on Raspberry Pi screen | running |  |  |
+| scheduled-reboot | timer | Ops & CI | Guarded daily reboot maintenance job | inactive | *-*-* 04:00:00 | `/usr/local/sbin/safe-reboot.sh` |
+| containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
+| docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 
 </details>
 
@@ -303,7 +317,6 @@ flowchart LR
 | alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
 | node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
 | prometheus-podman-exporter | systemd | Observability | Exports Podman container metrics for Prometheus | running |  | `/usr/bin/prometheus-podman-exporter $PODMAN_EXPORTER_OPTS` |
-| vnotes | docker | API security | Vulnerability notes web interface. | running | 0.0.0.0:8000->8000/tcp | `vnotes:latest` |
 | mongodb | docker | Platform & data | MongoDB database for crAPI | running |  | `mongo:4.4` |
 | postgresdb | docker | Platform & data | PostgreSQL database for crAPI | running |  | `postgres:14` |
 | containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
@@ -318,6 +331,7 @@ flowchart LR
 | juice-shop | docker | Lab target apps | Vulnerable web shop demo target | running | 0.0.0.0:3000->3000/tcp | `bkimminich/juice-shop:latest` |
 | mailhog | docker | Lab target apps | MailHog email catcher for lab | running | 0.0.0.0:8025->8025/tcp | `crapi/mailhog:latest` |
 | vampi | docker | Lab target apps | Vulnerable API security demo target | running | 0.0.0.0:5000->5000/tcp | `erev0s/vampi:latest` |
+| vnotes | docker | Lab target apps | VNotes vulnerable notes web app for API security testing | running | 0.0.0.0:8000->8000/tcp | `sha256:069294b197647221f28b19df6169ff801d4ec433f2e40aa3729989d3f612aa9e` |
 
 </details>
 
@@ -337,4 +351,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 7154893bc4fa9ea0 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint d634b33cddb99584 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
