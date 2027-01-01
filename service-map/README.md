@@ -1,20 +1,18 @@
 # Lab service map
 
-Generated **2026-12-31 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2027-01-01 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➖ `alloy` (systemd on 192.168.1.90)
-- ➖ `homemovies-sync` (timer on 192.168.1.90)
-- ➖ `hv-kvp-daemon` (systemd on 192.168.1.90)
-- ➖ `hv-vss-daemon` (systemd on 192.168.1.90)
-- ➖ `jellyfin` (systemd on 192.168.1.90)
-- ➖ `multipathd` (systemd on 192.168.1.90)
-- ➖ `node_exporter` (systemd on 192.168.1.90)
-- ➖ `192.168.1.221:445` (external on )
-- `pulseboard` on rk1: image localhost:32000/pulseboard-apache:v2-20261209, localhost:32000/pulseboard-app:v2-20261209 → localhost:32000/pulseboard-apache:v2-20261230, localhost:32000/pulseboard-app:v2-20261230
-- host 192.168.1.90: RuntimeError: ssh: connect to host 192.168.1.90 port 22: No route to host
-- host ubuntu-1: kernel 6.8.0-155-generic → 6.8.0-163-generic
+- ➖ `alloy` (systemd on rasp5)
+- ➖ `containerd` (systemd on rasp5)
+- ➖ `docker` (systemd on rasp5)
+- ➖ `glances` (systemd on rasp5)
+- ➖ `node_exporter` (systemd on rasp5)
+- ➖ `scheduled-reboot` (timer on rasp5)
+- ➖ `grafana-kiosk` (user unit on rasp5)
+- host rasp5: RuntimeError: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 192.168.1.85 port 22
 
 ## AI agents & dependencies
 
@@ -100,7 +98,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | **rk1** `192.168.1.75` | microk8s control-plane node: ingress, registry, pulseboard app | 9 | 1 | 1 | 5 | alloy, cadvisor, kube-state-metrics, node_exporter, nginx-ingress-microk8s-controller, registry, scheduled-reboot, containerd, docker, microk8s (snap) ×5, pulseboard-redis, pulseboard |
 | **rk2** `192.168.1.76` | microk8s control-plane node: nginx ingress, pulseboard app | 7 | 1 | 0 | 2 | alloy, node_exporter, nginx-ingress-microk8s-controller, scheduled-reboot, microk8s (snap) ×5, pulseboard |
-| **rasp5** `192.168.1.85` | Raspberry Pi 5 control node with Docker, Grafana | 6 | 1 | 0 | 0 | alloy, glances, grafana-kiosk, node_exporter, scheduled-reboot, containerd, docker |
+| rasp5 `192.168.1.85` | unreachable | | | | | |
 | 192.168.1.90 `192.168.1.90` | unreachable | | | | | |
 | **ubuntu-1** `192.168.1.91` | Ubuntu Hyper-V general-purpose VM with kubelet, Docker | 9 | 0 | 1 | 0 | alloy, cadvisor, node_exporter, hv-fcopy-daemon, hv-kvp-daemon, hv-vss-daemon, multipathd, containerd, docker, kubelet |
 | ubuntu-2 `192.168.1.92` | unreachable | | | | | |
@@ -181,20 +179,6 @@ flowchart LR
 | snap.microk8s.daemon-k8s-dqlite | systemd | Platform & data | Stores microk8s cluster state on rk2 | running |  | `/usr/bin/snap run` |
 | snap.microk8s.daemon-kubelite | systemd | Platform & data | Manages microk8s node workload on rk2 | running |  | `/usr/bin/snap run` |
 | pulseboard | k8s | Lab target apps | Custom pulseboard web dashboard on microk8s, Apache fronting app container | running | 30090/TCP | `localhost:32000/pulseboard-apache:v2-20261230, localhost:32000/pulseboard-app:v2-20261230` |
-
-</details>
-
-<details><summary><b>rasp5</b> (192.168.1.85): 7 components</summary>
-
-| Component | Runtime | Category | Purpose | State | Schedule / ports | Image / program |
-|---|---|---|---|---|---|---|
-| alloy | systemd | Observability | Collects OpenTelemetry telemetry for lab monitoring | running |  | `/usr/bin/alloy run` |
-| glances | systemd | Observability | Glances system monitoring on control node | running |  | `/usr/bin/glances 127.0.0.1` |
-| node_exporter | systemd | Observability | Exports host metrics for Prometheus | running |  | `/usr/local/bin/node_exporter` |
-| grafana-kiosk | user unit | Observability | Displays Grafana fleet overview dashboard on Raspberry Pi screen | running |  |  |
-| scheduled-reboot | timer | Ops & CI | Guarded daily reboot maintenance job | inactive | *-*-* 04:00:00 | `/usr/local/sbin/safe-reboot.sh` |
-| containerd | systemd | Platform & data | Container runtime for lab workloads | running |  | `/usr/bin/containerd` |
-| docker | systemd | Platform & data | Docker engine for lab containers | running |  | `/usr/bin/dockerd fd://` |
 
 </details>
 
@@ -336,4 +320,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 349e33d040c37c76 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint 4f9e73abe8d362d8 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
