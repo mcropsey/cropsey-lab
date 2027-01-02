@@ -1,69 +1,13 @@
 {
- "generated_at": "2027-01-01T05:40:16",
- "fingerprint": "4f9e73abe8d362d8",
- "change_summary": "-7 (alloy, containerd, docker, glances\u2026); 1 host changes",
+ "generated_at": "2027-01-02T05:40:16",
+ "fingerprint": "f0b937215631f23b",
+ "change_summary": "no component changes",
  "changes": {
   "first_run": false,
   "added": [],
-  "removed": [
-   {
-    "id": "192.168.1.85/unit/alloy.service",
-    "name": "alloy",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/containerd.service",
-    "name": "containerd",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.85/unit/docker.service",
-    "name": "docker",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "platform"
-   },
-   {
-    "id": "192.168.1.85/unit/glances.service",
-    "name": "glances",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/node_exporter.service",
-    "name": "node_exporter",
-    "host": "192.168.1.85",
-    "kind": "systemd",
-    "category": "observability"
-   },
-   {
-    "id": "192.168.1.85/unit/scheduled-reboot.service",
-    "name": "scheduled-reboot",
-    "host": "192.168.1.85",
-    "kind": "timer",
-    "category": "ops"
-   },
-   {
-    "id": "192.168.1.85/user/mcropsey/grafana-kiosk.service",
-    "name": "grafana-kiosk",
-    "host": "192.168.1.85",
-    "kind": "user-unit",
-    "category": "observability"
-   }
-  ],
+  "removed": [],
   "changed": [],
-  "hosts": [
-   {
-    "ip": "192.168.1.85",
-    "name": "rasp5",
-    "error": "RuntimeError: kex_exchange_identification: read: Connection reset by peer\nConnection reset by 192.168.1.85 port 22"
-   }
-  ]
+  "hosts": []
  },
  "hosts": {
   "192.168.1.75": {
@@ -1060,6 +1004,16 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
+   "ports": [
+    30808
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.100/unit/node_exporter.service",
    "ports": [
     9100
@@ -1073,16 +1027,6 @@
    "dst": "ext/192.168.1.77:9100",
    "ports": [
     9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/docker/root/cadvisor",
-   "ports": [
-    8081
    ],
    "how": [
     "observed"
@@ -1130,27 +1074,7 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "k8s/microk8s-ab2639/monitoring/Deployment/kube-state-metrics",
-   "ports": [
-    30808
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.101/unit/node_exporter.service",
-   "ports": [
-    9100
-   ],
-   "how": [
-    "observed"
-   ]
-  },
-  {
-   "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/node_exporter.service",
    "ports": [
     9100
    ],
@@ -1210,6 +1134,16 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/unit/node_exporter.service",
+   "ports": [
+    9100
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
    "dst": "192.168.1.91/unit/node_exporter.service",
    "ports": [
     9100
@@ -1220,7 +1154,17 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.99/docker/root/cadvisor",
+   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "ports": [
+    10250
+   ],
+   "how": [
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.98/docker/root/prometheus",
+   "dst": "192.168.1.75/docker/root/cadvisor",
    "ports": [
     8081
    ],
@@ -1230,9 +1174,9 @@
   },
   {
    "src": "192.168.1.98/docker/root/prometheus",
-   "dst": "192.168.1.75/unit/snap.microk8s.daemon-kubelite.service",
+   "dst": "192.168.1.99/docker/root/cadvisor",
    "ports": [
-    10250
+    8081
    ],
    "how": [
     "observed"
@@ -1519,7 +1463,7 @@
    ]
   },
   {
-   "src": "192.168.1.100/unit/alloy.service",
+   "src": "192.168.1.99/unit/alloy.service",
    "dst": "192.168.1.98/docker/root/loki-proxy",
    "ports": [
     3100
@@ -1537,6 +1481,16 @@
    ],
    "how": [
     "configured",
+    "observed"
+   ]
+  },
+  {
+   "src": "192.168.1.100/unit/alloy.service",
+   "dst": "192.168.1.98/docker/root/loki-proxy",
+   "ports": [
+    3100
+   ],
+   "how": [
     "observed"
    ]
   },
@@ -8009,7 +7963,7 @@
    "category": "ops",
    "ai": false,
    "purpose": "dnf makecache",
-   "state": "failed",
+   "state": "inactive",
    "schedule": "",
    "detail": "/usr/bin/dnf makecache",
    "user": "root",

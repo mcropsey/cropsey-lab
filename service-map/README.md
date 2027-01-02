@@ -1,18 +1,10 @@
 # Lab service map
 
-Generated **2027-01-01 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
+Generated **2027-01-02 05:40** (America/Chicago) by [servicemap-agent](https://github.com/mcropsey/mikes-agents/tree/main/servicemap-agent) on .98. Live page (in Grafana and on the lab network): `http://192.168.1.98:9440/`. Open [`index.html`](index.html) locally for the interactive version.
 
 ## Changes since the previous map
 
-- ➖ `alloy` (systemd on rasp5)
-- ➖ `containerd` (systemd on rasp5)
-- ➖ `docker` (systemd on rasp5)
-- ➖ `glances` (systemd on rasp5)
-- ➖ `node_exporter` (systemd on rasp5)
-- ➖ `scheduled-reboot` (timer on rasp5)
-- ➖ `grafana-kiosk` (user unit on rasp5)
-- host rasp5: RuntimeError: kex_exchange_identification: read: Connection reset by peer
-Connection reset by 192.168.1.85 port 22
+No changes.
 
 ## AI agents & dependencies
 
@@ -320,4 +312,4 @@ flowchart LR
 </details>
 
 
-<sub>fingerprint 4f9e73abe8d362d8 · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
+<sub>fingerprint f0b937215631f23b · command lines and secrets are never collected into this map; only program/script paths, images, schedules and ports.</sub>
